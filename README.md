@@ -68,6 +68,7 @@ Prerequisites:
 The Flutter SDK version is pinned in [`.fvmrc`](./.fvmrc) and provisioned by FVM, so every build uses the exact same toolchain.
 
 ```bash
+curl -fsSL https://fvm.app/install.sh | bash
 # Install the pinned Flutter SDK and activate it for this project
 fvm install
 fvm use
