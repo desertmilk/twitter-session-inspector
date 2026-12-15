@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
@@ -62,6 +63,7 @@ class _TwitterLoginWebviewState extends State<TwitterLoginWebview> {
               final expCt0 = RegExp(r'(ct0=(.+?));');
               final RegExpMatch? matchCt0 = expCt0.firstMatch(cookies.toString());
               final csrfToken = matchCt0?.group(2);
+              String? sessionCredentials;
               if (csrfToken != null) {
                 final Map<String, String> authHeader = {
                   "Cookie": cookies
@@ -78,16 +80,44 @@ class _TwitterLoginWebviewState extends State<TwitterLoginWebview> {
                   "authorization": bearerToken,
                   "x-csrf-token": csrfToken,
                 };
+                sessionCredentials = json.encode(authHeader);
 
                 final database = await Repository.writable();
-                database.insert(
+                await database.insert(
                   tableAccounts,
-                  Account(id: csrfToken, screenName: screenName, authHeader: json.encode(authHeader)).toMap(),
+                  Account(id: csrfToken, screenName: screenName, authHeader: sessionCredentials).toMap(),
                 );
                 database.close();
               }
-              if (context.mounted) {
+              if (sessionCredentials != null && context.mounted) {
                 Navigator.pop(context);
+                await showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(L10n.of(context).account),
+                    content: SingleChildScrollView(
+                      child: SelectableText(sessionCredentials!),
+                    ),
+                    actions: [
+                      IconButton(
+                        tooltip: L10n.of(context).copied_version_to_clipboard,
+                        onPressed: () async {
+                          await Clipboard.setData(ClipboardData(text: sessionCredentials!));
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(L10n.of(context).copied_version_to_clipboard)),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.copy),
+                      ),
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: Text(L10n.of(context).ok),
+                      ),
+                    ],
+                  ),
+                );
                 await showDialog(
                   context: context,
                   builder: (context) => AlertDialog(
