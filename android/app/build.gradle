@@ -85,7 +85,9 @@ android {
         }
 
         release {
-            signingConfig signingConfigs.release
+            if (keystoreProperties['storeFile']) {
+                signingConfig signingConfigs.release
+            }
 
             minifyEnabled = true
             shrinkResources = true

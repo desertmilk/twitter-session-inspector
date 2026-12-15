@@ -53,19 +53,10 @@ jobs:
           dart run intl_utils:generate
           dart run flutter_iconpicker:generate_packs --packs material
 
-      # A pull request opened from a fork cannot read the signing secrets, so it builds an
-      # unsigned debug APK instead. That still catches a broken Gradle setup or a plugin that
-      # no longer resolves, which is what the check is for.
+      # A pull request opened from a fork cannot read signing secrets, so it builds a debug APK.
       - name: Build a debug APK
         if: github.event_name == 'pull_request'
         run: flutter build apk --debug --no-tree-shake-icons
-
-      # Last before the build, so that no tool installed in the steps above can read it
-      - name: Set up signing key
-        if: github.event_name != 'pull_request'
-        run: echo $SIGNING_KEY | base64 -d > android/app/key.jks
-        env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
 
       - name: Build
         if: github.event_name != 'pull_request'
@@ -80,12 +71,6 @@ jobs:
           # Build our ABI-specific APKs and move them into the release APKs folder
           flutter build apk --release --no-tree-shake-icons --split-per-abi --target-platform=android-x64,android-arm,android-arm64
           mv build/app/outputs/flutter-apk/*-release.apk build/app/outputs/release
-        env:
-          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PATH: key.jks
-
       - name: Archive big APK
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
