@@ -1,22 +1,29 @@
 import 'dart:async';
 import 'dart:convert';
 
+// ignore: implementation_imports - convertTwitterDateTime is not exported by twitter_api.dart
 import 'package:dart_twitter_api/src/utils/date_utils.dart';
 import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:ffcache/ffcache.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/account_selector.dart';
 import 'package:quax/client/accounts.dart';
 import 'package:quax/client/client_regular_account.dart';
 import 'package:quax/client/client_unauthenticated.dart';
 import 'package:quax/client/rate_limit_tracker.dart';
+import 'package:quax/community/community.dart';
+import 'package:quax/lists/x_list.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/profile/profile_model.dart';
+import 'package:quax/space/space.dart';
 import 'package:quax/article/article.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/cache.dart';
 import 'package:quax/utils/iterables.dart';
+import 'package:quax/utils/paging.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 
@@ -28,36 +35,40 @@ class _QuackerTwitterClient extends TwitterClient {
   _QuackerTwitterClient() : super(consumerKey: '', consumerSecret: '', token: '', secret: '');
 
   @override
-  Future<http.Response> get(Uri uri, {Map<String, String>? headers, Duration? timeout}) {
-    return fetch(uri, headers: headers).timeout(timeout ?? _defaultTimeout).then((response) {
+  Future<http.Response> get(Uri uri, {Map<String, String>? headers, Duration? timeout}) =>
+      _withCheckedResponseStatusCode(fetch(uri, headers: headers), timeout: timeout);
+
+  static Future<http.Response> _withCheckedResponseStatusCode(Future<http.Response> request, {Duration? timeout}) {
+    return request.timeout(timeout ?? _defaultTimeout).then((response) {
       if (response.statusCode >= 200 && response.statusCode < 300) {
         return response;
+      } else if (response.statusCode == 404) {
+        return Future.error(NotFoundException());
       } else {
         return Future.error(HttpException(response));
       }
     });
   }
 
-  /// Tries accounts (healthy ones first, then flagged ones as a fallback),
-  /// retrying on another account when one returns a 429 (rate-limited for that
-  /// endpoint, tracked in memory) or a 404 (retried once, then surfaced). Rate
-  /// limits are per-endpoint, so a 429 on one endpoint never blocks another.
+  /// Tries accounts with a credit left on the endpoint, retrying on another
+  /// account when one returns a 429 (rate-limited for that endpoint, tracked in
+  /// memory). Rate limits are per-endpoint, so a 429 on one endpoint never
+  /// blocks another. Any other error is surfaced as-is.
   ///
-  /// A real request is always attempted before any error: with accounts, each is
-  /// tried; with none, an unauthenticated (guest) request is sent. Errors surface
-  /// only from actual responses: [RateLimitedException] when every account was
-  /// rate-limited on the endpoint, [NoWorkingAccountException] when they all
-  /// returned 404, and [NoAccountAvailableException] only when there is no account
-  /// and the guest request also failed.
+  /// [RateLimitedException] is thrown when every account is out of credits or
+  /// got a 429, without sending a request once the known credits are spent.
+  /// With no account, an unauthenticated (guest) request is sent, and
+  /// [NoAccountAvailableException] is thrown only if it also fails.
   static Future<http.Response> fetch(Uri uri, {Map<String, String>? headers}) async {
+    if (mockXServer.isNotEmpty) {
+      return http.get(Uri.parse('$mockXServer/${uri.host}${uri.path}').replace(query: uri.hasQuery ? uri.query : null));
+    }
     final endpoint = uri.path;
     final now = DateTime.now();
     final accounts = await getAccounts();
-    final selector = AccountSelector(accounts, now,
-        isRateLimited: (a) => RateLimitTracker.isLimited(a.id, endpoint, now));
+    final selector = AccountSelector(accounts,
+        hasCredit: (a) => RateLimitTracker.hasCredit(AccountEndpoint(accountId: a.id, endpoint: endpoint), now));
     final tried = <String>{};
-    var notFoundAttempts = 0;
-    http.Response? lastError;
 
     while (true) {
       final account = selector.pick(exclude: tried);
@@ -65,34 +76,21 @@ class _QuackerTwitterClient extends TwitterClient {
         break;
       }
       tried.add(account.id);
+      final accountEndpoint = AccountEndpoint(accountId: account.id, endpoint: endpoint);
+      RateLimitTracker.consume(accountEndpoint, now);
 
       final response = await XRegularAccount()
           .fetch(uri, headers: headers, log: log, authHeader: json.decode(account.authHeader));
-      final code = response.statusCode;
-
-      if (code >= 200 && code < 300) {
-        RateLimitTracker.clear(account.id, endpoint);
-        if (!account.isClean) {
-          await recordAccountSuccess(account.id);
-        }
+      _recordQuota(accountEndpoint, response);
+      if (response.statusCode == 401) {
+        throw SessionRejectedException(account.screenName);
+      }
+      if (response.statusCode != 429) {
         return response;
       }
-      lastError = response;
-      if (code == 429) {
-        RateLimitTracker.flag(account.id, endpoint, _resetFromHeaders(response));
-        continue;
-      }
-      if (code == 404) {
-        await recordNotFound(account.id);
-        if (++notFoundAttempts >= 2) {
-          break; // tried enough accounts; surface the 404 outcome below
-        }
-        continue;
-      }
-      return response; // other errors surfaced immediately
     }
 
-    if (tried.isEmpty) {
+    if (accounts.isEmpty) {
       // No account at all: still attempt an unauthenticated (guest) request so we
       // never error before sending one. Only invite to add an account if it fails.
       final guest = await fetchUnauthenticated(uri, headers: headers, log: log);
@@ -101,21 +99,27 @@ class _QuackerTwitterClient extends TwitterClient {
       }
       throw NoAccountAvailableException();
     }
-    if (lastError?.statusCode == 429) {
-      throw RateLimitedException(); // every account was rate-limited on this endpoint
-    }
-    if (lastError?.statusCode == 404) {
-      throw NoWorkingAccountException(); // accounts tried all returned 404 (likely broken auth)
-    }
-    return lastError!; // surface the real error
+    // every account was out of credits or rate-limited on this endpoint
+    throw RateLimitedException(_earliestReset(accounts, endpoint));
   }
 
-  static DateTime _resetFromHeaders(http.Response response) {
-    final reset = response.headers['x-rate-limit-reset']; // epoch seconds
-    if (reset != null) {
-      return DateTime.fromMillisecondsSinceEpoch(int.parse(reset) * 1000);
+  static void _recordQuota(AccountEndpoint accountEndpoint, http.Response response) {
+    final limit = RateLimit.fromHeaders(response.headers);
+    if (response.statusCode == 429) {
+      final resetAt = limit?.resetAt ?? DateTime.now().add(rateLimitFallback);
+      RateLimitTracker.record(accountEndpoint, RateLimit(0, resetAt));
+    } else if (limit != null) {
+      RateLimitTracker.record(accountEndpoint, limit);
     }
-    return DateTime.now().add(rateLimitFallback);
+  }
+
+  static DateTime? _earliestReset(List<Account> accounts, String endpoint) {
+    final now = DateTime.now();
+    return accounts
+        .map((a) => RateLimitTracker.of(AccountEndpoint(accountId: a.id, endpoint: endpoint), now)?.resetAt)
+        .nonNulls
+        .sorted((a, b) => a.compareTo(b))
+        .firstOrNull;
   }
 }
 
@@ -145,7 +149,10 @@ class UnknownProfileUnavailableReason with SyntheticException implements Excepti
 }
 
 class Twitter {
-  static final TwitterApi _twitterApi = TwitterApi(client: _QuackerTwitterClient());
+  static TwitterApi _twitterApi = TwitterApi(client: _QuackerTwitterClient());
+
+  @visibleForTesting
+  static set client(AbstractTwitterClient client) => _twitterApi = TwitterApi(client: client);
 
   static final FFCache _cache = FFCache();
 
@@ -183,92 +190,123 @@ class Twitter {
         'mediaStats,highlightedLabel,hasNftAvatar,voiceInfo,enrichments,superFollowMetadata,unmentionInfo,editControl,collab_control,vibe,',
   };
 
-  static Map<String, bool> gqlFeatures = {
-    "blue_business_profile_image_shape_enabled": true,
-    "freedom_of_speech_not_reach_fetch_enabled": false,
-    "graphql_is_translatable_rweb_tweet_is_translatable_enabled": false,
-    "interactive_text_enabled": false,
+
+  static const Map<String, bool> _timelineFeatures = {
+    "articles_preview_enabled": true,
+    "c9s_tweet_anatomy_moderator_badge_enabled": true,
+    "communities_web_enable_tweet_community_results_fetch": true,
+    "content_disclosure_ai_generated_indicator_enabled": true,
+    "content_disclosure_indicator_enabled": true,
+    "creator_subscriptions_tweet_preview_api_enabled": true,
+    "freedom_of_speech_not_reach_fetch_enabled": true,
+    "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
     "longform_notetweets_consumption_enabled": true,
-    "longform_notetweets_richtext_consumption_enabled": true,
-    "longform_notetweets_rich_text_read_enabled": false,
-    "responsive_web_edit_tweet_api_enabled": false,
+    "longform_notetweets_inline_media_enabled": false,
+    "longform_notetweets_rich_text_read_enabled": true,
+    "post_ctas_fetch_enabled": true,
+    "premium_content_api_read_enabled": false,
+    "profile_label_improvements_pcf_label_in_post_enabled": true,
+    "responsive_web_edit_tweet_api_enabled": true,
     "responsive_web_enhance_cards_enabled": false,
-    "responsive_web_graphql_exclude_directive_enabled": true,
-    "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-    "responsive_web_graphql_timeline_navigation_enabled": false,
-    "responsive_web_text_conversations_enabled": false,
-    "responsive_web_twitter_blue_verified_badge_is_enabled": true,
-    "spaces_2022_h2_clipping": true,
-    "spaces_2022_h2_spaces_communities": true,
-    "standardized_nudges_misinfo": false,
-    "tweet_awards_web_tipping_enabled": false,
-    "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": false,
-    "tweetypie_unmention_optimization_enabled": false,
+    "responsive_web_graphql_timeline_navigation_enabled": true,
+    "responsive_web_grok_analysis_button_from_backend": true,
+    "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
+    "responsive_web_grok_analyze_post_followups_enabled": true,
+    "responsive_web_grok_annotations_enabled": true,
+    "responsive_web_grok_community_note_auto_translation_is_enabled": true,
+    "responsive_web_grok_image_annotation_enabled": true,
+    "responsive_web_grok_imagine_annotation_enabled": true,
+    "responsive_web_grok_share_attachment_enabled": true,
+    "responsive_web_grok_show_grok_translated_post": true,
+    "responsive_web_jetfuel_frame": true,
+    "responsive_web_made_on_x_label_enabled": false,
+    "responsive_web_nested_quote_preview_enabled": true,
+    "responsive_web_profile_redirect_enabled": true,
+    "responsive_web_twitter_article_tweet_consumption_enabled": true,
+    "rweb_cashtags_composer_attachment_enabled": true,
+    "rweb_cashtags_enabled": true,
+    "rweb_conversational_replies_downvote_enabled": false,
+    "rweb_tipjar_consumption_enabled": false,
+    "rweb_sports_post_context_enabled": true,
+    "rweb_video_screen_enabled": false,
+    "standardized_nudges_misinfo": true,
+    "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
     "verified_phone_label_enabled": false,
-    "vibe_api_enabled": false,
     "view_counts_everywhere_api_enabled": true,
+    "x_elections_post_context_enabled": true,
   };
 
-  static Future<Profile> getProfileById(String id) async {
-    var uri = Uri.https('twitter.com', '/i/api/graphql/Qs44y3K0SXxItjNi6mUFQA/UserByRestId', {
-      'variables': jsonEncode({
-        'userId': id,
-        'withHighlightedLabel': true,
-        'withSafetyModeUserFields': true,
-        'withSuperFollowsUserFields': true,
-      }),
-      'features': jsonEncode({
-        'responsive_web_graphql_timeline_navigation_enabled': true,
-        'responsive_web_twitter_blue_verified_badge_is_enabled': true,
-        'verified_phone_label_enabled': true,
-      }),
-    });
+  static const Map<String, bool> _profileFeatures = {
+    "creator_subscriptions_tweet_preview_api_enabled": true,
+    "hidden_profile_subscriptions_enabled": true,
+    "highlights_tweets_tab_ui_enabled": true,
+    "profile_label_improvements_pcf_label_in_post_enabled": true,
+    "responsive_web_graphql_timeline_navigation_enabled": true,
+    "responsive_web_profile_redirect_enabled": true,
+    "responsive_web_twitter_article_notes_tab_enabled": true,
+    "rweb_tipjar_consumption_enabled": false,
+    "subscriptions_feature_can_gift_premium": false,
+    "subscriptions_verification_info_is_identity_verified_enabled": true,
+    "subscriptions_verification_info_verified_since_enabled": true,
+    "verified_phone_label_enabled": false,
+  };
 
-    return _getProfile(uri);
-  }
+  static Future<Profile> getProfileById(String id) => _getProfile(_userByRestIdUri(id));
+
+  /// Asks with the auth header of an account not saved yet, while it logs in: the other requests only use saved
+  /// accounts.
+  static Future<Profile> getProfileByIdWithAuthHeader(String id, Map<String, String> authHeader) => _getProfile(
+    _userByRestIdUri(id),
+    send: (uri) => _QuackerTwitterClient._withCheckedResponseStatusCode(
+      XRegularAccount().fetch(uri, log: XRegularAccount.log, authHeader: authHeader),
+    ),
+  );
+
+  static Uri _userByRestIdUri(String id) =>
+      Uri.https('twitter.com', '/i/api/graphql/Qs44y3K0SXxItjNi6mUFQA/UserByRestId', {
+        'variables': jsonEncode({
+          'userId': id,
+          'withHighlightedLabel': true,
+          'withSafetyModeUserFields': true,
+          'withSuperFollowsUserFields': true,
+        }),
+        'features': jsonEncode(_profileFeatures),
+      });
 
   static Future<Profile> getProfileByScreenName(String screenName) async {
     if (screenName.startsWith('@')) {
       screenName = screenName.substring(1);
     }
-    var uri = Uri.https('twitter.com', '/i/api/graphql/qW5u-DAuXpMEG0zA1F7UGQ/UserByScreenName', {
-      'variables': jsonEncode({'screen_name': screenName, "withSafetyModeUserFields": true}),
-      'features': jsonEncode({
-        "hidden_profile_likes_enabled": true,
-        "hidden_profile_subscriptions_enabled": true,
-        "rweb_tipjar_consumption_enabled": true,
-        "responsive_web_graphql_exclude_directive_enabled": true,
-        "verified_phone_label_enabled": false,
-        "subscriptions_verification_info_is_identity_verified_enabled": true,
-        "subscriptions_verification_info_verified_since_enabled": true,
-        "highlights_tweets_tab_ui_enabled": true,
-        "responsive_web_twitter_article_notes_tab_enabled": true,
-        "creator_subscriptions_tweet_preview_api_enabled": true,
-        "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-        "responsive_web_graphql_timeline_navigation_enabled": true,
-      }),
+    var uri = Uri.https('x.com', '/i/api/graphql/AMIBMjtxEEATh4z8V9GtRg/UserByScreenName', {
+      'variables': jsonEncode({'screen_name': screenName.toLowerCase(), "withGrokTranslatedBio": true}),
+      'features': jsonEncode(_profileFeatures),
+      'fieldToggles': jsonEncode({"withPayments": false, "withAuxiliaryUserLabels": true}),
     });
 
     return _getProfile(uri);
   }
 
-  static Future<Profile> _getProfile(Uri uri) async {
-    var response = await _twitterApi.client.get(uri);
-    var content = jsonDecode(response.body) as Map<String, dynamic>;
+  static Future<Profile> _getProfile(Uri uri, {Future<http.Response> Function(Uri uri)? send}) async {
+    var response = await (send ?? _twitterApi.client.get)(uri);
+    return parseProfile(jsonDecode(response.body) as Map<String, dynamic>, uri.toString());
+  }
 
+  /// Reads a UserByScreenName or UserByRestId body. Separate from the request so
+  /// a recorded response can be replayed through the very same code.
+  static Profile parseProfile(Map<String, dynamic> content, String uri) {
     var hasErrors = content.containsKey('errors');
     if (hasErrors && content['errors'] != null) {
       var errors = List.from(content['errors']);
       if (errors.isEmpty) {
-        throw TwitterError(code: 0, message: 'Unknown error', uri: uri.toString());
+        throw TwitterError(code: 0, message: 'Unknown error', uri: uri);
       } else {
-        throw TwitterError(code: errors.first['code'], message: errors.first['message'], uri: uri.toString());
+        throw TwitterError(code: errors.first['code'], message: errors.first['message'], uri: uri);
       }
     }
 
     var result = content['data']?['user']?['result'];
     if (result == null) {
-      throw TwitterError(uri: uri.toString(), code: 50, message: L10n.current.user_not_found);
+      throw TwitterError(uri: uri, code: 50, message: L10n.current.user_not_found);
     }
 
     var resultType = result['__typename'];
@@ -277,9 +315,9 @@ class Twitter {
         case 'UserUnavailable':
           var code = result['reason'];
           if (code == 'Suspended') {
-            throw TwitterError(code: 63, message: result['reason'], uri: uri.toString());
+            throw TwitterError(code: 63, message: result['reason'], uri: uri);
           } else {
-            throw TwitterError(code: -1, message: result['reason'], uri: uri.toString());
+            throw TwitterError(code: -1, message: result['reason'], uri: uri);
           }
         case 'User':
           // This means everything's fine
@@ -290,11 +328,8 @@ class Twitter {
     }
 
     var user = UserWithExtra.fromNonLegacyJson(result);
-    var pins = List<String>.from(
-      (result['legacy']?['pinned_tweet_ids_str'] as List<dynamic>?) ?? const [],
-    );
 
-    return Profile(user, pins);
+    return Profile(user, UserWithExtra.pinnedTweetIdsOf(result), postsHidden: UserWithExtra.postsHiddenOf(result));
   }
 
   // GraphQL "Following"
@@ -302,9 +337,8 @@ class Twitter {
         userId,
         count,
         cursor: cursor,
-        queryId: 'FEcMGoVOUjm0aU9BJrrGZA',
+        queryId: 'eDqlbOS46zda8jDT8dEQ_Q',
         operation: 'Following',
-        features: _followingFeatures,
       );
 
   // GraphQL "Followers"
@@ -312,9 +346,8 @@ class Twitter {
         userId,
         count,
         cursor: cursor,
-        queryId: '4yeuNabfz3qFlfncCAy8Yw',
+        queryId: 'Xe3y9_ndZ9-RtWz8zd_wpg',
         operation: 'Followers',
-        features: _followersFeatures,
       );
 
   // Shared cursor-paginated GraphQL user-list fetch (Following / Followers share
@@ -325,7 +358,6 @@ class Twitter {
     String? cursor,
     required String queryId,
     required String operation,
-    required Map<String, dynamic> features,
   }) async {
     final uri = Uri.https('x.com', '/i/api/graphql/$queryId/$operation', {
       "variables": jsonEncode({
@@ -333,17 +365,22 @@ class Twitter {
         "count": count,
         "cursor": ?cursor,
         "includePromotedContent": false,
-        "withGrokTranslatedBio": false,
+        "withGrokTranslatedBio": true,
       }),
-      "features": jsonEncode(features),
+      "features": jsonEncode(_timelineFeatures),
     });
 
-    return _twitterApi.client.get(uri).then((response) {
-      var users = PaginatedUsers()..users = [];
-      dynamic instructions = jsonDecode(
-        response.body,
-      )?["data"]?["user"]?["result"]?["timeline"]?["timeline"]?["instructions"];
-      for (final instruction in instructions) {
+    return _twitterApi.client
+        .get(uri)
+        .then((response) => parseFollows(jsonDecode(response.body) as Map<String, dynamic>));
+  }
+
+  /// Reads a Following or Followers body; both share the timeline shape.
+  static PaginatedUsers parseFollows(Map<String, dynamic> body) {
+    var users = PaginatedUsers()..users = [];
+    dynamic instructions =
+        body["data"]?["user"]?["result"]?["timeline"]?["timeline"]?["instructions"];
+    for (final instruction in instructions ?? const []) {
         if (instruction["type"] != "TimelineAddEntries" || instruction["entries"] == null) continue;
         var entries = List.from(instruction["entries"]);
         users.nextCursorStr = getCursor(entries, [], 'cursor-bottom', 'Bottom');
@@ -359,91 +396,12 @@ class Twitter {
             ..createdAt = convertTwitterDateTime(userResult["core"]?["created_at"])
             ..idStr = userResult["rest_id"];
           users.users!.add(user);
-        }
       }
-      return users;
-    });
+    }
+    return users;
   }
 
-  static const Map<String, dynamic> _followingFeatures = {
-    "rweb_video_screen_enabled": false,
-    "payments_enabled": false,
-    "profile_label_improvements_pcf_label_in_post_enabled": true,
-    "responsive_web_profile_redirect_enabled": false,
-    "rweb_tipjar_consumption_enabled": true,
-    "verified_phone_label_enabled": false,
-    "creator_subscriptions_tweet_preview_api_enabled": true,
-    "responsive_web_graphql_timeline_navigation_enabled": true,
-    "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-    "premium_content_api_read_enabled": false,
-    "communities_web_enable_tweet_community_results_fetch": true,
-    "c9s_tweet_anatomy_moderator_badge_enabled": true,
-    "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
-    "responsive_web_grok_analyze_post_followups_enabled": true,
-    "responsive_web_jetfuel_frame": true,
-    "responsive_web_grok_share_attachment_enabled": true,
-    "articles_preview_enabled": true,
-    "responsive_web_edit_tweet_api_enabled": true,
-    "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
-    "view_counts_everywhere_api_enabled": true,
-    "longform_notetweets_consumption_enabled": true,
-    "responsive_web_twitter_article_tweet_consumption_enabled": true,
-    "tweet_awards_web_tipping_enabled": false,
-    "responsive_web_grok_show_grok_translated_post": false,
-    "responsive_web_grok_analysis_button_from_backend": true,
-    "creator_subscriptions_quote_tweet_preview_enabled": false,
-    "freedom_of_speech_not_reach_fetch_enabled": true,
-    "standardized_nudges_misinfo": true,
-    "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
-    "longform_notetweets_rich_text_read_enabled": true,
-    "longform_notetweets_inline_media_enabled": true,
-    "responsive_web_grok_image_annotation_enabled": true,
-    "responsive_web_grok_imagine_annotation_enabled": true,
-    "responsive_web_grok_community_note_auto_translation_is_enabled": false,
-    "responsive_web_enhance_cards_enabled": false,
-  };
 
-  static const Map<String, dynamic> _followersFeatures = {
-    "rweb_video_screen_enabled": false,
-    "rweb_cashtags_enabled": true,
-    "profile_label_improvements_pcf_label_in_post_enabled": true,
-    "responsive_web_profile_redirect_enabled": false,
-    "rweb_tipjar_consumption_enabled": false,
-    "verified_phone_label_enabled": false,
-    "creator_subscriptions_tweet_preview_api_enabled": true,
-    "responsive_web_graphql_timeline_navigation_enabled": true,
-    "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-    "premium_content_api_read_enabled": false,
-    "communities_web_enable_tweet_community_results_fetch": true,
-    "c9s_tweet_anatomy_moderator_badge_enabled": true,
-    "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
-    "responsive_web_grok_analyze_post_followups_enabled": true,
-    "rweb_cashtags_composer_attachment_enabled": true,
-    "responsive_web_jetfuel_frame": true,
-    "responsive_web_grok_share_attachment_enabled": true,
-    "responsive_web_grok_annotations_enabled": true,
-    "articles_preview_enabled": true,
-    "responsive_web_edit_tweet_api_enabled": true,
-    "rweb_conversational_replies_downvote_enabled": false,
-    "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
-    "view_counts_everywhere_api_enabled": true,
-    "longform_notetweets_consumption_enabled": true,
-    "responsive_web_twitter_article_tweet_consumption_enabled": true,
-    "content_disclosure_indicator_enabled": true,
-    "content_disclosure_ai_generated_indicator_enabled": true,
-    "responsive_web_grok_show_grok_translated_post": true,
-    "responsive_web_grok_analysis_button_from_backend": true,
-    "post_ctas_fetch_enabled": false,
-    "freedom_of_speech_not_reach_fetch_enabled": true,
-    "standardized_nudges_misinfo": true,
-    "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
-    "longform_notetweets_rich_text_read_enabled": true,
-    "longform_notetweets_inline_media_enabled": false,
-    "responsive_web_grok_image_annotation_enabled": true,
-    "responsive_web_grok_imagine_annotation_enabled": true,
-    "responsive_web_grok_community_note_auto_translation_is_enabled": true,
-    "responsive_web_enhance_cards_enabled": false,
-  };
 
   static Future<Follows> getProfileFollows(
     String screenName,
@@ -476,24 +434,15 @@ class Twitter {
     for (var entry in addEntries) {
       var entryId = entry['entryId'] as String;
       if (entryId.startsWith('tweet-')) {
-        dynamic result;
-        final tweetResults = entry['content']['itemContent']['tweet_results'];
+        final result = entry['content']?['itemContent']?['tweet_results']?['result'];
+        final id = result?['rest_id'] ?? result?['tweet']?['rest_id'];
 
-        // This may happen for tweets that x.com cannot open neither
-        if (!tweetResults.containsKey("result")) continue;
-
-        if (tweetResults['result']["__typename"] == "TweetWithVisibilityResults") {
-          result = tweetResults['result']['tweet'];
+        if (id != null) {
+          replies.add(TweetChain(id: id, tweets: [TweetWithCard.fromGraphqlJson(result)], isPinned: false));
         } else {
-          result = tweetResults['result'];
-        }
-
-        if (result != null && result.containsKey('rest_id')) {
-          replies.add(
-            TweetChain(id: result['rest_id'], tweets: [TweetWithCard.fromGraphqlJson(result)], isPinned: false),
-          );
-        } else {
-          replies.add(TweetChain(id: entryId.substring(6), tweets: [TweetWithCard.tombstone({})], isPinned: false));
+          // Deleted posts come as an empty result, so no reason is given
+          replies.add(TweetChain(
+              id: entryId.substring(6), tweets: [TweetWithCard.tombstone(result?['tombstone'] ?? {})], isPinned: false));
         }
       }
 
@@ -522,26 +471,27 @@ class Twitter {
     return replies;
   }
 
+  /// X sends an empty `tweet_results` for a post it cannot show (the photos of @grok): skip it rather than fail the page.
+  static TweetChain? _singleTweetChain(Map<String, dynamic>? result, bool isPinned) {
+    final id = (result?['rest_id'] ?? result?['tweet']?['rest_id']) as String?;
+    if (result == null || id == null) return null;
+
+    return TweetChain(id: id, tweets: [TweetWithCard.fromGraphqlJson(result)], isPinned: isPinned);
+  }
+
   static List<TweetChain> createTweets(List<dynamic> addEntries, [bool isPinned = false]) {
     List<TweetChain> replies = [];
 
     for (var entry in addEntries) {
       var entryId = entry['entryId'] as String;
       if (entryId.startsWith('tweet-')) {
-        var result = entry['content']['itemContent']['tweet_results']['result'];
-        TweetWithCard? tweet = TweetWithCard.fromGraphqlJson(result);
-
-        replies.add(
-          TweetChain(id: result['rest_id'] ?? result['tweet']['rest_id'], tweets: [tweet], isPinned: isPinned),
-        );
-      } else if (entryId.startsWith('profile-grid-')) {
-        // We got a tweet queried from the media tab
-        for (var mediaTweet in entry['content']['items']) {
-          var result = mediaTweet['item']['itemContent']['tweet_results']['result'];
-          TweetWithCard? tweet = TweetWithCard.fromGraphqlJson(result);
-          replies.add(
-            TweetChain(id: result['rest_id'] ?? result['tweet']['rest_id'], tweets: [tweet], isPinned: isPinned),
-          );
+        final chain = _singleTweetChain(entry['content']?['itemContent']?['tweet_results']?['result'], isPinned);
+        if (chain != null) replies.add(chain);
+      } else if (entryId.startsWith('profile-grid-') || entryId.startsWith('profile-photo-grid-')) {
+        // We got a tweet queried from the media tab (videos or photos)
+        for (var mediaTweet in entry['content']?['items'] ?? const []) {
+          final chain = _singleTweetChain(mediaTweet['item']?['itemContent']?['tweet_results']?['result'], isPinned);
+          if (chain != null) replies.add(chain);
         }
       }
 
@@ -549,29 +499,24 @@ class Twitter {
         // TODO: Use as the "next page" cursor
       }
 
-      if (entryId.startsWith('profile-conversation')) {
+      // The threads of a profile, and those of a list: a post of a member with the posts around it
+      final conversation = RegExp(r'^(profile-(originals-)?|list-)conversation-').firstMatch(entryId);
+      if (conversation != null) {
         List<TweetWithCard> tweets = [];
 
         // TODO: This is missing tombstone support
-        for (var item in entry['content']['items']) {
+        for (var item in _objects(entry['content']?['items'])) {
           var itemType = item['item']?['itemContent']?['itemType'];
           if (itemType == 'TimelineTweet') {
-            if (item['item']['itemContent']['tweet_results']?['result'] != null) {
-              if (item['item']['itemContent']['tweet_results']['result']['tweet'] == null) {
-                var tweet = TweetWithCard.fromGraphqlJson(item['item']['itemContent']['tweet_results']['result']);
-                tweets.add(tweet);
-              } else {
-                var tweet = TweetWithCard.fromGraphqlJson(
-                  item['item']['itemContent']['tweet_results']['result']['tweet'],
-                );
-                tweets.add(tweet);
-              }
+            final result = item['item']?['itemContent']?['tweet_results']?['result'];
+            if (result != null) {
+              tweets.add(TweetWithCard.fromGraphqlJson(result));
             }
           }
         }
 
         // TODO: There must be a better way of getting the conversation ID
-        replies.add(TweetChain(id: entryId.replaceFirst('profile-conversation-', ''), tweets: tweets, isPinned: false));
+        replies.add(TweetChain(id: entryId.substring(conversation.end), tweets: tweets, isPinned: false));
       }
     }
     return replies;
@@ -589,50 +534,14 @@ class Twitter {
         "withBirdwatchNotes": true,
         "withVoice": true,
       }),
-      "features": jsonEncode({
-        "rweb_video_screen_enabled": false,
-        "profile_label_improvements_pcf_label_in_post_enabled": true,
-        "responsive_web_profile_redirect_enabled": false,
-        "rweb_tipjar_consumption_enabled": false,
-        "verified_phone_label_enabled": false,
-        "creator_subscriptions_tweet_preview_api_enabled": true,
-        "responsive_web_graphql_timeline_navigation_enabled": true,
-        "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-        "premium_content_api_read_enabled": false,
-        "communities_web_enable_tweet_community_results_fetch": true,
-        "c9s_tweet_anatomy_moderator_badge_enabled": true,
-        "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
-        "responsive_web_grok_analyze_post_followups_enabled": true,
-        "responsive_web_jetfuel_frame": true,
-        "responsive_web_grok_share_attachment_enabled": true,
-        "responsive_web_grok_annotations_enabled": true,
-        "articles_preview_enabled": true,
-        "responsive_web_edit_tweet_api_enabled": true,
-        "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
-        "view_counts_everywhere_api_enabled": true,
-        "longform_notetweets_consumption_enabled": true,
-        "responsive_web_twitter_article_tweet_consumption_enabled": true,
-        "tweet_awards_web_tipping_enabled": false,
-        "content_disclosure_indicator_enabled": true,
-        "content_disclosure_ai_generated_indicator_enabled": true,
-        "responsive_web_grok_show_grok_translated_post": false,
-        "responsive_web_grok_analysis_button_from_backend": true,
-        "post_ctas_fetch_enabled": true,
-        "freedom_of_speech_not_reach_fetch_enabled": true,
-        "standardized_nudges_misinfo": true,
-        "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
-        "longform_notetweets_rich_text_read_enabled": true,
-        "longform_notetweets_inline_media_enabled": false,
-        "responsive_web_grok_image_annotation_enabled": true,
-        "responsive_web_grok_imagine_annotation_enabled": true,
-        "responsive_web_grok_community_note_auto_translation_is_enabled": false,
-        "responsive_web_enhance_cards_enabled": false,
-      }),
+      "features": jsonEncode(_timelineFeatures),
       "fieldToggles": jsonEncode({
+        "withPayments": false,
+        "withDmBlocks": false,
         "withArticleRichContentState": true,
         "withArticlePlainText": false,
-        "withArticleSummaryText": false,
-        "withArticleVoiceOver": false,
+        "withArticleSummaryText": true,
+        "withArticleVoiceOver": true,
         "withGrokAnalyze": false,
         "withDisallowedReplyControls": false,
       }),
@@ -643,17 +552,21 @@ class Twitter {
 
     if (cursor != null) {
       variables['cursor'] = cursor;
+      variables['referrer'] = 'tweet';
     }
 
     defaultParam["variables"] = json.encode(variables);
 
     var response = await _twitterApi.client.get(
-      Uri.https('x.com', '/i/api/graphql/xIYgDwjboktoFeXe_fgacw/TweetDetail', defaultParam),
+      Uri.https('x.com', '/i/api/graphql/dQDdKtt882nl-Km98FJGSQ/TweetDetail', defaultParam),
     );
 
-    var result = json.decode(response.body);
+    return parseTweetDetail(json.decode(response.body) as Map<String, dynamic>);
+  }
 
-    var instructions = List.from(result?['data']?['threaded_conversation_with_injections_v2']?['instructions'] ?? []);
+  /// Reads a TweetDetail body: the focal tweet and the conversation under it.
+  static TweetStatus parseTweetDetail(Map<String, dynamic> result) {
+    var instructions = List.from(result['data']?['threaded_conversation_with_injections_v2']?['instructions'] ?? []);
     if (instructions.isEmpty) {
       return TweetStatus(chains: [], cursorBottom: null, cursorTop: null);
     }
@@ -669,93 +582,258 @@ class Twitter {
     // TODO: Could this use createUnconversationedChains at some point?
     var chains = createTweetChains(addEntries);
 
-    String? cursorBottom = getCursor(addEntries, repEntries, 'cursor-bottom', 'Bottom');
+    String? cursorBottom = _endsAtBottom(instructions) ? null : getCursor(addEntries, repEntries, 'cursor-bottom', 'Bottom');
     String? cursorTop = getCursor(addEntries, repEntries, 'cursor-top', 'Top');
 
     return TweetStatus(chains: chains, cursorBottom: cursorBottom, cursorTop: cursorTop);
   }
 
+  /// X still hands a Bottom cursor when nothing follows, but then ends the timeline at the bottom too, and the
+  /// website does not ask for the next page.
+  static bool _endsAtBottom(List<dynamic> instructions) =>
+      instructions.any((e) => e['type'] == 'TimelineTerminateTimeline' && e['direction'] == 'Bottom');
+
+  /// What the website sends for a typed search, tab by tab.
+  static Uri _searchUri(String query, String product, int count, String? cursor) {
+    return Uri.https('x.com', '/i/api/graphql/vLHjqbDv7TPFMBkIIO1nOA/SearchTimeline', {
+      'variables': jsonEncode({
+        "rawQuery": query,
+        "count": count,
+        "cursor": ?cursor,
+        "querySource": "typed_query",
+        "product": product,
+        "withGrokTranslatedBio": product == "People" || product == "Top",
+        "withQuickPromoteEligibilityTweetFields": false,
+      }),
+      'features': jsonEncode(_timelineFeatures),
+    });
+  }
+
   static Future<TweetStatus> searchTweets(
-    String query,
-    bool includeReplies, {
+    String query, {
     int limit = 20,
     String? cursor,
     String product = "Latest",
   }) async {
-    var variables = {
-      "rawQuery": query,
-      "count": limit.toString(),
-      "querySource": "typed_query",
-      "product": product,
-      "withGrokTranslatedBio": true,
-      "withQuickPromoteEligibilityTweetFields": false,
-    };
+    var response = await _twitterApi.client.get(_searchUri(query, product, limit, cursor));
+    return parseSearchTimeline(
+      json.decode(response.body) as Map<String, dynamic>,
+      product: product,
+    );
+  }
 
-    var features = {
-      "rweb_video_screen_enabled": false,
-      "rweb_cashtags_enabled": true,
-      "profile_label_improvements_pcf_label_in_post_enabled": true,
-      "responsive_web_profile_redirect_enabled": false,
-      "rweb_tipjar_consumption_enabled": false,
-      "verified_phone_label_enabled": false,
-      "creator_subscriptions_tweet_preview_api_enabled": true,
-      "responsive_web_graphql_timeline_navigation_enabled": true,
-      "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-      "premium_content_api_read_enabled": false,
-      "communities_web_enable_tweet_community_results_fetch": true,
-      "c9s_tweet_anatomy_moderator_badge_enabled": true,
-      "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
-      "responsive_web_grok_analyze_post_followups_enabled": true,
-      "rweb_cashtags_composer_attachment_enabled": true,
-      "responsive_web_jetfuel_frame": true,
-      "responsive_web_grok_share_attachment_enabled": true,
-      "responsive_web_grok_annotations_enabled": true,
-      "articles_preview_enabled": true,
-      "responsive_web_edit_tweet_api_enabled": true,
-      "rweb_conversational_replies_downvote_enabled": false,
-      "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
-      "view_counts_everywhere_api_enabled": true,
-      "longform_notetweets_consumption_enabled": true,
-      "responsive_web_twitter_article_tweet_consumption_enabled": true,
-      "content_disclosure_indicator_enabled": true,
-      "content_disclosure_ai_generated_indicator_enabled": true,
-      "responsive_web_grok_show_grok_translated_post": true,
-      "responsive_web_grok_analysis_button_from_backend": true,
-      "post_ctas_fetch_enabled": true,
-      "freedom_of_speech_not_reach_fetch_enabled": true,
-      "standardized_nudges_misinfo": true,
-      "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
-      "longform_notetweets_rich_text_read_enabled": true,
-      "longform_notetweets_inline_media_enabled": false,
-      "responsive_web_grok_image_annotation_enabled": true,
-      "responsive_web_grok_imagine_annotation_enabled": true,
-      "responsive_web_grok_community_note_auto_translation_is_enabled": true,
-      "responsive_web_enhance_cards_enabled": false,
-    };
-
-    if (cursor != null) {
-      variables['cursor'] = cursor;
+  /// Reads a SearchTimeline body. The Media tab answers with a grid of modules
+  /// rather than a list of entries, hence the branch.
+  static TweetStatus parseSearchTimeline(
+    Map<String, dynamic> result, {
+    String product = "Latest",
+  }) {
+    var timeline = result['data']?['search_by_raw_query']?['search_timeline'];
+    final error = XApiError.fromBody(result);
+    if (timeline?['timeline'] == null) {
+      return error == null ? TweetStatus(chains: [], cursorBottom: null, cursorTop: null) : throw error;
     }
 
-    var uri = Uri.https('x.com', '/i/api/graphql/-TFXKoMnMTKdEXcCn-eahw/SearchTimeline', {
-      'variables': jsonEncode(variables),
-      'features': jsonEncode(features),
+    final status = product == "Media"
+        ? _createChainsFromGridModule(timeline)
+        : createUnconversationedChainsGraphql(timeline, 'tweet', [], true);
+    return status.withError(error);
+  }
+
+  static const Map<String, bool> _communityFeatures = {
+    "c9s_list_members_action_api_enabled": false,
+    "c9s_superc9s_indication_enabled": false,
+  };
+
+  static Future<Community> getCommunity(String id) async {
+    final uri = Uri.https('x.com', '/i/api/graphql/-ElI1vg3dYbttVMhBhGdLw/CommunityQuery', {
+      'variables': jsonEncode({'communityId': id}),
+      'features': jsonEncode(_communityFeatures),
     });
+    final response = await _twitterApi.client.get(uri);
+    return Community.fromGraphql(jsonDecode(response.body) as Map<String, dynamic>) ?? (throw NotFoundException());
+  }
 
-    var response = await _twitterApi.client.get(uri);
-    var result = json.decode(response.body);
+  static Future<TweetStatus> getCommunityTweets(String id,
+      {String? cursor, CommunityRanking ranking = CommunityRanking.top}) async {
+    final uri = Uri.https('x.com', '/i/api/graphql/bKYFeT4aNUQDMHx4gyXIoQ/CommunityTweetsTimeline', {
+      'variables': jsonEncode({
+        'communityId': id,
+        'count': 20,
+        'cursor': ?cursor,
+        'displayLocation': 'Community',
+        'rankingMode': ranking.rankingMode,
+        'withCommunity': true,
+      }),
+      'features': jsonEncode(_timelineFeatures),
+    });
+    final response = await _twitterApi.client.get(uri);
+    return parseCommunityTimeline(jsonDecode(response.body) as Map<String, dynamic>);
+  }
 
-    var timeline = result?['data']?['search_by_raw_query']?['search_timeline'];
-    if (timeline == null) {
+  static Future<CursorPage<String, UserWithExtra>> getCommunityMembers(String id, {String? cursor}) async {
+    final uri = Uri.https('x.com', '/i/api/graphql/woAp_YdzAdqnWDrqLTNpAw/membersSliceTimeline_Query', {
+      'variables': jsonEncode({'communityId': id, 'cursor': cursor}),
+    });
+    final response = await _twitterApi.client.get(uri);
+    return parseCommunityMembers(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  static CursorPage<String, UserWithExtra> parseCommunityMembers(Map<String, dynamic> body) {
+    final slice = body['data']?['communityResults']?['result']?['members_slice'];
+    final items = slice?['items_results'];
+    return (
+      items: _shownUsers((items is List ? items : const []).map((item) => item is Map ? item['result'] : null)),
+      nextCursor: slice?['slice_info']?['next_cursor'] as String?,
+    );
+  }
+
+  /// Keeps the users that can be shown. A user needs a handle to be opened and a name to be shown.
+  static List<UserWithExtra> _shownUsers(Iterable<dynamic> results) => results
+      .whereType<Map<String, dynamic>>()
+      .where((user) => user['rest_id'] != null && user['core']?['screen_name'] != null)
+      .where((user) => user['core']?['name'] != null)
+      .map(UserWithExtra.fromNonLegacyJson)
+      .toList(growable: false);
+
+  static Future<CursorPage<String, Community>> searchCommunities(String query, {String? cursor}) async {
+    final uri = Uri.https('x.com', '/i/api/graphql/HKgnJbw10TZW41Na4ToaSw/CommunitiesSearchQuery', {
+      'variables': jsonEncode({'query': query, 'cursor': cursor}),
+    });
+    final response = await _twitterApi.client.get(uri);
+    return parseCommunitiesSearch(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  static CursorPage<String, Community> parseCommunitiesSearch(Map<String, dynamic> body) {
+    final slice = body['data']?['communities_search_slice'];
+    final items = slice?['items_results'];
+    return (
+      items: (items is List ? items : const [])
+          .map((item) => Community.fromResult(item is Map ? item['result'] : null))
+          .nonNulls
+          .toList(growable: false),
+      nextCursor: slice?['slice_info']?['next_cursor'] as String?,
+    );
+  }
+
+  static TweetStatus parseCommunityTimeline(Map<String, dynamic> body) {
+    final timeline = body['data']?['communityResults']?['result']?['ranked_community_timeline'];
+    if (timeline is! Map<String, dynamic> || timeline['timeline']?['instructions'] is! List) {
       return TweetStatus(chains: [], cursorBottom: null, cursorTop: null);
     }
-
-    if (product == "Media") {
-      return _createChainsFromGridModule(timeline);
-    }
-
-    return createUnconversationedChainsGraphql(timeline, 'tweet', [], true, includeReplies);
+    return createUnconversationedChainsGraphql(timeline, 'tweet', [], true);
   }
+
+  static const Map<String, bool> _listFeatures = {
+    "profile_label_improvements_pcf_label_in_post_enabled": true,
+    "responsive_web_graphql_timeline_navigation_enabled": true,
+    "responsive_web_profile_redirect_enabled": true,
+    "rweb_tipjar_consumption_enabled": false,
+    "verified_phone_label_enabled": false,
+  };
+
+  static Future<XList> getList(String id) async {
+    final uri = Uri.https('x.com', '/i/api/graphql/T-YE5ZY0cd0UVtWu8AP04Q/ListByRestId', {
+      'variables': jsonEncode({'listId': id}),
+      'features': jsonEncode(_listFeatures),
+    });
+    final response = await _twitterApi.client.get(uri);
+    return XList.fromGraphql(jsonDecode(response.body) as Map<String, dynamic>) ?? (throw NotFoundException());
+  }
+
+  /// The latest posts of the members of a list.
+  static Future<TweetStatus> getListTweets(String id, {String? cursor}) async {
+    final response = await _twitterApi.client.get(_listTimelineUri('UMc_lPEeKz_WiKSY8ZT7yw/ListLatestTweetsTimeline', id, cursor));
+    return parseListTweets(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  static Future<CursorPage<String, UserWithExtra>> getListMembers(String id, {String? cursor}) async {
+    final response = await _twitterApi.client.get(_listTimelineUri('vgA6FHTOKJQ1rJ7iiHc0xw/ListMembers', id, cursor));
+    return parseListMembers(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  static Future<CursorPage<String, UserWithExtra>> getListFollowers(String id, {String? cursor}) async {
+    final response =
+        await _twitterApi.client.get(_listTimelineUri('QSCka9VX6mjOARoPtihe0Q/ListSubscribers', id, cursor));
+    return parseListFollowers(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  static Uri _listTimelineUri(String path, String id, String? cursor) =>
+      Uri.https('x.com', '/i/api/graphql/$path', {
+        'variables': jsonEncode({'listId': id, 'count': 20, 'cursor': ?cursor}),
+        'features': jsonEncode(_timelineFeatures),
+      });
+
+  static TweetStatus parseListTweets(Map<String, dynamic> body) {
+    final instructions = _objects(body['data']?['list']?['tweets_timeline']?['timeline']?['instructions']).toList();
+    final entries = _addedEntries(instructions);
+    return TweetStatus(
+      chains: createTweets(entries),
+      cursorBottom: _nextCursor(instructions),
+      cursorTop: null,
+    );
+  }
+
+  static CursorPage<String, UserWithExtra> parseListMembers(Map<String, dynamic> body) =>
+      _parseListUsers(body['data']?['list']?['members_timeline']);
+
+  static CursorPage<String, UserWithExtra> parseListFollowers(Map<String, dynamic> body) =>
+      _parseListUsers(body['data']?['list']?['subscribers_timeline']);
+
+  /// Reads a page of the members or of the followers of a list.
+  static CursorPage<String, UserWithExtra> _parseListUsers(dynamic timeline) {
+    final instructions = _objects(timeline?['timeline']?['instructions']).toList();
+    return (
+      items: _shownUsers(
+        _addedEntries(instructions).map((entry) => entry['content']?['itemContent']?['user_results']?['result']),
+      ),
+      nextCursor: _nextCursor(instructions),
+    );
+  }
+
+  static Future<CursorPage<String, XList>> searchLists(String query, {String? cursor}) async {
+    final response = await _twitterApi.client.get(_searchUri(query, 'Lists', 20, cursor));
+    return parseListsSearch(jsonDecode(response.body) as Map<String, dynamic>);
+  }
+
+  /// Reads the Lists tab of a search. The first page puts the lists in a module. The next pages add theirs to it.
+  static CursorPage<String, XList> parseListsSearch(Map<String, dynamic> body) {
+    final instructions =
+        _objects(body['data']?['search_by_raw_query']?['search_timeline']?['timeline']?['instructions']).toList();
+    return (
+      items: _moduleItems(instructions)
+          .map((item) => XList.fromResult(item['item']?['itemContent']?['list']))
+          .nonNulls
+          .toList(growable: false),
+      nextCursor: _nextCursor(instructions),
+    );
+  }
+
+  /// The items in the modules of a page, and the items the page adds to the modules of an earlier page.
+  static List<Map<String, dynamic>> _moduleItems(List<Map<String, dynamic>> instructions) => [
+    ..._addedEntries(instructions).expand((entry) => _objects(entry['content']?['items'])),
+    ...instructions
+        .where((instruction) => instruction['type'] == 'TimelineAddToModule')
+        .expand((instruction) => _objects(instruction['moduleItems'])),
+  ];
+
+  static List<Map<String, dynamic>> _addedEntries(dynamic instructions) => _objects(instructions)
+      .where((instruction) => instruction['type'] == 'TimelineAddEntries')
+      .expand((instruction) => _objects(instruction['entries']))
+      .toList();
+
+  /// The cursor of the next page, or null when the page is the last.
+  static String? _nextCursor(List<Map<String, dynamic>> instructions) =>
+      _endsAtBottom(instructions) ? null : _bottomCursor(_addedEntries(instructions));
+
+  /// Finds the Bottom cursor. Unlike getCursor, it does not fail when some entries have another shape.
+  static String? _bottomCursor(List<Map<String, dynamic>> entries) => entries
+      .map((entry) => entry['content'])
+      .whereType<Map<String, dynamic>>()
+      .firstWhereOrNull((content) => content['cursorType'] == 'Bottom')?['value'] as String?;
+
+  static Iterable<Map<String, dynamic>> _objects(dynamic list) =>
+      (list is List ? list : const []).whereType<Map<String, dynamic>>();
 
   static TweetStatus _createChainsFromGridModule(Map<String, dynamic> timeline) {
     var instructions = List.from(timeline['timeline']?['instructions'] ?? []);
@@ -789,50 +867,8 @@ class Twitter {
     return TweetStatus(chains: chains, cursorBottom: cursorBottom, cursorTop: cursorTop);
   }
 
-  static Future<List<UserWithExtra>> searchUsers(String query, {int limit = 25, String? cursor}) async {
-    var variables = {
-      "rawQuery": query,
-      "count": limit.toString(),
-      "querySource": "typed_query",
-      "product": 'People',
-      "withDownvotePerspective": false,
-      "withReactionsMetadata": false,
-      "withReactionsPerspective": false,
-    };
-
-    var searchFeatures = {
-      "responsive_web_graphql_exclude_directive_enabled": true,
-      "verified_phone_label_enabled": true,
-      "creator_subscriptions_tweet_preview_api_enabled": true,
-      "responsive_web_graphql_timeline_navigation_enabled": true,
-      "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-      "c9s_tweet_anatomy_moderator_badge_enabled": true,
-      "tweetypie_unmention_optimization_enabled": true,
-      "responsive_web_edit_tweet_api_enabled": true,
-      "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
-      "view_counts_everywhere_api_enabled": true,
-      "longform_notetweets_consumption_enabled": true,
-      "responsive_web_twitter_article_tweet_consumption_enabled": true,
-      "tweet_awards_web_tipping_enabled": false,
-      "freedom_of_speech_not_reach_fetch_enabled": true,
-      "standardized_nudges_misinfo": true,
-      "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
-      "rweb_video_timestamps_enabled": true,
-      "longform_notetweets_rich_text_read_enabled": true,
-      "longform_notetweets_inline_media_enabled": true,
-      "responsive_web_enhance_cards_enabled": false,
-    };
-
-    if (cursor != null) {
-      variables['cursor'] = cursor;
-    }
-
-    var uri = Uri.https('twitter.com', '/i/api/graphql/-KWrbTBsPifMuLUqqDiU_A/SearchTimeline', {
-      'variables': jsonEncode(variables),
-      'features': jsonEncode(searchFeatures),
-    });
-
-    var response = await _twitterApi.client.get(uri);
+  static Future<List<UserWithExtra>> searchUsers(String query, {int limit = 20, String? cursor}) async {
+    var response = await _twitterApi.client.get(_searchUri(query, 'People', limit, cursor));
     if (response.body.isEmpty) {
       return [];
     }
@@ -857,15 +893,10 @@ class Twitter {
 
     return addEntries
         .where((entry) => entry['entryId']?.startsWith('user-'))
-        .where((entry) => entry['content']?['itemContent']?['user_results']?['result']?['legacy'] != null)
-        .map((entry) {
-          var res = entry['content']['itemContent']['user_results']['result'];
-          return UserWithExtra.fromJson({
-            ...res['legacy'],
-            'id_str': res['rest_id'],
-            'ext_is_blue_verified': res['is_blue_verified'],
-          });
-        })
+        .map((entry) => entry['content']?['itemContent']?['user_results']?['result'])
+        .whereType<Map<String, dynamic>>()
+        .where((result) => result['rest_id'] != null)
+        .map(UserWithExtra.fromNonLegacyJson)
         .toList();
   }
 
@@ -890,10 +921,9 @@ class Twitter {
   }
 
   static Future<TweetStatus> getTimelineTweets(
-    String id,
     String type, {
     List<String>? pinnedTweets,
-    int count = 10,
+    int count = 20,
     String? cursor,
     bool includeReplies = true,
     bool includeRetweets = true,
@@ -902,26 +932,24 @@ class Twitter {
   }) async {
     bool showPinnedTweet = true;
     Map<String, Object> defaultUserTweetsParam = {
-      "variables":
-          "{\"userId\":\"160534877\",\"count\":$count,\"includePromotedContent\":false,\"withQuickPromoteEligibilityTweetFields\":true,\"withVoice\":true,\"withV2Timeline\":true}",
-      "features":
-          "{\"rweb_lists_timeline_redesign_enabled\":true,\"responsive_web_graphql_exclude_directive_enabled\":true,\"verified_phone_label_enabled\":true,\"creator_subscriptions_tweet_preview_api_enabled\":true,\"responsive_web_graphql_timeline_navigation_enabled\":true,\"responsive_web_graphql_skip_user_profile_image_extensions_enabled\":false,\"tweetypie_unmention_optimization_enabled\":true,\"responsive_web_edit_tweet_api_enabled\":true,\"graphql_is_translatable_rweb_tweet_is_translatable_enabled\":true,\"view_counts_everywhere_api_enabled\":true,\"longform_notetweets_consumption_enabled\":true,\"responsive_web_twitter_article_tweet_consumption_enabled\":false,\"tweet_awards_web_tipping_enabled\":false,\"freedom_of_speech_not_reach_fetch_enabled\":true,\"standardized_nudges_misinfo\":true,\"tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled\":true,\"longform_notetweets_rich_text_read_enabled\":true,\"longform_notetweets_inline_media_enabled\":true,\"responsive_web_media_download_video_enabled\":false,\"responsive_web_enhance_cards_enabled\":false}",
-      "fieldToggles": "{\"withAuxiliaryUserLabels\":false,\"withArticleRichContentState\":false}",
+      "variables": jsonEncode({
+        "count": count,
+        "cursor": ?cursor,
+        "includePromotedContent": true,
+        // Only sent by the website when the timeline is first opened
+        if (cursor == null) "requestContext": "launch",
+        "withCommunity": true,
+      }),
+      "features": jsonEncode(_timelineFeatures),
+      "fieldToggles": jsonEncode({"withPayments": false}),
     };
 
-    Map<String, dynamic> variables = json.decode(defaultUserTweetsParam["variables"].toString());
-    variables["userId"] = id;
-    if (cursor != null) {
-      variables['cursor'] = cursor;
-    }
-    defaultUserTweetsParam["variables"] = json.encode(variables);
-
     var response = await _twitterApi.client.get(
-      Uri.https('twitter.com', 'i/api/graphql/W4Tpu1uueTGK53paUgxF0Q/HomeTimeline', defaultUserTweetsParam),
+      Uri.https('x.com', '/i/api/graphql/KmJCeZ__ef1fNos7tKN_fg/HomeTimeline', defaultUserTweetsParam),
     );
     var result = json.decode(response.body);
     //if this page is not first one on the profile page, dont add pinned tweet
-    if (variables['cursor'] != null) showPinnedTweet = false;
+    if (cursor != null) showPinnedTweet = false;
     return createTimelineChains(
       result,
       'tweet',
@@ -932,6 +960,32 @@ class Twitter {
       getTweetsCounter,
       incrementTweetsCounter,
     );
+  }
+
+  static const _postsVariables = {
+    "includePromotedContent": true,
+    "withQuickPromoteEligibilityTweetFields": true,
+    "withVoice": true,
+  };
+
+  static const _mediaVariables = {
+    "includePromotedContent": false,
+    "withClientEventToken": false,
+    "withBirdwatchNotes": false,
+    "withVoice": true,
+  };
+
+  /// The web's Media tab is split in two requests: videos (`media`) and photos.
+  static ({String path, Map<String, Object> variables}) _userTimeline(String type, bool includeReplies) {
+    return switch (type) {
+      "media" => (path: "/i/api/graphql/1UmMb8X-BFHS98GG6DyRsQ/UserVideoTimeline", variables: _mediaVariables),
+      "photos" => (path: "/i/api/graphql/zk9sfrhiW8gNjQUP-hwung/UserPhotoTimeline", variables: _mediaVariables),
+      _ when includeReplies => (
+          path: "/i/api/graphql/FmuxExUC21Xn_C2NwtX5sQ/UserTweetsAndReplies",
+          variables: {..._postsVariables, "withCommunity": true},
+        ),
+      _ => (path: "/i/api/graphql/ZFKu1DFS63hgrkLzR3Hsdw/UserOriginalsTimeline", variables: _postsVariables),
+    };
   }
 
   static Future<TweetStatus> getTweets(
@@ -948,155 +1002,13 @@ class Twitter {
     bool showPinnedTweet = true;
     var query = {...defaultParams, 'count': count.toString()};
 
+    final timeline = _userTimeline(type, includeReplies);
     Map<String, Object> defaultUserTweetsParam = {
-      "variables": jsonEncode({
-        "userId": "8341362",
-        "count": 20,
-        "includePromotedContent": true,
-        "withQuickPromoteEligibilityTweetFields": true,
-        "withVoice": true,
-      }),
-      "features": jsonEncode({
-        "rweb_video_screen_enabled": false,
-        "rweb_cashtags_enabled": false,
-        "profile_label_improvements_pcf_label_in_post_enabled": true,
-        "responsive_web_profile_redirect_enabled": false,
-        "rweb_tipjar_consumption_enabled": false,
-        "verified_phone_label_enabled": false,
-        "creator_subscriptions_tweet_preview_api_enabled": true,
-        "responsive_web_graphql_timeline_navigation_enabled": true,
-        "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-        "premium_content_api_read_enabled": false,
-        "communities_web_enable_tweet_community_results_fetch": true,
-        "c9s_tweet_anatomy_moderator_badge_enabled": true,
-        "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
-        "responsive_web_grok_analyze_post_followups_enabled": true,
-        "responsive_web_jetfuel_frame": true,
-        "responsive_web_grok_share_attachment_enabled": true,
-        "responsive_web_grok_annotations_enabled": true,
-        "articles_preview_enabled": true,
-        "responsive_web_edit_tweet_api_enabled": true,
-        "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
-        "view_counts_everywhere_api_enabled": true,
-        "longform_notetweets_consumption_enabled": true,
-        "responsive_web_twitter_article_tweet_consumption_enabled": true,
-        "content_disclosure_indicator_enabled": true,
-        "content_disclosure_ai_generated_indicator_enabled": true,
-        "responsive_web_grok_show_grok_translated_post": true,
-        "responsive_web_grok_analysis_button_from_backend": true,
-        "post_ctas_fetch_enabled": true,
-        "freedom_of_speech_not_reach_fetch_enabled": true,
-        "standardized_nudges_misinfo": true,
-        "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
-        "longform_notetweets_rich_text_read_enabled": true,
-        "longform_notetweets_inline_media_enabled": false,
-        "responsive_web_grok_image_annotation_enabled": true,
-        "responsive_web_grok_imagine_annotation_enabled": true,
-        "responsive_web_grok_community_note_auto_translation_is_enabled": true,
-        "responsive_web_enhance_cards_enabled": false,
-      }),
-      "fieldToggles": jsonEncode({"withArticlePlainText": false}),
+      "variables": jsonEncode({...timeline.variables, "userId": id, "count": count, "cursor": ?cursor}),
+      "features": jsonEncode(_timelineFeatures),
+      "fieldToggles": jsonEncode({"withPayments": false, "withArticlePlainText": false}),
     };
-
-    if (includeReplies) {
-      defaultUserTweetsParam["features"] = jsonEncode({
-        "rweb_video_screen_enabled": false,
-        "rweb_cashtags_enabled": false,
-        "profile_label_improvements_pcf_label_in_post_enabled": true,
-        "responsive_web_profile_redirect_enabled": false,
-        "rweb_tipjar_consumption_enabled": false,
-        "verified_phone_label_enabled": false,
-        "creator_subscriptions_tweet_preview_api_enabled": true,
-        "responsive_web_graphql_timeline_navigation_enabled": true,
-        "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-        "premium_content_api_read_enabled": false,
-        "communities_web_enable_tweet_community_results_fetch": true,
-        "c9s_tweet_anatomy_moderator_badge_enabled": true,
-        "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
-        "responsive_web_grok_analyze_post_followups_enabled": true,
-        "responsive_web_jetfuel_frame": true,
-        "responsive_web_grok_share_attachment_enabled": true,
-        "responsive_web_grok_annotations_enabled": true,
-        "articles_preview_enabled": true,
-        "responsive_web_edit_tweet_api_enabled": true,
-        "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
-        "view_counts_everywhere_api_enabled": true,
-        "longform_notetweets_consumption_enabled": true,
-        "responsive_web_twitter_article_tweet_consumption_enabled": true,
-        "content_disclosure_indicator_enabled": true,
-        "content_disclosure_ai_generated_indicator_enabled": true,
-        "responsive_web_grok_show_grok_translated_post": true,
-        "responsive_web_grok_analysis_button_from_backend": true,
-        "post_ctas_fetch_enabled": true,
-        "freedom_of_speech_not_reach_fetch_enabled": true,
-        "standardized_nudges_misinfo": true,
-        "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
-        "longform_notetweets_rich_text_read_enabled": true,
-        "longform_notetweets_inline_media_enabled": false,
-        "responsive_web_grok_image_annotation_enabled": true,
-        "responsive_web_grok_imagine_annotation_enabled": true,
-        "responsive_web_grok_community_note_auto_translation_is_enabled": true,
-        "responsive_web_enhance_cards_enabled": false
-      });
-
-      defaultUserTweetsParam["filedToggles"] = jsonEncode({"withArticlePlainText": false});
-    } else if (type == "media") {
-      defaultUserTweetsParam["features"] = jsonEncode({
-        "rweb_video_screen_enabled": false,
-        "payments_enabled": false,
-        "profile_label_improvements_pcf_label_in_post_enabled": true,
-        "responsive_web_profile_redirect_enabled": false,
-        "rweb_tipjar_consumption_enabled": true,
-        "verified_phone_label_enabled": false,
-        "creator_subscriptions_tweet_preview_api_enabled": true,
-        "responsive_web_graphql_timeline_navigation_enabled": true,
-        "responsive_web_graphql_skip_user_profile_image_extensions_enabled": false,
-        "premium_content_api_read_enabled": false,
-        "communities_web_enable_tweet_community_results_fetch": true,
-        "c9s_tweet_anatomy_moderator_badge_enabled": true,
-        "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
-        "responsive_web_grok_analyze_post_followups_enabled": true,
-        "responsive_web_jetfuel_frame": true,
-        "responsive_web_grok_share_attachment_enabled": true,
-        "articles_preview_enabled": true,
-        "responsive_web_edit_tweet_api_enabled": true,
-        "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
-        "view_counts_everywhere_api_enabled": true,
-        "longform_notetweets_consumption_enabled": true,
-        "responsive_web_twitter_article_tweet_consumption_enabled": true,
-        "tweet_awards_web_tipping_enabled": false,
-        "responsive_web_grok_show_grok_translated_post": false,
-        "responsive_web_grok_analysis_button_from_backend": true,
-        "creator_subscriptions_quote_tweet_preview_enabled": false,
-        "freedom_of_speech_not_reach_fetch_enabled": true,
-        "standardized_nudges_misinfo": true,
-        "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
-        "longform_notetweets_rich_text_read_enabled": true,
-        "longform_notetweets_inline_media_enabled": true,
-        "responsive_web_grok_image_annotation_enabled": true,
-        "responsive_web_grok_imagine_annotation_enabled": true,
-        "responsive_web_grok_community_note_auto_translation_is_enabled": false,
-        "responsive_web_enhance_cards_enabled": false,
-      });
-      defaultUserTweetsParam["filedToggles"] = jsonEncode({"withArticlePlainText": false});
-    }
-
-    Map<String, dynamic> variables = json.decode(defaultUserTweetsParam["variables"].toString());
-    variables["userId"] = id;
-    if (cursor != null) {
-      variables['cursor'] = cursor;
-    }
-    variables['count'] = count;
-    defaultUserTweetsParam["variables"] = json.encode(variables);
-
-    late String path;
-    if (type == "media") {
-      path = "/i/api/graphql/36oKqyQ7E_9CmtONGjJRsA/UserMedia";
-    } else {
-      path = includeReplies
-          ? "/i/api/graphql/T52C7z3XOxUTSsIn1sQ5MA/UserTweetsAndReplies"
-          : '/i/api/graphql/2GIWTr7XwadIixZDtyXd4A/UserTweets';
-    }
+    final path = timeline.path;
 
     var response = await _twitterApi.client.get(Uri.https('x.com', path, defaultUserTweetsParam));
 
@@ -1107,7 +1019,7 @@ class Twitter {
     var result = json.decode(response.body);
 
     //if this page is not first one on the profile page, dont add pinned tweet
-    if (variables['cursor'] != null) showPinnedTweet = false;
+    if (cursor != null) showPinnedTweet = false;
     return createUnconversationedChains(
       result,
       'tweet',
@@ -1167,7 +1079,6 @@ class Twitter {
     String tweetIndicator,
     List<String> pinnedTweets,
     bool mapToThreads,
-    bool includeReplies,
   ) {
     var instructions = List.from(result['timeline']['instructions']);
     if (instructions.isEmpty || !instructions.any((e) => e['type'] == 'TimelineAddEntries')) {
@@ -1180,7 +1091,7 @@ class Twitter {
     String? cursorBottom = getCursor(addEntries, repEntries, 'cursor-bottom', 'Bottom');
     String? cursorTop = getCursor(addEntries, repEntries, 'cursor-top', 'Top');
 
-    var tweets = _createTweetsGraphql(tweetIndicator, addEntries, includeReplies);
+    var tweets = _createTweetsGraphql(tweetIndicator, addEntries);
 
     // First, get all the IDs of the tweets we need to display.
     String? entryRestId(dynamic e) {
@@ -1267,7 +1178,7 @@ class Twitter {
 
     for (final addModEntry in addModEntries) {
       final entryId = addModEntry['entryId'] as String? ?? addModEntry['entry_id'] as String? ?? '';
-      if (entryId.startsWith('profile-grid-')) {
+      if (entryId.startsWith('profile-grid-') || entryId.startsWith('profile-photo-grid-')) {
         Map<String, dynamic>? result = addModEntry['item']?['content']?['tweetResult']?['result'];
         result ??= addModEntry['item']?['itemContent']?['tweet_results']?['result'];
         result ??= addModEntry['item']?['content']?['tweet_results']?['result'];
@@ -1348,7 +1259,6 @@ class Twitter {
   static Map<String, TweetWithCard> _createTweetsGraphql(
     String entryPrefix,
     List<dynamic> allTweets,
-    bool includeReplies,
   ) {
     bool includeTweet(dynamic t) {
       // Exclude any items that aren't tweets
@@ -1387,14 +1297,6 @@ class Twitter {
       rethrow;
     }
 
-    // include replies only if we should
-    tweets = tweets.where((tweet) {
-      if (!includeReplies && (tweet.inReplyToStatusIdStr != null || tweet.inReplyToUserIdStr != null)) {
-        return false;
-      }
-      return true;
-    }).toList();
-
     return {for (var e in tweets) e.idStr: e};
   }
 
@@ -1402,6 +1304,65 @@ class Twitter {
     var response = await _twitterApi.client.get(Uri.https('twitter.com', '/i/api/1.1/live_video_stream/status/$key'));
 
     return json.decode(response.body);
+  }
+
+  static const Map<String, bool> _spaceFeatures = {
+    "spaces_2022_h2_spaces_communities": true,
+    "spaces_2022_h2_clipping": true,
+    "creator_subscriptions_tweet_preview_api_enabled": true,
+    "profile_label_improvements_pcf_label_in_post_enabled": true,
+    "responsive_web_profile_redirect_enabled": true,
+    "rweb_tipjar_consumption_enabled": false,
+    "verified_phone_label_enabled": false,
+    "premium_content_api_read_enabled": false,
+    "communities_web_enable_tweet_community_results_fetch": true,
+    "c9s_tweet_anatomy_moderator_badge_enabled": true,
+    "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
+    "responsive_web_grok_analyze_post_followups_enabled": true,
+    "rweb_cashtags_composer_attachment_enabled": true,
+    "responsive_web_jetfuel_frame": true,
+    "rweb_sports_post_context_enabled": true,
+    "responsive_web_grok_share_attachment_enabled": true,
+    "responsive_web_grok_annotations_enabled": true,
+    "articles_preview_enabled": true,
+    "responsive_web_edit_tweet_api_enabled": true,
+    "rweb_conversational_replies_downvote_enabled": false,
+    "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
+    "view_counts_everywhere_api_enabled": true,
+    "longform_notetweets_consumption_enabled": true,
+    "responsive_web_twitter_article_tweet_consumption_enabled": true,
+    "content_disclosure_indicator_enabled": true,
+    "content_disclosure_ai_generated_indicator_enabled": true,
+    "responsive_web_grok_show_grok_translated_post": true,
+    "responsive_web_grok_analysis_button_from_backend": true,
+    "post_ctas_fetch_enabled": true,
+    "x_elections_post_context_enabled": true,
+    "rweb_cashtags_enabled": true,
+    "freedom_of_speech_not_reach_fetch_enabled": true,
+    "standardized_nudges_misinfo": true,
+    "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
+    "longform_notetweets_rich_text_read_enabled": true,
+    "longform_notetweets_inline_media_enabled": false,
+    "responsive_web_nested_quote_preview_enabled": true,
+    "responsive_web_grok_image_annotation_enabled": true,
+    "responsive_web_grok_imagine_annotation_enabled": true,
+    "responsive_web_made_on_x_label_enabled": false,
+    "responsive_web_graphql_timeline_navigation_enabled": true,
+    "responsive_web_grok_community_note_auto_translation_is_enabled": true,
+  };
+
+  static Future<Space> getSpace(String id) async {
+    final uri = Uri.https('x.com', '/i/api/graphql/zm3JmUpYWDXIUsf_33-ZrA/AudioSpaceById', {
+      'variables': jsonEncode({'id': id, 'isMetatagsQuery': false, 'withReplays': true, 'withListeners': true}),
+      'features': jsonEncode(_spaceFeatures),
+    });
+    final response = await _twitterApi.client.get(uri);
+    return Space.fromGraphql(jsonDecode(response.body) as Map<String, dynamic>) ?? (throw NotFoundException());
+  }
+
+  static Future<String> getSpacePlaylist(String mediaKey) async {
+    final source = (await getBroadcastDetails(mediaKey))['source'];
+    return source?['noRedirectPlaybackUrl'] as String? ?? source?['location'] as String? ?? (throw NotFoundException());
   }
 }
 
@@ -1416,6 +1377,8 @@ class TweetWithCard extends Tweet {
   TweetWithCard? birdwatchQuotedStatus; // Community notes
   Article? article;
   int? viewCount;
+  bool isSubscriberPreview = false;
+  String? communityId;
 
   TweetWithCard();
 
@@ -1431,6 +1394,8 @@ class TweetWithCard extends Tweet {
     json['viewCount'] = viewCount;
     json['noteText'] = noteText;
     json['noteEntities'] = noteEntities?.toJson();
+    json['isSubscriberPreview'] = isSubscriberPreview;
+    json['communityId'] = communityId;
 
     return json;
   }
@@ -1439,9 +1404,10 @@ class TweetWithCard extends Tweet {
     var tweetWithCard = TweetWithCard();
     tweetWithCard.idStr = '';
     tweetWithCard.isTombstone = true;
-    tweetWithCard.text =
-        ((e['richText']?['text'] ?? e['text']?['text'] ?? L10n.current.this_tweet_is_unavailable) as String)
-            .replaceFirst(' Learn more', '');
+    final text = e['text'];
+    tweetWithCard.text = (e['richText']?['text'] ?? (text is Map ? text['text'] : null) as String?)
+            ?.replaceFirst(' Learn more', '') ??
+        (e['reason'] == 'ExclusiveTweet' ? L10n.current.subscribers_only_post_of_author : null);
 
     return tweetWithCard;
   }
@@ -1464,7 +1430,7 @@ class TweetWithCard extends Tweet {
     tweetWithCard.inReplyToStatusIdStr = tweet.inReplyToStatusIdStr;
     tweetWithCard.inReplyToUserIdStr = tweet.inReplyToUserIdStr;
     tweetWithCard.isQuoteStatus = tweet.isQuoteStatus;
-    tweetWithCard.isTombstone = e['is_tombstone'];
+    tweetWithCard.isTombstone = e['isTombstone'];
     tweetWithCard.lang = tweet.lang;
     tweetWithCard.quoteCount = tweet.quoteCount;
     tweetWithCard.quotedStatusIdStr = tweet.quotedStatusIdStr;
@@ -1491,6 +1457,8 @@ class TweetWithCard extends Tweet {
     tweetWithCard.article = e['article'] == null ? null : Article.fromJson(e['article']);
     tweetWithCard.noteText = e['noteText'];
     tweetWithCard.noteEntities = e['noteEntities'] == null ? null : Entities.fromJson(e['noteEntities']);
+    tweetWithCard.isSubscriberPreview = e['isSubscriberPreview'] as bool? ?? false;
+    tweetWithCard.communityId = e['communityId'] as String?;
 
     return tweetWithCard;
   }
@@ -1500,10 +1468,16 @@ class TweetWithCard extends Tweet {
     dynamic quotedStatus;
     dynamic user;
 
-    if (result['tweet'] != null) {
+    final isSubscriberPreview = result['__typename'] == 'TweetPreviewDisplay';
+    if (isSubscriberPreview && result['tweet'] is Map<String, dynamic>) {
+      result = _withPreviewAsLegacy(result['tweet']);
+    } else if (result['tweet'] != null) {
       result = result['tweet']!;
-    } else if (result['legacy']?['retweeted_status_result']?['result'] != null) {
-      retweetedStatus = TweetWithCard.fromGraphqlJson(result['legacy']['retweeted_status_result']['result']!);
+    }
+    // X wraps some reposts too, so the reposted post is read after unwrapping
+    final reposted = result['legacy']?['retweeted_status_result']?['result'];
+    if (reposted is Map<String, dynamic>) {
+      retweetedStatus = TweetWithCard.fromGraphqlJson(reposted);
     }
 
     if (result['quoted_status_result'] != null && result['quoted_status_result']['result'] != null) {
@@ -1515,7 +1489,7 @@ class TweetWithCard extends Tweet {
     }
 
     var resCore = result['core']?['user_results']?['result'];
-    if (resCore != null && resCore['legacy'] != null) {
+    if (resCore is Map<String, dynamic> && resCore['rest_id'] != null) {
       user = UserWithExtra.fromNonLegacyJson(resCore);
     }
 
@@ -1547,6 +1521,9 @@ class TweetWithCard extends Tweet {
         quotedStatus,
         int.tryParse(result['views']?['count'] ?? ''));
 
+    tweet.isSubscriberPreview = isSubscriberPreview;
+    tweet.communityId = result['community_results']?['result']?['id_str'] as String?;
+
     if (tweet.card == null && result['card']?['legacy'] != null) {
       tweet.card = result['card']['legacy'];
       var bindingValuesList = tweet.card!['binding_values'] as List?;
@@ -1576,27 +1553,56 @@ class TweetWithCard extends Tweet {
     return tweet;
   }
 
-  static Map<String, dynamic> rearrangeBirdwatch(Map<String, dynamic> birdwatch) {
-    Map<String, dynamic> newBirdwatch = {};
-    String text = birdwatch['text'];
-    newBirdwatch['text'] = text;
-    newBirdwatch['display_text_range'] = [0, text.length - 1];
-    var entities = birdwatch['entities'];
-    newBirdwatch['entities'] = {"urls": []};
-    for (final entity in entities) {
-      int fromIndex = entity['fromIndex'];
-      int toIndex = entity['toIndex'];
-      String displayedUrl = text.substring(fromIndex, toIndex);
-      String url = entity['ref']['url'];
-      newBirdwatch['entities']["urls"].add({
-        'display_url': displayedUrl,
-        'expanded_url': url,
-        'url': url,
-        'indices': [fromIndex, toIndex],
-      });
-    }
-    return newBirdwatch;
+  static Map<String, dynamic> _withPreviewAsLegacy(Map<String, dynamic> preview) {
+    final text = preview['text'] as String? ?? '';
+    final id = preview['rest_id'] as String?;
+    return {
+      ...preview,
+      'views': preview['view_count'],
+      'legacy': {
+        'id_str': id,
+        'conversation_id_str': id,
+        'user_id_str': preview['core']?['user_results']?['result']?['rest_id'],
+        'full_text': text,
+        'display_text_range': [0, text.runes.length],
+        'entities': preview['entities'],
+        'created_at': preview['created_at'],
+        'favorite_count': preview['favorite_count'],
+        'quote_count': preview['quote_count'],
+        'reply_count': preview['reply_count'],
+        'retweet_count': preview['retweet_count'],
+        'in_reply_to_status_id_str': preview['reply_to_results']?['rest_id'],
+      },
+    };
   }
+
+  static Map<String, dynamic> rearrangeBirdwatch(Map<String, dynamic> birdwatch) {
+    final text = birdwatch['text'] as String? ?? '';
+    final entities = List<Map<String, dynamic>>.from(birdwatch['entities'] as List? ?? const []);
+    return {
+      'text': text,
+      'display_text_range': [0, text.length - 1],
+      'entities': {
+        'urls': entities.where((e) => e['ref']?['url'] is String).map((e) => _birdwatchUrl(text, e)).toList(),
+        'hashtags': entities.where((e) => e['ref']?['type'] == 'TimelineRichTextHashtag').map(_birdwatchHashtag).toList(),
+      },
+    };
+  }
+
+  static Map<String, dynamic> _birdwatchUrl(String text, Map<String, dynamic> entity) {
+    final url = entity['ref']['url'] as String;
+    return {
+      'display_url': text.substring(entity['fromIndex'] as int, entity['toIndex'] as int),
+      'expanded_url': url,
+      'url': url,
+      'indices': [entity['fromIndex'], entity['toIndex']],
+    };
+  }
+
+  static Map<String, dynamic> _birdwatchHashtag(Map<String, dynamic> entity) => {
+        'text': entity['ref']['text'],
+        'indices': [entity['fromIndex'], entity['toIndex']],
+      };
 
   factory TweetWithCard.fromCardJson(Map<String, dynamic> tweets, Map<String, dynamic> users, Map<String, dynamic> e) {
     var user = e['user_id_str'] == null ? null : UserWithExtra.fromJson(users[e['user_id_str']]);
@@ -1734,7 +1740,13 @@ class TweetStatus {
   final String? cursorTop;
   final List<TweetChain> chains;
 
-  TweetStatus({required this.chains, required this.cursorBottom, required this.cursorTop});
+  /// What X reported wrong along with the tweets it still sent
+  final XApiError? error;
+
+  TweetStatus({required this.chains, required this.cursorBottom, required this.cursorTop, this.error});
+
+  TweetStatus withError(XApiError? error) =>
+      TweetStatus(chains: chains, cursorBottom: cursorBottom, cursorTop: cursorTop, error: error);
 }
 
 class TwitterError {
@@ -1771,4 +1783,14 @@ class UnknownTimelineItemType with SyntheticException implements Exception {
   String toString() {
     return 'Unknown timeline item type: {type: $type, entryId: $entryId}';
   }
+}
+
+/// A tab of posts on a community page.
+enum CommunityRanking {
+  top('Relevance'),
+  latest('Recency');
+
+  const CommunityRanking(this.rankingMode);
+
+  final String rankingMode;
 }

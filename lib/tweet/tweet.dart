@@ -1,30 +1,42 @@
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'dart:io' show Platform;
 import 'package:auto_direction/auto_direction.dart';
 import 'package:dynamic_color/dynamic_color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/community/community_screen.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/import_data_model.dart';
 import 'package:quax/profile/profile.dart';
 import 'package:quax/saved/folder_picker.dart';
+import 'package:quax/search/search.dart';
+import 'package:quax/search/search_filters.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/tweet/_like_button.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/status.dart';
-import 'package:quax/tweet/_ExpandableTweetText.dart';
+import 'package:quax/tweet/_expandable_tweet_text.dart';
 import 'package:quax/tweet/_card.dart';
 import 'package:quax/tweet/_media.dart';
+import 'package:quax/tweet/_more_actions_sheet.dart';
+import 'package:quax/tweet/tweet_action_display.dart';
+import 'package:quax/tweet/tweet_actions.dart';
+import 'package:quax/tweet/unavailable_tweet.dart';
 import 'package:quax/article/article.dart';
 import 'package:quax/ui/dates.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/user.dart';
+import 'package:quax/ui/link_style.dart';
 import 'package:quax/utils/rich_text.dart';
+import 'package:quax/utils/clipboard.dart';
+import 'package:quax/utils/urls.dart';
 import 'package:quax/utils/translation.dart';
 import 'package:intl/intl.dart';
+import 'package:quax/ui/locale_fallback.dart';
 import 'package:logging/logging.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
@@ -76,14 +88,14 @@ class TweetTile extends StatefulWidget {
 class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixin {
   static final log = Logger('TweetTile');
 
-  late final bool clickable;
-  late final String? currentUsername;
-  late final TweetWithCard tweet;
-  late final bool isPinned;
-  late final bool isThread;
-  late final bool isQuotedTweet;
-  late final bool addSeparator;
-  late final bool isBirdwatchQuote;
+  bool get clickable => widget.clickable;
+  String? get currentUsername => widget.currentUsername;
+  TweetWithCard get tweet => widget.tweet;
+  bool get isPinned => widget.isPinned;
+  bool get isThread => widget.isThread;
+  bool get isQuotedTweet => widget.isQuotedTweet;
+  bool get addSeparator => widget.addSeparator;
+  bool get isBirdwatchQuote => widget.isBirdwatchQuote;
 
   TranslationStatus _translationStatus = TranslationStatus.original;
 
@@ -95,18 +107,18 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
 
   final GlobalKey _globalKey = GlobalKey(); // needed for "share tweet as image"
 
-  @override
-  void initState() {
-    super.initState();
+  late int _mediaIndex = widget.initialMediaIndex;
 
-    clickable = widget.clickable;
-    currentUsername = widget.currentUsername;
-    tweet = widget.tweet;
-    isPinned = widget.isPinned;
-    isThread = widget.isThread;
-    isQuotedTweet = widget.isQuotedTweet;
-    addSeparator = widget.addSeparator;
-    isBirdwatchQuote = widget.isBirdwatchQuote;
+  @override
+  void didUpdateWidget(TweetTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // A list can give this tile another tweet when it reuses it
+    if (oldWidget.tweet.idStr != widget.tweet.idStr) {
+      _translationStatus = TranslationStatus.original;
+      _translatedParts = [];
+      _mediaIndex = widget.initialMediaIndex;
+      _originalParts = _displayParts = _tweetParts();
+    }
   }
 
   @override
@@ -114,23 +126,24 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
     super.didChangeDependencies();
 
     if (!_isInitialized) {
-      _initializeTweetParts();
+      _originalParts = _displayParts = _tweetParts();
       _isInitialized = true;
     }
   }
 
-  void _initializeTweetParts() {
+  List<RichTextPart> _tweetParts() {
+    // An unavailable post is drawn as such, often without any text to prepare
+    if (tweet.isTombstone ?? false) {
+      return [];
+    }
+
     // Get the text to display from the actual tweet, i.e. the retweet if there is one, otherwise we end up with "RT @" crap in our text
     var actualTweet = tweet.retweetedStatusWithCard ?? tweet;
     // get the longest tweet between legacy (still used most of the time) and noteText (mostly ny premium users?)
     var tweetTextFinal = actualTweet.noteText ?? actualTweet.fullText ?? actualTweet.text!;
     var entitiesFinal = actualTweet.noteEntities ?? actualTweet.entities;
 
-    List<RichTextPart> tweetParts = buildRichText(context, tweetTextFinal, entitiesFinal);
-    setState(() {
-      _displayParts = tweetParts;
-      _originalParts = tweetParts;
-    });
+    return buildRichText(context, tweetTextFinal, entitiesFinal, cardUrl: actualTweet.card?['url'] as String?);
   }
 
   Future<void> onClickTranslate(BuildContext context, Locale locale) async {
@@ -179,17 +192,25 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
     });
   }
 
+  bool _hasVisibleText() => _displayParts.any((part) => (part.plainText ?? part.entity!.toPlainText()).trim().isNotEmpty);
+
   void onClickOpenTweet(TweetWithCard tweet) {
     Navigator.pushNamed(context, routeStatus,
         arguments: StatusScreenArguments(
             id: tweet.idStr!, username: tweet.user!.screenName!, tweetOpened: true, initialTweet: tweet));
   }
 
-  IconButton _createFooterIconButton(IconData icon, [Color? color, double? fill, Function()? onPressed]) {
+  void _openQuotes(TweetWithCard tweet) {
+    Navigator.pushNamed(context, routeSearch,
+        arguments: SearchArguments(SearchTab.top, filters: SearchFilters(quotedTweetId: tweet.idStr)));
+  }
+
+  IconButton _createFooterIconButton(IconData icon, String label, [Color? color, double? fill, Function()? onPressed]) {
     return IconButton(
       icon: Icon(
         icon,
         fill: fill,
+        semanticLabel: label,
       ),
       color: color ?? Theme.of(context).colorScheme.primary,
       iconSize: 20,
@@ -223,9 +244,9 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
     ));
   }
 
-  TextButton _createFooterTextButton(IconData icon, String label, [Color? color, Function()? onPressed]) {
+  TextButton _createFooterTextButton(IconData icon, String name, String label, [Color? color, Function()? onPressed]) {
     return TextButton.icon(
-      icon: Icon(icon, size: 20, color: color),
+      icon: Icon(icon, size: 20, color: color, semanticLabel: name),
       onPressed: onPressed,
       label: Text(label, style: TextStyle(color: color, fontSize: 14)),
       style: footerButtonStyle,
@@ -235,7 +256,8 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
   Widget _buildTranslateButton(Locale locale) {
     switch (_translationStatus) {
       case TranslationStatus.original:
-        return _createFooterIconButton(Icons.translate, buttonsColor(context), null, () async => onClickTranslate(context, locale));
+        return _createFooterIconButton(Icons.translate, L10n.of(context).translate, buttonsColor(context), null,
+            () async => onClickTranslate(context, locale));
       case TranslationStatus.translating:
         return const Padding(
           padding: EdgeInsets.symmetric(horizontal: 24),
@@ -244,162 +266,231 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
       case TranslationStatus.translationFailed:
         return _createFooterIconButton(
             Icons.translate,
+            L10n.of(context).translate,
             Colors.red.harmonizeWith(Theme.of(context).colorScheme.primary),
             null,
             () async => onClickTranslate(context, locale));
       case TranslationStatus.translated:
-        return _createFooterIconButton(
-            Icons.translate, Theme.of(context).colorScheme.primary, null, () async => onClickShowOriginal());
+        return _createFooterIconButton(Icons.translate, L10n.of(context).show_original,
+            Theme.of(context).colorScheme.primary, null, () async => onClickShowOriginal());
     }
   }
 
-  Widget _buildFooterBar(TweetWithCard tweet, String tweetText, String shareBaseUrl, Locale locale, NumberFormat numberFormat, {bool isArticle = false}) {
+  Widget _buildFooterBar(_FooterData data) {
+    final config = parseTweetActions(PrefService.of(context).get<String>(optionTweetActions));
+    final menuActions = config.disabled.where(data.fitsMenu).toList();
+    final actions = config.enabled.where(data.isAvailable).where((a) => a != TweetAction.more || menuActions.isNotEmpty);
+
     return Container(
       alignment: Alignment.center,
-      margin: isArticle ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
+      margin: data.isArticle ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
       child: Scrollbar(
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _createFooterTextButton(
-                  Icons.mode_comment_outlined,
-                  tweet.replyCount != null ? numberFormat.format(tweet.replyCount) : '',
-                  buttonsColor(context),
-                  () => onClickOpenTweet(tweet)),
-              if (tweet.retweetCount != null && tweet.quoteCount != null)
-                _createFooterTextButton(
-                    Icons.repeat,
-                    numberFormat.format((tweet.retweetCount! + tweet.quoteCount!)),
-                    buttonsColor(context)),
-              Consumer<LikedTweetModel>(builder: (context, likedModel, child) {
-                var isLiked = likedModel.isLiked(tweet.idStr!);
-                var label = tweet.favoriteCount != null ? numberFormat.format(tweet.favoriteCount) : '';
-
-                return LikeButton(
-                  isLiked: isLiked,
-                  label: label,
-                  color: isLiked ? Theme.of(context).colorScheme.primary : buttonsColor(context),
-                  onPressed: () async {
-                    if (isLiked) {
-                      await likedModel.unlikeTweet(tweet.idStr!);
-                    } else {
-                      await likedModel.likeTweet(tweet.idStr!, tweet.user?.idStr, tweet.toJson());
-                    }
-                    if (!mounted) {
-                      return;
-                    }
-                    setState(() {});
-                    if (!isLiked) {
-                      _maybeShowLikeToast(this.context);
-                    }
-                  },
-                );
-              }),
-              if (tweet.viewCount != null)
-                _createFooterTextButton(
-                    Icons.bar_chart,
-                    numberFormat.format(tweet.viewCount),
-                    buttonsColor(context)),
-              const SizedBox(
-                width: 8.0,
-              ),
-              Consumer<SavedTweetModel>(builder: (context, model, child) {
-                var isSaved = model.isSaved(tweet.idStr!);
-                var button = isSaved
-                    ? _createFooterIconButton(Icons.bookmark, Theme.of(context).colorScheme.primary, 1, () async {
-                        await model.deleteSavedTweet(tweet.idStr!);
-                        setState(() {});
-                      })
-                    : _createFooterIconButton(Icons.bookmark_border, buttonsColor(context), 0, () async {
-                        await model.saveTweet(tweet.idStr!, tweet.user?.idStr, tweet.toJson());
-                        setState(() {});
-                        if (context.mounted) {
-                          _maybeShowFolderHint(context);
-                        }
-                      });
-
-                return GestureDetector(
-                  onLongPress: () async {
-                    await showSaveToFolderSheet(context,
-                        tweetId: tweet.idStr!, userId: tweet.user?.idStr, content: tweet.toJson());
-                    if (mounted) {
-                      setState(() {});
-                    }
-                  },
-                  child: button,
-                );
-              }),
-              _createFooterIconButton(
-                Icons.share,
-                buttonsColor(context),
-                null,
-                () async {
-                  createSheetButton(title, icon, onTap) => ListTile(
-                        onTap: onTap,
-                        leading: Icon(icon),
-                        title: Text(title),
-                      );
-
-                  showModalBottomSheet(
-                      context: context,
-                      builder: (context) {
-                        return SafeArea(
-                            child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (!isArticle)
-                              createSheetButton(
-                                L10n.of(context).share_tweet_content,
-                                Icons.text_snippet,
-                                      () async {
-                                    Share.share(tweetText);
-                                    Navigator.pop(context);
-                                  },
-                              ),
-                            createSheetButton(isArticle ? L10n.of(context).share_article_link : L10n.of(context).share_tweet_link, Icons.link,
-                                () async {
-                              Share.share(
-                                  '$shareBaseUrl/${tweet.user!.screenName}/status/${tweet.idStr}');
-                              Navigator.pop(context);
-                            }),
-                            if (!isArticle)
-                              createSheetButton(
-                                  L10n.of(context).share_tweet_content_and_link, Icons.add_link,
-                                      () async {
-                                        Share.share(
-                                            '$tweetText\n\n$shareBaseUrl/${tweet.user!.screenName}/status/${tweet.idStr}');
-                                        Navigator.pop(context);
-                                      }),
-                            createSheetButton(isArticle ? L10n.of(context).share_article_as_image : L10n.of(context).share_tweet_as_image, Icons.screenshot, () async {
-                              Uint8List? imgBytes = await captureWidget();
-                              if (imgBytes != null) {
-                                Share.shareXFiles([XFile.fromData(imgBytes, mimeType: 'image/png')]);
-                              }
-                              Navigator.pop(context);
-                            }),
-                            const Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 16),
-                              child: Divider(
-                                thickness: 1.0,
-                              ),
-                            ),
-                            createSheetButton(
-                              L10n.of(context).cancel,
-                              Icons.close,
-                              () => Navigator.pop(context),
-                            )
-                          ],
-                        ));
-                      });
-                },
-              ),
-              if (!isArticle) _buildTranslateButton(locale),
-            ],
-          ),
+          child: Row(children: actions.map((a) => _buildFooterAction(a, data, menuActions)).toList()),
         ),
       ),
     );
+  }
+
+  Widget _buildFooterAction(TweetAction action, _FooterData data, List<TweetAction> menuActions) {
+    final color = buttonsColor(context);
+    final icon = tweetActionIcon(action);
+    final label = tweetActionLabel(context, action);
+
+    return switch (action) {
+      TweetAction.reply || TweetAction.retweet || TweetAction.views =>
+        _createFooterTextButton(icon, label, data.count(action) ?? '', color, _actionCallback(action, data)),
+      TweetAction.like => _buildLikeButton(data),
+      TweetAction.bookmark => _buildBookmarkButton(data.tweet),
+      TweetAction.translate => _buildTranslateButton(data.locale),
+      TweetAction.more => _createFooterIconButton(icon, label, color, null, () => _showMoreActions(data, menuActions)),
+      _ => _createFooterIconButton(icon, label, color, null, _actionCallback(action, data)),
+    };
+  }
+
+  VoidCallback? _actionCallback(TweetAction action, _FooterData data) => switch (action) {
+        TweetAction.reply => () => onClickOpenTweet(data.tweet),
+        TweetAction.retweet => () => _openQuotes(data.tweet),
+        TweetAction.views || TweetAction.more => null,
+        TweetAction.like => () => _toggleLike(data.tweet),
+        TweetAction.bookmark => () => _toggleSave(data.tweet),
+        TweetAction.share => () => _showShareSheet(data),
+        TweetAction.translate => () => _translationStatus == TranslationStatus.translated
+            ? onClickShowOriginal()
+            : onClickTranslate(context, data.locale),
+        TweetAction.copyLink => () => copyToClipboard(context, data.link, L10n.of(context).link_copied),
+        TweetAction.copyText => () => copyToClipboard(context, data.tweetText, L10n.of(context).text_copied),
+        TweetAction.download => () => _downloadCurrentMedia(data.tweet),
+        TweetAction.downloadAll => () => downloadAllTweetMedia(context, data.media, data.tweet.user!.screenName!),
+      };
+
+  /// Opens the community the post was posted in. Hidden in that community, where every post would show it.
+  Widget? _communityBadge(String? communityId) {
+    if (communityId == null) return null;
+    final opened = ModalRoute.of(context)?.settings.arguments;
+    if (opened is CommunityScreenArguments && opened.id == communityId) return null;
+
+    return _TweetTileLeading(
+      onTap: () => Navigator.pushNamed(context, routeCommunity, arguments: CommunityScreenArguments(communityId)),
+      icon: Icons.groups,
+      children: [TextSpan(text: L10n.of(context).community, style: Theme.of(context).textTheme.bodySmall)],
+    );
+  }
+
+  IconData _menuIcon(TweetAction action, TweetWithCard tweet) => switch (action) {
+        TweetAction.like when context.read<LikedTweetModel>().isLiked(tweet.idStr!) => Icons.favorite,
+        TweetAction.bookmark when context.read<SavedTweetModel>().isSaved(tweet.idStr!) => Icons.bookmark,
+        _ => tweetActionIcon(action),
+      };
+
+  void _showMoreActions(_FooterData data, List<TweetAction> actions) {
+    showMoreActionsSheet(
+        context,
+        actions
+            .map((a) => MoreActionsEntry(
+                icon: _menuIcon(a, data.tweet),
+                label: tweetActionLabel(context, a),
+                count: data.count(a),
+                onTap: _actionCallback(a, data)))
+            .toList());
+  }
+
+  Widget _buildLikeButton(_FooterData data) {
+    return Consumer<LikedTweetModel>(builder: (context, likedModel, child) {
+      var isLiked = likedModel.isLiked(data.tweet.idStr!);
+
+      return LikeButton(
+        isLiked: isLiked,
+        label: data.count(TweetAction.like) ?? '',
+        color: isLiked ? Theme.of(context).colorScheme.primary : buttonsColor(context),
+        onPressed: () => _toggleLike(data.tweet),
+      );
+    });
+  }
+
+  Future<void> _toggleLike(TweetWithCard tweet) async {
+    final likedModel = context.read<LikedTweetModel>();
+    final isLiked = likedModel.isLiked(tweet.idStr!);
+    if (isLiked) {
+      await likedModel.unlikeTweet(tweet.idStr!);
+    } else {
+      await likedModel.likeTweet(tweet.idStr!, tweet.user?.idStr, tweet.toJson());
+    }
+    if (!mounted) {
+      return;
+    }
+    setState(() {});
+    if (!isLiked) {
+      _maybeShowLikeToast(context);
+    }
+  }
+
+  Widget _buildBookmarkButton(TweetWithCard tweet) {
+    return Consumer<SavedTweetModel>(builder: (context, model, child) {
+      var isSaved = model.isSaved(tweet.idStr!);
+      var button = isSaved
+          ? _createFooterIconButton(Icons.bookmark, L10n.of(context).remove_from_saved,
+              Theme.of(context).colorScheme.primary, 1, () => _toggleSave(tweet))
+          : _createFooterIconButton(
+              Icons.bookmark_border, L10n.of(context).save, buttonsColor(context), 0, () => _toggleSave(tweet));
+
+      return MergeSemantics(
+        child: GestureDetector(
+          onLongPress: () async {
+            await showSaveToFolderSheet(context,
+                tweetId: tweet.idStr!, userId: tweet.user?.idStr, content: tweet.toJson());
+            if (mounted) {
+              setState(() {});
+            }
+          },
+          child: button,
+        ),
+      );
+    });
+  }
+
+  Future<void> _toggleSave(TweetWithCard tweet) async {
+    final model = context.read<SavedTweetModel>();
+    final isSaved = model.isSaved(tweet.idStr!);
+    if (isSaved) {
+      await model.deleteSavedTweet(tweet.idStr!);
+    } else {
+      await model.saveTweet(tweet.idStr!, tweet.user?.idStr, tweet.toJson());
+    }
+    if (!mounted) {
+      return;
+    }
+    setState(() {});
+    if (!isSaved) {
+      _maybeShowFolderHint(context);
+    }
+  }
+
+  Future<void> _downloadCurrentMedia(TweetWithCard tweet) {
+    final media = tweet.extendedEntities!.media!;
+    return downloadTweetMedia(context, media[_mediaIndex.clamp(0, media.length - 1)], tweet.user!.screenName!);
+  }
+
+  void _showShareSheet(_FooterData data) {
+    createSheetButton(title, icon, onTap) => ListTile(
+          onTap: onTap,
+          leading: Icon(icon),
+          title: Text(title),
+        );
+
+    showModalBottomSheet(
+        context: context,
+        builder: (context) {
+          return SafeArea(
+              child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (!data.isArticle)
+                createSheetButton(
+                  L10n.of(context).share_tweet_content,
+                  Icons.text_snippet,
+                  () async {
+                    SharePlus.instance.share(ShareParams(text: data.tweetText));
+                    Navigator.pop(context);
+                  },
+                ),
+              createSheetButton(
+                  data.isArticle ? L10n.of(context).share_article_link : L10n.of(context).share_tweet_link, Icons.link,
+                  () async {
+                SharePlus.instance.share(ShareParams(text: data.link));
+                Navigator.pop(context);
+              }),
+              if (!data.isArticle)
+                createSheetButton(L10n.of(context).share_tweet_content_and_link, Icons.add_link, () async {
+                  SharePlus.instance.share(ShareParams(text: '${data.tweetText}\n\n${data.link}'));
+                  Navigator.pop(context);
+                }),
+              createSheetButton(
+                  data.isArticle ? L10n.of(context).share_article_as_image : L10n.of(context).share_tweet_as_image,
+                  Icons.screenshot, () async {
+                Uint8List? imgBytes = await captureWidget();
+                if (imgBytes != null) {
+                  SharePlus.instance.share(ShareParams(files: [XFile.fromData(imgBytes, mimeType: 'image/png')]));
+                }
+                if (context.mounted) {
+                  Navigator.pop(context);
+                }
+              }),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Divider(
+                  thickness: 1.0,
+                ),
+              ),
+              createSheetButton(
+                L10n.of(context).cancel,
+                Icons.close,
+                () => Navigator.pop(context),
+              )
+            ],
+          ));
+        });
   }
 
   Color? buttonsColor(BuildContext c) {
@@ -414,15 +505,14 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
     return newHsl.toColor();
   }
 
-  Widget _buildErrorTweet(String text) {
-    // create the layout of tombstones (deleted tweets) and other possible errors that we want to display as a tweet
-    return SizedBox(
-      width: double.infinity,
-      child: Card(
-        child: Container(
-            padding: const EdgeInsets.all(16),
-            child: Text(text, style: const TextStyle(fontStyle: FontStyle.italic))),
-      ),
+  Widget _buildUnavailableQuote(TweetWithCard tweet) {
+    final permalink = Uri.tryParse(tweet.quotedStatusPermalink?.expanded ?? '');
+    final screenName = permalink == null ? null : parsePostLink(permalink)?.screenName;
+    return UnavailableTweetCard(
+      reason: tweet.quotedStatusWithCard?.text,
+      screenName: screenName,
+      id: tweet.quotedStatusIdStr,
+      margin: EdgeInsets.zero,
     );
   }
 
@@ -445,9 +535,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
   Widget build(BuildContext context) {
     final prefs = PrefService.of(context, listen: false);
 
-    var shareBaseUrlOption = prefs.get(optionShareBaseUrl);
-    var shareBaseUrl =
-        shareBaseUrlOption != null && shareBaseUrlOption.isNotEmpty ? shareBaseUrlOption : 'https://x.com';
+    var shareBaseUrl = shareBaseUrlOf(prefs);
 
     TweetWithCard tweet = this.tweet.retweetedStatusWithCard == null ? this.tweet : this.tweet.retweetedStatusWithCard!;
 
@@ -456,11 +544,11 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
         currentUsername != null && tweet.user != null && currentUsername == tweet.user!.screenName;
     final hideAuthorInformation = !isTweetOnSameProfile && prefs.get(optionNonConfirmationBiasMode);
 
-    var numberFormat = NumberFormat.compact();
+    var numberFormat = NumberFormat.compact(locale: formattingLocale());
     var theme = Theme.of(context);
 
     if (tweet.isTombstone ?? false) {
-      return _buildErrorTweet(tweet.text!);
+      return UnavailableTweetCard(reason: tweet.text);
     }
 
     Widget media = Container();
@@ -471,6 +559,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
         username: tweet.user!.screenName!,
         initialMediaIndex: widget.initialMediaIndex,
         tweetId: tweet.idStr,
+        onPageChanged: (index) => _mediaIndex = index,
       );
     }
 
@@ -555,16 +644,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
                     AutoDirection(
                         text: tweetText,
                         child: SelectableText.rich(
-                          TextSpan(children: [
-                            ..._displayParts.map((e) {
-                              if (e.plainText != null) {
-                                return TextSpan(text: e.plainText);
-                              }
-                              else {
-                                return e.entity!;
-                              }
-                            })
-                          ]),
+                          TextSpan(children: displayRichText(_displayParts, linkStyle(context))),
                         )
                     ),
                   ]
@@ -589,29 +669,16 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
 
     // don't display a nested quoted tweet if we are already building a quoted tweet
     if (!isQuotedTweet && (tweet.isQuoteStatus ?? false)) {
-      Widget quotedContent;
-      if (tweet.quotedStatusWithCard != null) {
-        // if we got the full tweet in the reply
-        quotedContent = TweetTile(
-            clickable: true,
-            tweet: tweet.quotedStatusWithCard!,
-            currentUsername: currentUsername,
-            addSeparator: false,
-            isQuotedTweet: true,
-          );
-      } else if (tweet.quotedStatusIdStr != null) {
-        // If twitter did not gave us the full tweet for some reason, we show a clickable tile to the tweet
-        // There always seem to be an actual link to the quoted tweet that we can display (showing username + id)
-        String? msg = tweet.quotedStatusPermalink?.display ?? 'View quoted tweet'; // Just in case, add a default String
-        quotedContent = GestureDetector(
-            onTap: () => Navigator.pushNamed(context, routeStatus,
-                arguments: StatusScreenArguments(id: tweet.quotedStatusIdStr!, username: null)),
-            child: _buildErrorTweet(msg)
-        );
-      } else {
-        // If we have a quote tweet we should at least have quotedStatusIdStr, but just in case twitter is being weird
-        quotedContent = _buildErrorTweet('Could not retrieve quoted tweet');
-      }
+      final quoted = tweet.quotedStatusWithCard;
+      final Widget quotedContent = quoted != null && !(quoted.isTombstone ?? false)
+          ? TweetTile(
+              clickable: true,
+              tweet: quoted,
+              currentUsername: currentUsername,
+              addSeparator: false,
+              isQuotedTweet: true,
+            )
+          : _buildUnavailableQuote(tweet);
       quotedTweet = Container(
         decoration: BoxDecoration(
         border: Border.all(color: theme.colorScheme.surfaceBright.withAlpha(180)),
@@ -624,7 +691,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
     // Only create the tweet content if the tweet contains text
     Widget content = Container();
 
-    if (tweet.displayTextRange![1] != 0) {
+    if (tweet.displayTextRange![1] != 0 && _hasVisibleText()) {
       content = Container(
           // Fill the width so both RTL and LTR text are displayed correctly
           width: double.infinity,
@@ -632,7 +699,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
           child: AutoDirection(
             text: tweetText,
             child: ExpandableTweetText(
-              textSpans: displayRichText(_displayParts),
+              textSpans: displayRichText(_displayParts, linkStyle(context)),
               onTap: () => !widget.tweetOpened ? onClickOpenTweet(tweet) : null,
               maxLines: PrefService.of(context).get(alwaysShowFullTweetContents) ? null : 8,
             ),
@@ -653,17 +720,21 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
       locale = Locale(splitLocale[0], splitLocale[1]);
     }
 
-    final footerBar = _buildFooterBar(tweet, tweetText, shareBaseUrl, locale, numberFormat, isArticle: tweet.article != null);
+    final footerBar = _buildFooterBar(_FooterData(
+        tweet: tweet,
+        tweetText: tweetText,
+        shareBaseUrl: shareBaseUrl,
+        locale: locale,
+        numberFormat: numberFormat,
+        isArticle: tweet.article != null));
 
-    var article = Container();
+    Widget article = Container();
     if (tweet.article != null) {
-      article = Container(
-        child: ArticleWidget(
-          article: tweet.article!,
-          expand: widget.tweetOpened,
-          onTap: () => onClickOpenTweet(tweet),
-          bottomBar: widget.tweetOpened ? footerBar : null,
-        )
+      article = ArticleWidget(
+        article: tweet.article!,
+        expand: widget.tweetOpened,
+        onTap: () => onClickOpenTweet(tweet),
+        bottomBar: widget.tweetOpened ? footerBar : null,
       );
     }
 
@@ -735,6 +806,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
             TextSpan(text: L10n.of(context).pinned_tweet, style: theme.textTheme.bodySmall)
           ])
         : null;
+    final communityBadge = _communityBadge(tweet.communityId);
     final threadBadge = isThread
         ? _TweetTileLeading(icon: Icons.forum, children: [
             TextSpan(text: L10n.of(context).thread, style: theme.textTheme.bodySmall)
@@ -743,6 +815,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
 
     final bodyChildren = <Widget>[
       if (tweet.article == null) content,
+      if (tweet.isSubscriberPreview) _SubscriberPreviewNotice(screenName: tweet.user?.screenName ?? ''),
       media,
       quotedTweet,
       TweetCard(tweet: tweet, card: tweet.card),
@@ -763,6 +836,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
                   retweetBanner,
                   if (!widget.threadConnectTop) replyToTile,
                   ?pinnedBadge,
+                  ?communityBadge,
                   ?threadBadge,
                   _buildThreadBody(
                       theme,
@@ -803,6 +877,7 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
                         retweetBanner,
                         replyToTile,
                         ?pinnedBadge,
+                        ?communityBadge,
                         ?threadBadge,
                         headerTile,
                         ...bodyChildren,
@@ -851,8 +926,11 @@ class TweetTileState extends State<TweetTile> with SingleTickerProviderStateMixi
                     SizedBox(
                       width: avatarSize,
                       height: avatarSize,
-                      child: GestureDetector(
-                          behavior: HitTestBehavior.opaque, onTap: onTapProfile, child: avatar),
+                      child: Semantics(
+                        button: true,
+                        label: L10n.of(context).profile_picture,
+                        child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTapProfile, child: avatar),
+                      ),
                     ),
                   ],
                 ),
@@ -896,6 +974,27 @@ class TweetHasNoContentException {
   }
 }
 
+/// Says why a post reserved to the subscribers of its author stops short
+class _SubscriberPreviewNotice extends StatelessWidget {
+  final String screenName;
+
+  const _SubscriberPreviewNotice({required this.screenName});
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).hintColor);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.only(left: 16, right: 16, bottom: 8),
+      child: Row(children: [
+        Icon(Icons.lock_outline, size: 14, color: style?.color),
+        const SizedBox(width: 8),
+        Flexible(child: Text(L10n.of(context).subscribers_only_post(screenName), style: style)),
+      ]),
+    );
+  }
+}
+
 class _TweetTileLeading extends StatelessWidget {
   final Function()? onTap;
   final IconData icon;
@@ -928,3 +1027,48 @@ class _TweetTileLeading extends StatelessWidget {
 }
 
 enum TranslationStatus { original, translating, translationFailed, translated }
+
+class _FooterData {
+  final TweetWithCard tweet;
+  final String tweetText;
+  final String shareBaseUrl;
+  final Locale locale;
+  final NumberFormat numberFormat;
+  final bool isArticle;
+
+  const _FooterData(
+      {required this.tweet,
+      required this.tweetText,
+      required this.shareBaseUrl,
+      required this.locale,
+      required this.numberFormat,
+      required this.isArticle});
+
+  String get link => '$shareBaseUrl/${tweet.user!.screenName}/status/${tweet.idStr}';
+
+  List<Media> get media => tweet.extendedEntities?.media ?? const [];
+
+  bool get hasMedia => media.isNotEmpty;
+
+  bool isAvailable(TweetAction action) => switch (action) {
+        TweetAction.retweet => tweet.retweetCount != null && tweet.quoteCount != null,
+        TweetAction.views => tweet.viewCount != null,
+        TweetAction.translate || TweetAction.copyText => !isArticle,
+        TweetAction.download => hasMedia,
+        TweetAction.downloadAll => media.length > 1,
+        _ => true,
+      };
+
+  bool fitsMenu(TweetAction action) => action != TweetAction.more && isAvailable(action);
+
+  String? count(TweetAction action) {
+    final value = switch (action) {
+      TweetAction.reply => tweet.replyCount,
+      TweetAction.retweet => isAvailable(action) ? tweet.retweetCount! + tweet.quoteCount! : null,
+      TweetAction.like => tweet.favoriteCount,
+      TweetAction.views => tweet.viewCount,
+      _ => null,
+    };
+    return value == null ? null : numberFormat.format(value);
+  }
+}

@@ -1,15 +1,14 @@
-## QuaX v4.13.0
+## QuaX v4.24.4
 
-What's new in QuaX v4.13.0:
-  - Migrated the video player to `better_player_plus`. Previous implementation with `media_kit`, introduced in 4.10.0, lead to several regressions on the video player. It also produced memory corruption issues that often lead to the app crashing and lowered the app's security. You're welcome to provide feedback on Discord <sup>[[view modified code]](https://github.com/teskann/quax/commit/80c2c0dfebc3d4ea0e3020a61c4af04cc39855e0)</sup>
-  - Added an invitation to join the QuaX Discord at startup and updated the Discord link <sup>[[view modified code]](https://github.com/teskann/quax/commit/1ced56396ebe62f2ac33fd87fb7100090883cf58)</sup>
+What's new in QuaX v4.24.4:
+  - Fixed 8 security and privacy issues from an audit by Claude Fable 5.2. Those were at most medium. Please see the commit details for more information. <sup>[[view modified code]](https://github.com/teskann/quax/commit/9641427f71ffc072a430f74b2557674e220e0d97)</sup>
 
 
 ---
 
 First download ? Click the button below to install it with Obtainium ! 👇
 
-[![Get it on Obtainium](https://github.com/teskann/quax/blob/master/assets/readme/get-it-on-obtainium.png)](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/Teskann/QuaX)
+[![Get it on Obtainium](https://github.com/teskann/quax/blob/master/assets/readme/get-it-on-obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Teskann/QuaX)
 
 APK Certificate fingerprints:
 ```text

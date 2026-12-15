@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:quax/client/accounts.dart';
+import 'package:quax/database/entities.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:logging/logging.dart';
 import 'package:sqflite/sqflite.dart';
@@ -10,18 +12,26 @@ import 'package:uuid/uuid.dart';
 const String databaseName = 'quax.db';
 
 const String tableFeedGroupChunk = 'feed_group_chunk';
+// Dropped in version 30
 const String tableFeedGroupCursor = 'feed_group_cursor';
 
 const String tableSavedTweet = 'saved_tweet';
 const String tableSavedTweetFolder = 'saved_tweet_folder';
 const String tableLikedTweet = 'liked_tweet';
 const String tableSearchSubscription = 'search_subscription';
+const String tableCommunitySubscription = 'community_subscription';
+const String tableListSubscription = 'list_subscription';
 const String tableSearchSubscriptionGroupMember = 'search_subscription_group_member';
 const String tableSubscription = 'subscription';
 const String tableSubscriptionGroup = 'subscription_group';
 const String tableSubscriptionGroupMember = 'subscription_group_member';
 
+// Only the migrations read it: the accounts are in the secure storage since version 34
 const String tableAccounts = 'accounts';
+
+const String tableInstalledVersion = 'installed_version';
+
+const int databaseVersion = 34;
 
 class Repository {
   static final log = Logger('Repository');
@@ -34,8 +44,8 @@ class Repository {
     return openDatabase(databaseName);
   }
 
-  Future<bool> migrate() async {
-    MigrationPlan myMigrationPlan = MigrationPlan({
+  static MigrationPlan migrationPlan() {
+    return MigrationPlan({
       2: [
         SqlMigration(
             'CREATE TABLE IF NOT EXISTS following (id INTEGER PRIMARY KEY, screen_name VARCHAR, name VARCHAR, profile_image_url_https VARCHAR, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)'),
@@ -257,20 +267,83 @@ class Repository {
         SqlMigration(
             'CREATE TABLE IF NOT EXISTS $tableLikedTweet (id VARCHAR PRIMARY KEY, content TEXT NOT NULL, user_id VARCHAR DEFAULT NULL, liked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)',
             reverseSql: 'DROP TABLE $tableLikedTweet'),
-      ]
+      ],
+      27: [
+        // Drop the account not-found health columns: only 429s count, and they are tracked in memory.
+        // Rebuilt rather than DROP COLUMN, which older SQLite versions on Android don't support.
+        SqlMigration('ALTER TABLE $tableAccounts RENAME TO ${tableAccounts}_old'),
+        SqlMigration(
+            'CREATE TABLE $tableAccounts (id TEXT PRIMARY KEY, auth_header VARCHAR, screen_name VARCHAR DEFAULT NULL)'),
+        SqlMigration(
+            'INSERT INTO $tableAccounts (id, auth_header, screen_name) SELECT id, auth_header, screen_name FROM ${tableAccounts}_old'),
+        SqlMigration('DROP TABLE ${tableAccounts}_old'),
+      ],
+      28: [
+        SqlMigration('ALTER TABLE $tableSubscriptionGroup ADD COLUMN include_group_members BOOLEAN DEFAULT true'),
+      ],
+      29: [
+        // The version of the last release notes the user hid
+        SqlMigration('CREATE TABLE IF NOT EXISTS $tableInstalledVersion (version VARCHAR NOT NULL)',
+            reverseSql: 'DROP TABLE $tableInstalledVersion'),
+      ],
+      30: [
+        // Older SQLite versions on Android cannot drop a column, so the table is rebuilt
+        SqlMigration('ALTER TABLE $tableFeedGroupChunk RENAME TO ${tableFeedGroupChunk}_old'),
+        SqlMigration(
+            'CREATE TABLE $tableFeedGroupChunk (hash VARCHAR NOT NULL, cursor_bottom VARCHAR, response VARCHAR, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)'),
+        SqlMigration(
+            'INSERT INTO $tableFeedGroupChunk (hash, cursor_bottom, response, created_at) SELECT hash, cursor_bottom, response, created_at FROM ${tableFeedGroupChunk}_old ORDER BY cursor_id, rowid'),
+        SqlMigration('DROP TABLE ${tableFeedGroupChunk}_old'),
+        SqlMigration('DROP TABLE IF EXISTS $tableFeedGroupCursor'),
+        SqlMigration('ALTER TABLE $tableSubscriptionGroup ADD COLUMN feed_position VARCHAR DEFAULT NULL'),
+      ],
+      31: [
+        // A group member is a kind of subscription and its id, as ids of different kinds may be equal
+        SqlMigration('ALTER TABLE $tableSubscriptionGroupMember RENAME TO ${tableSubscriptionGroupMember}_old'),
+        SqlMigration(
+            'CREATE TABLE $tableSubscriptionGroupMember (group_id VARCHAR, profile_id VARCHAR, kind VARCHAR NOT NULL DEFAULT \'user\', CONSTRAINT pk_$tableSubscriptionGroupMember PRIMARY KEY (group_id, kind, profile_id))'),
+        SqlMigration(
+            "INSERT INTO $tableSubscriptionGroupMember (group_id, profile_id, kind) SELECT group_id, profile_id, 'user' FROM ${tableSubscriptionGroupMember}_old WHERE profile_id IN (SELECT id FROM $tableSubscription) OR profile_id NOT IN (SELECT id FROM $tableSearchSubscription)"),
+        SqlMigration(
+            "INSERT INTO $tableSubscriptionGroupMember (group_id, profile_id, kind) SELECT group_id, profile_id, 'search' FROM ${tableSubscriptionGroupMember}_old WHERE profile_id IN (SELECT id FROM $tableSearchSubscription)"),
+        SqlMigration('DROP TABLE ${tableSubscriptionGroupMember}_old'),
+        // Search members have always been stored with the others: this table stayed empty
+        SqlMigration('DROP TABLE IF EXISTS $tableSearchSubscriptionGroupMember'),
+      ],
+      32: [
+        SqlMigration(
+            'CREATE TABLE $tableCommunitySubscription (id VARCHAR PRIMARY KEY, name VARCHAR NOT NULL, banner_url VARCHAR, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)',
+            reverseSql: 'DROP TABLE $tableCommunitySubscription'),
+      ],
+      33: [
+        SqlMigration(
+            'CREATE TABLE $tableListSubscription (id VARCHAR PRIMARY KEY, name VARCHAR NOT NULL, banner_url VARCHAR, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)',
+            reverseSql: 'DROP TABLE $tableListSubscription'),
+      ],
+      34: [
+        Migration(Operation(_moveAccountsToSecureStorage)),
+      ],
     });
+  }
+
+  /// Moves the authentication cookies of the accounts to the secure storage, encrypted by a key Android keeps. They
+  /// leave the database even when the secure storage fails, and the user then logs in again.
+  static Future<void> _moveAccountsToSecureStorage(Database db) async {
+    await copyAccountsToSecureStorage((await db.query(tableAccounts)).map(Account.fromMap).toList());
+    // Overwrites the cookies on disk instead of only marking their pages as free
+    await db.execute('PRAGMA secure_delete = ON');
+    await db.execute('DROP TABLE $tableAccounts');
+  }
+
+  Future<bool> migrate() async {
+    final plan = migrationPlan();
     await openDatabase(
       databaseName,
-      version: 26,
-      onUpgrade: myMigrationPlan.call,
-      onCreate: myMigrationPlan.call,
-      onDowngrade: myMigrationPlan.call,
+      version: databaseVersion,
+      onUpgrade: plan.call,
+      onCreate: plan.call,
+      onDowngrade: plan.call,
     );
-
-    // Clean up any old feed chunks and cursors
-    var repository = await writable();
-    await repository.delete(tableFeedGroupChunk, where: "created_at <= date('now', '-7 day')");
-    await repository.delete(tableFeedGroupCursor, where: "created_at <= date('now', '-7 day')");
 
     log.info('Finished migrating database');
 

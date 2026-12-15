@@ -1,0 +1,4802 @@
+{
+ "scenario": "Search filter: replies to an account",
+ "sourceUrl": "https://x.com/search?q=to%3AFlutterDev&src=typed_query&f=live",
+ "unstable": true,
+ "operation": "SearchTimeline",
+ "host": "x.com",
+ "queryId": "vLHjqbDv7TPFMBkIIO1nOA",
+ "features": {
+  "rweb_video_screen_enabled": false,
+  "rweb_cashtags_enabled": true,
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "creator_subscriptions_tweet_preview_api_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true,
+  "premium_content_api_read_enabled": false,
+  "communities_web_enable_tweet_community_results_fetch": true,
+  "c9s_tweet_anatomy_moderator_badge_enabled": true,
+  "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
+  "responsive_web_grok_analyze_post_followups_enabled": true,
+  "rweb_cashtags_composer_attachment_enabled": true,
+  "responsive_web_jetfuel_frame": true,
+  "rweb_sports_post_context_enabled": true,
+  "x_elections_post_context_enabled": true,
+  "responsive_web_grok_share_attachment_enabled": true,
+  "responsive_web_grok_annotations_enabled": true,
+  "articles_preview_enabled": true,
+  "responsive_web_edit_tweet_api_enabled": true,
+  "rweb_conversational_replies_downvote_enabled": false,
+  "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
+  "view_counts_everywhere_api_enabled": true,
+  "longform_notetweets_consumption_enabled": true,
+  "responsive_web_twitter_article_tweet_consumption_enabled": true,
+  "content_disclosure_indicator_enabled": true,
+  "content_disclosure_ai_generated_indicator_enabled": true,
+  "responsive_web_grok_show_grok_translated_post": true,
+  "responsive_web_grok_analysis_button_from_backend": true,
+  "post_ctas_fetch_enabled": true,
+  "freedom_of_speech_not_reach_fetch_enabled": true,
+  "standardized_nudges_misinfo": true,
+  "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
+  "longform_notetweets_rich_text_read_enabled": true,
+  "longform_notetweets_inline_media_enabled": false,
+  "responsive_web_nested_quote_preview_enabled": true,
+  "responsive_web_grok_image_annotation_enabled": true,
+  "responsive_web_grok_imagine_annotation_enabled": true,
+  "responsive_web_made_on_x_label_enabled": false,
+  "responsive_web_grok_community_note_auto_translation_is_enabled": true,
+  "responsive_web_enhance_cards_enabled": false
+ },
+ "fieldToggles": null,
+ "variables": {
+  "rawQuery": "to:FlutterDev",
+  "count": 20,
+  "cursor": "DAADDAABCgABHWoaCKxbEE0KAAIdZjNmyBag9AAIAAIAAAACCAADAAAAAAgABAAAAAAKAAUdaiDR9IAnEAoABh1qINH0f9jwCwAHAAAA8EVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFCUWRhZmhpbkJ1UWVoMXFEakg5V2dGYUhXWXpac2dXb1BRZGFoYnZCcHNRSkIxbmRXWTRXdEFkSFdoenBjQ2EwQkFkYWZoSCs1cWlBQjFvQjh1Z0d1Q2JIV2c4bTI5WFVUY2RhaG9JckZzUVRSMW9uaGhBV3hCVUhXWjh0QkJYb01JZFo2U01seGVSbWgxbU5GYlBXb0JOSFdqS2xBQ2JFYzBkYWc0WFZ0cXhsQjFxRnZ4NjJtRDdIV2RuTGNBYXdLb2RaMkNKNnRvQWR4MW9GWjF5RnZCOAAA",
+  "querySource": "typed_query",
+  "product": "Latest",
+  "withGrokTranslatedBio": false,
+  "withQuickPromoteEligibilityTweetFields": false
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "50",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1794174202",
+  "x-rate-limit-remaining": "42"
+ },
+ "body": {
+  "data": {
+   "search_by_raw_query": {
+    "search_timeline": {
+     "timeline": {
+      "instructions": [
+       {
+        "entries": [
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 6513
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1365772902918987779/KIBc_de3_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1364661263058534408/1643297329"
+                 },
+                 "core": {
+                  "created_at": "Wed Feb 24 19:39:51 +0000 2021",
+                  "name": "FlutterCarl",
+                  "screen_name": "FlutterCarl"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMzY0NjYxMjYzMDU4NTM0NDA4",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Charlotte, NC"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2118673901517734149"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "#Flutter",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "briarcreektech.com",
+                      "expanded_url": "http://briarcreektech.com",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/tlUJvWEWdm"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "qht",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 3302,
+                  "following": 1395
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1364661263058534408",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 262,
+                  "tweets": 3277
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/tlUJvWEWdm"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118424699361181988"
+               ],
+               "editable_until_msecs": "1793910381000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118393734194757931",
+               "created_at": "Thu Nov 05 19:26:21 +0000 2026",
+               "display_text_range": [
+                12,
+                30
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev It’s called magic!",
+               "id_str": "2118424699361181988",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118393734194757931",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1364661263058534408"
+              },
+              "rest_id": "2118424699361181988",
+              "unmention_data": {},
+              "views": {
+               "count": "42",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118424699361181988",
+          "sortIndex": "2119542660753512688"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2154
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2084310436145467393/taKWkZeZ_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1556432997901107200/1785792479"
+                 },
+                 "core": {
+                  "created_at": "Mon Aug 08 00:16:45 +0000 2022",
+                  "name": "Arley Goncalves",
+                  "screen_name": "GoncalvesArley2"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU2NDMyOTk3OTAxMTA3MjAw",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Brasil"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "I'm graduated in Science, hobby in computing, Groovy, C# JavaScript is object of studies. I lice vibe code.",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 12,
+                  "following": 190
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1556432997901107200",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 4,
+                  "tweets": 102
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118407575746326717"
+               ],
+               "editable_until_msecs": "1793906298000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118078603279904951",
+               "created_at": "Thu Nov 05 18:18:18 +0000 2026",
+               "display_text_range": [
+                27,
+                37
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 },
+                 {
+                  "id_str": "1018843473204654080",
+                  "indices": [
+                   12,
+                   26
+                  ],
+                  "name": "It's All Widgets!",
+                  "screen_name": "itsallwidgets"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev @itsallwidgets Master 😎👏👏",
+               "id_str": "2118407575746326717",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118078603279904951",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1556432997901107200"
+              },
+              "rest_id": "2118407575746326717",
+              "unmention_data": {},
+              "views": {
+               "count": "28",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118407575746326717",
+          "sortIndex": "2119542660753512678"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2490
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2096164636261281793/VERcXsEf_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/3323103520/1770063586"
+                 },
+                 "core": {
+                  "created_at": "Sat Jun 13 13:54:52 +0000 2015",
+                  "name": "prime.dev ©",
+                  "screen_name": "PrimeDev_x"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjozMzIzMTAzNTIw",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Accra, Ghana"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2119137200872841474"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [
+                   {
+                    "icon_name": "IconBriefcaseStroke",
+                    "id": 962,
+                    "name": "Mobile Application"
+                   }
+                  ],
+                  "professional_type": "Creator",
+                  "rest_id": "2119360156437758300"
+                 },
+                 "profile_bio": {
+                  "description": "Developer (Mobile/Web) | LLMs, Agents, MCP,  Tool Functions, Terraform, Linux etc..",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "tiktok.com/@prime.dev.x",
+                      "expanded_url": "https://tiktok.com/@prime.dev.x",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/9CDU95UG1W"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 312,
+                  "following": 101
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "3323103520",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 555,
+                  "tweets": 3043
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/9CDU95UG1W"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118404509328384206"
+               ],
+               "editable_until_msecs": "1793905567000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118393734194757931",
+               "created_at": "Thu Nov 05 18:06:07 +0000 2026",
+               "display_text_range": [
+                12,
+                50
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev heya.. I built this with flutter 🏷✌️✨️",
+               "id_str": "2118404509328384206",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118393734194757931",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": true,
+               "lang": "en",
+               "place": {
+                "bounding_box": {
+                 "coordinates": [
+                  [
+                   [
+                    -0.3470252,
+                    5.51713
+                   ],
+                   [
+                    -0.3470252,
+                    5.7292666
+                   ],
+                   [
+                    -0.0215619,
+                    5.7292666
+                   ],
+                   [
+                    -0.0215619,
+                    5.51713
+                   ],
+                   [
+                    -0.3470252,
+                    5.51713
+                   ]
+                  ]
+                 ],
+                 "type": "Polygon"
+                },
+                "country": "Ghana",
+                "country_code": "GH",
+                "full_name": "Accra, Ghana",
+                "id": "003e299707d0375b",
+                "name": "Accra",
+                "place_type": "city",
+                "url": "https://api.twitter.com/1.1/geo/id/003e299707d0375b.json"
+               },
+               "quote_count": 0,
+               "quoted_status_id_str": "2118392981589823633",
+               "quoted_status_permalink": {
+                "display": "x.com/PrimeDev_x/sta…",
+                "expanded": "https://twitter.com/PrimeDev_x/status/2118392981589823633",
+                "url": "https://t.co/2RHT7Jz5vE"
+               },
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "3323103520"
+              },
+              "quoted_status_result": {
+               "result": {
+                "__typename": "Tweet",
+                "core": {
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 2490
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/2096164636261281793/VERcXsEf_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/3323103520/1770063586"
+                   },
+                   "core": {
+                    "created_at": "Sat Jun 13 13:54:52 +0000 2015",
+                    "name": "prime.dev ©",
+                    "screen_name": "PrimeDev_x"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjozMzIzMTAzNTIw",
+                   "is_blue_verified": true,
+                   "location": {
+                    "location": "Accra, Ghana"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {
+                    "tweet_ids_str": [
+                     "2119137200872841474"
+                    ]
+                   },
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "professional": {
+                    "category": [
+                     {
+                      "icon_name": "IconBriefcaseStroke",
+                      "id": 962,
+                      "name": "Mobile Application"
+                     }
+                    ],
+                    "professional_type": "Creator",
+                    "rest_id": "2119360156437758300"
+                   },
+                   "profile_bio": {
+                    "description": "Developer (Mobile/Web) | LLMs, Agents, MCP,  Tool Functions, Terraform, Linux etc..",
+                    "entities": {
+                     "description": {},
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "tiktok.com/@prime.dev.x",
+                        "expanded_url": "https://tiktok.com/@prime.dev.x",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/9CDU95UG1W"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 312,
+                    "following": 101
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "3323103520",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 555,
+                    "tweets": 3043
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/9CDU95UG1W"
+                   }
+                  }
+                 }
+                },
+                "edit_control": {
+                 "edit_control_initial": {
+                  "edit_tweet_ids": [
+                   "2118392227894288720",
+                   "2118392981589823633"
+                  ],
+                  "editable_until_msecs": "1793902639000",
+                  "edits_remaining": "4",
+                  "is_edit_eligible": true
+                 },
+                 "initial_tweet_id": "2118392227894288720"
+                },
+                "grok_analysis_button": true,
+                "grok_translated_post_with_availability": {
+                 "is_available": false
+                },
+                "is_translatable": false,
+                "legacy": {
+                 "bookmark_count": 0,
+                 "bookmarked": false,
+                 "conversation_id_str": "2118392981589823633",
+                 "created_at": "Thu Nov 05 17:20:19 +0000 2026",
+                 "display_text_range": [
+                  0,
+                  143
+                 ],
+                 "entities": {
+                  "media": [
+                   {
+                    "display_url": "pic.x.com/oBhYBlVsME",
+                    "expanded_url": "https://x.com/PrimeDev_x/status/2118392981589823633/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": [
+                       {
+                        "h": 195,
+                        "w": 195,
+                        "x": 191,
+                        "y": 149
+                       }
+                      ]
+                     },
+                     "medium": {
+                      "faces": [
+                       {
+                        "h": 114,
+                        "w": 114,
+                        "x": 112,
+                        "y": 87
+                       }
+                      ]
+                     },
+                     "orig": {
+                      "faces": [
+                       {
+                        "h": 223,
+                        "w": 223,
+                        "x": 219,
+                        "y": 171
+                       }
+                      ]
+                     },
+                     "small": {
+                      "faces": [
+                       {
+                        "h": 64,
+                        "w": 64,
+                        "x": 63,
+                        "y": 49
+                       }
+                      ]
+                     }
+                    },
+                    "id_str": "2118392949809582080",
+                    "indices": [
+                     144,
+                     167
+                    ],
+                    "media_key": "3_2118392949809582080",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_2118392949809582080"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/HWYLKgQXkAAnWdw.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 605,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 106
+                      },
+                      {
+                       "h": 1080,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 1231,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2160,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2340,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 2340,
+                     "width": 1080
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 2048,
+                      "resize": "fit",
+                      "w": 945
+                     },
+                     "medium": {
+                      "h": 1200,
+                      "resize": "fit",
+                      "w": 554
+                     },
+                     "small": {
+                      "h": 680,
+                      "resize": "fit",
+                      "w": 314
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/oBhYBlVsME"
+                   },
+                   {
+                    "display_url": "pic.x.com/oBhYBlVsME",
+                    "expanded_url": "https://x.com/PrimeDev_x/status/2118392981589823633/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": []
+                     },
+                     "medium": {
+                      "faces": []
+                     },
+                     "orig": {
+                      "faces": []
+                     },
+                     "small": {
+                      "faces": []
+                     }
+                    },
+                    "id_str": "2118392958428844033",
+                    "indices": [
+                     144,
+                     167
+                    ],
+                    "media_key": "3_2118392958428844033",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_2118392958428844033"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/HWYLLAXXEAEdWCt.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 605,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 1157
+                      },
+                      {
+                       "h": 1080,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 919
+                      },
+                      {
+                       "h": 1231,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 844
+                      },
+                      {
+                       "h": 2160,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 180
+                      },
+                      {
+                       "h": 2340,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 2340,
+                     "width": 1080
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 2048,
+                      "resize": "fit",
+                      "w": 945
+                     },
+                     "medium": {
+                      "h": 1200,
+                      "resize": "fit",
+                      "w": 554
+                     },
+                     "small": {
+                      "h": 680,
+                      "resize": "fit",
+                      "w": 314
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/oBhYBlVsME"
+                   },
+                   {
+                    "display_url": "pic.x.com/oBhYBlVsME",
+                    "expanded_url": "https://x.com/PrimeDev_x/status/2118392981589823633/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": []
+                     },
+                     "medium": {
+                      "faces": []
+                     },
+                     "orig": {
+                      "faces": []
+                     },
+                     "small": {
+                      "faces": []
+                     }
+                    },
+                    "id_str": "2118392965458546688",
+                    "indices": [
+                     144,
+                     167
+                    ],
+                    "media_key": "3_2118392965458546688",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_2118392965458546688"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/HWYLLajX0AAbRrX.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 605,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 340
+                      },
+                      {
+                       "h": 1080,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 102
+                      },
+                      {
+                       "h": 1231,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 27
+                      },
+                      {
+                       "h": 2160,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2340,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 2340,
+                     "width": 1080
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 2048,
+                      "resize": "fit",
+                      "w": 945
+                     },
+                     "medium": {
+                      "h": 1200,
+                      "resize": "fit",
+                      "w": 554
+                     },
+                     "small": {
+                      "h": 680,
+                      "resize": "fit",
+                      "w": 314
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/oBhYBlVsME"
+                   },
+                   {
+                    "display_url": "pic.x.com/oBhYBlVsME",
+                    "expanded_url": "https://x.com/PrimeDev_x/status/2118392981589823633/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": []
+                     },
+                     "medium": {
+                      "faces": []
+                     },
+                     "orig": {
+                      "faces": []
+                     },
+                     "small": {
+                      "faces": []
+                     }
+                    },
+                    "id_str": "2118392973004034048",
+                    "indices": [
+                     144,
+                     167
+                    ],
+                    "media_key": "3_2118392973004034048",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_2118392973004034048"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/HWYLL2qW0AAMR7e.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 605,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 1080,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 1231,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2160,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2340,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 2340,
+                     "width": 1080
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 2048,
+                      "resize": "fit",
+                      "w": 945
+                     },
+                     "medium": {
+                      "h": 1200,
+                      "resize": "fit",
+                      "w": 554
+                     },
+                     "small": {
+                      "h": 680,
+                      "resize": "fit",
+                      "w": 314
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/oBhYBlVsME"
+                   }
+                  ]
+                 },
+                 "extended_entities": {
+                  "media": [
+                   {
+                    "display_url": "pic.x.com/oBhYBlVsME",
+                    "expanded_url": "https://x.com/PrimeDev_x/status/2118392981589823633/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": [
+                       {
+                        "h": 195,
+                        "w": 195,
+                        "x": 191,
+                        "y": 149
+                       }
+                      ]
+                     },
+                     "medium": {
+                      "faces": [
+                       {
+                        "h": 114,
+                        "w": 114,
+                        "x": 112,
+                        "y": 87
+                       }
+                      ]
+                     },
+                     "orig": {
+                      "faces": [
+                       {
+                        "h": 223,
+                        "w": 223,
+                        "x": 219,
+                        "y": 171
+                       }
+                      ]
+                     },
+                     "small": {
+                      "faces": [
+                       {
+                        "h": 64,
+                        "w": 64,
+                        "x": 63,
+                        "y": 49
+                       }
+                      ]
+                     }
+                    },
+                    "id_str": "2118392949809582080",
+                    "indices": [
+                     144,
+                     167
+                    ],
+                    "media_key": "3_2118392949809582080",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_2118392949809582080"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/HWYLKgQXkAAnWdw.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 605,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 106
+                      },
+                      {
+                       "h": 1080,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 1231,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2160,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2340,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 2340,
+                     "width": 1080
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 2048,
+                      "resize": "fit",
+                      "w": 945
+                     },
+                     "medium": {
+                      "h": 1200,
+                      "resize": "fit",
+                      "w": 554
+                     },
+                     "small": {
+                      "h": 680,
+                      "resize": "fit",
+                      "w": 314
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/oBhYBlVsME"
+                   },
+                   {
+                    "display_url": "pic.x.com/oBhYBlVsME",
+                    "expanded_url": "https://x.com/PrimeDev_x/status/2118392981589823633/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": []
+                     },
+                     "medium": {
+                      "faces": []
+                     },
+                     "orig": {
+                      "faces": []
+                     },
+                     "small": {
+                      "faces": []
+                     }
+                    },
+                    "id_str": "2118392958428844033",
+                    "indices": [
+                     144,
+                     167
+                    ],
+                    "media_key": "3_2118392958428844033",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_2118392958428844033"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/HWYLLAXXEAEdWCt.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 605,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 1157
+                      },
+                      {
+                       "h": 1080,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 919
+                      },
+                      {
+                       "h": 1231,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 844
+                      },
+                      {
+                       "h": 2160,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 180
+                      },
+                      {
+                       "h": 2340,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 2340,
+                     "width": 1080
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 2048,
+                      "resize": "fit",
+                      "w": 945
+                     },
+                     "medium": {
+                      "h": 1200,
+                      "resize": "fit",
+                      "w": 554
+                     },
+                     "small": {
+                      "h": 680,
+                      "resize": "fit",
+                      "w": 314
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/oBhYBlVsME"
+                   },
+                   {
+                    "display_url": "pic.x.com/oBhYBlVsME",
+                    "expanded_url": "https://x.com/PrimeDev_x/status/2118392981589823633/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": []
+                     },
+                     "medium": {
+                      "faces": []
+                     },
+                     "orig": {
+                      "faces": []
+                     },
+                     "small": {
+                      "faces": []
+                     }
+                    },
+                    "id_str": "2118392965458546688",
+                    "indices": [
+                     144,
+                     167
+                    ],
+                    "media_key": "3_2118392965458546688",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_2118392965458546688"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/HWYLLajX0AAbRrX.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 605,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 340
+                      },
+                      {
+                       "h": 1080,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 102
+                      },
+                      {
+                       "h": 1231,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 27
+                      },
+                      {
+                       "h": 2160,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2340,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 2340,
+                     "width": 1080
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 2048,
+                      "resize": "fit",
+                      "w": 945
+                     },
+                     "medium": {
+                      "h": 1200,
+                      "resize": "fit",
+                      "w": 554
+                     },
+                     "small": {
+                      "h": 680,
+                      "resize": "fit",
+                      "w": 314
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/oBhYBlVsME"
+                   },
+                   {
+                    "display_url": "pic.x.com/oBhYBlVsME",
+                    "expanded_url": "https://x.com/PrimeDev_x/status/2118392981589823633/photo/1",
+                    "ext_media_availability": {
+                     "status": "Available"
+                    },
+                    "features": {
+                     "large": {
+                      "faces": []
+                     },
+                     "medium": {
+                      "faces": []
+                     },
+                     "orig": {
+                      "faces": []
+                     },
+                     "small": {
+                      "faces": []
+                     }
+                    },
+                    "id_str": "2118392973004034048",
+                    "indices": [
+                     144,
+                     167
+                    ],
+                    "media_key": "3_2118392973004034048",
+                    "media_results": {
+                     "result": {
+                      "media_key": "3_2118392973004034048"
+                     }
+                    },
+                    "media_url_https": "https://pbs.twimg.com/media/HWYLL2qW0AAMR7e.jpg",
+                    "original_info": {
+                     "focus_rects": [
+                      {
+                       "h": 605,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 1080,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 1231,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2160,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      },
+                      {
+                       "h": 2340,
+                       "w": 1080,
+                       "x": 0,
+                       "y": 0
+                      }
+                     ],
+                     "height": 2340,
+                     "width": 1080
+                    },
+                    "sizes": {
+                     "large": {
+                      "h": 2048,
+                      "resize": "fit",
+                      "w": 945
+                     },
+                     "medium": {
+                      "h": 1200,
+                      "resize": "fit",
+                      "w": 554
+                     },
+                     "small": {
+                      "h": 680,
+                      "resize": "fit",
+                      "w": 314
+                     },
+                     "thumb": {
+                      "h": 150,
+                      "resize": "crop",
+                      "w": 150
+                     }
+                    },
+                    "type": "photo",
+                    "url": "https://t.co/oBhYBlVsME"
+                   }
+                  ]
+                 },
+                 "favorite_count": 0,
+                 "favorited": false,
+                 "full_text": "Update on labels 🏷 , I have now intergrated self AI integration so users bring in their own AI, and api keys.::: note, this app is stand alone. https://t.co/oBhYBlVsME",
+                 "id_str": "2118392981589823633",
+                 "is_quote_status": false,
+                 "lang": "en",
+                 "place": {
+                  "bounding_box": {
+                   "coordinates": [
+                    [
+                     [
+                      -0.3470252,
+                      5.51713
+                     ],
+                     [
+                      -0.3470252,
+                      5.7292666
+                     ],
+                     [
+                      -0.0215619,
+                      5.7292666
+                     ],
+                     [
+                      -0.0215619,
+                      5.51713
+                     ],
+                     [
+                      -0.3470252,
+                      5.51713
+                     ]
+                    ]
+                   ],
+                   "type": "Polygon"
+                  },
+                  "country": "Ghana",
+                  "country_code": "GH",
+                  "full_name": "Accra, Ghana",
+                  "id": "003e299707d0375b",
+                  "name": "Accra",
+                  "place_type": "city",
+                  "url": "https://api.twitter.com/1.1/geo/id/003e299707d0375b.json"
+                 },
+                 "possibly_sensitive": false,
+                 "possibly_sensitive_editable": true,
+                 "quote_count": 1,
+                 "reply_count": 0,
+                 "retweet_count": 0,
+                 "retweeted": false,
+                 "user_id_str": "3323103520"
+                },
+                "previous_counts": {
+                 "bookmark_count": 0,
+                 "favorite_count": 0,
+                 "quote_count": 0,
+                 "reply_count": 0,
+                 "retweet_count": 0
+                },
+                "rest_id": "2118392981589823633",
+                "unmention_data": {},
+                "views": {
+                 "count": "62",
+                 "state": "EnabledWithCount"
+                }
+               }
+              },
+              "rest_id": "2118404509328384206",
+              "unmention_data": {},
+              "views": {
+               "count": "38",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118404509328384206",
+          "sortIndex": "2119542660753512668"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 10134
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2072752241111707648/gt-GZZm1_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/3066455977/1711870465"
+                 },
+                 "core": {
+                  "created_at": "Sat Mar 07 10:58:06 +0000 2015",
+                  "name": "Jay",
+                  "screen_name": "chotathanos"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjozMDY2NDU1OTc3",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "🟩🟩⬜⬜ to burnout"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [
+                   {
+                    "icon_name": "IconBriefcaseStroke",
+                    "id": 1055,
+                    "name": "Software developer/Programmer/Software engineer"
+                   }
+                  ],
+                  "professional_type": "Creator",
+                  "rest_id": "2024024460022759532"
+                 },
+                 "profile_bio": {
+                  "description": "Software Engineer struggling to stay employed using AI against AI\nIdol : @mitchellh",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "github.com/ponder2000",
+                      "expanded_url": "https://github.com/ponder2000",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/Bo8jki0FjQ"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 365,
+                  "following": 818
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "3066455977",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 981,
+                  "tweets": 4805
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/Bo8jki0FjQ"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118215765157667112"
+               ],
+               "editable_until_msecs": "1793860567000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Thu Nov 05 05:36:07 +0000 2026",
+               "display_text_range": [
+                12,
+                289
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 3,
+               "favorited": false,
+               "full_text": "@FlutterDev Their was a time\n\nWhen i did not want to write html and css so i choose flutter for every webapp even though it was mostly fighting against performance and small community disadvantages \n\nBut now as llm will write it i have moved to go with react and solidjs and sometimes htmx",
+               "id_str": "2118215765157667112",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "3066455977"
+              },
+              "note_tweet": {
+               "is_expandable": true,
+               "note_tweet_results": {
+                "result": {
+                 "entity_set": {
+                  "hashtags": [],
+                  "smarttags": [],
+                  "symbols": [],
+                  "urls": [],
+                  "user_mentions": []
+                 },
+                 "id": "Tm90ZVR3ZWV0OjIxMTgyMTU3NjUxMDMxNDA4NjU=",
+                 "text": "Their was a time\n\nWhen i did not want to write html and css so i choose flutter for every webapp even though it was mostly fighting against performance and small community disadvantages \n\nBut now as llm will write it i have moved to go with react and solidjs and sometimes htmx too\n\nBut again as i dont have to write it htmx is also omitted \n\nI am left with react and solid and this feels good"
+                }
+               }
+              },
+              "rest_id": "2118215765157667112",
+              "unmention_data": {},
+              "views": {
+               "count": "589",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118215765157667112",
+          "sortIndex": "2119542660753512658"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 3330
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1266710656650280962/3p-l0wzm_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": ""
+                 },
+                 "core": {
+                  "created_at": "Thu Feb 06 15:57:09 +0000 2020",
+                  "name": "nitesh neupane💙",
+                  "screen_name": "sudo_nitesh"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMjI1NDQ4MjI3MDAxOTA5MjQ5",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Nepal"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "1374748230584430602"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "Being lonely or being alone aren't the same thing. And unfortunately I love being alone😊\n\n#flutter enthusiastic 💙💙",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "youtube.com/c/flutterit",
+                      "expanded_url": "http://youtube.com/c/flutterit",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/AyCTy0jbHT"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 51,
+                  "following": 130
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1225448227001909249",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 54,
+                  "tweets": 704
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/AyCTy0jbHT"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118209892649730471"
+               ],
+               "editable_until_msecs": "1793859167000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Thu Nov 05 05:12:47 +0000 2026",
+               "display_text_range": [
+                12,
+                46
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev since claude, I am forgetting this",
+               "id_str": "2118209892649730471",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1225448227001909249"
+              },
+              "rest_id": "2118209892649730471",
+              "unmention_data": {},
+              "views": {
+               "count": "236",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118209892649730471",
+          "sortIndex": "2119542660753512648"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 78
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1671700625938325504/o7J_vwD2_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": ""
+                 },
+                 "core": {
+                  "created_at": "Sat Feb 28 18:21:55 +0000 2015",
+                  "name": "virm",
+                  "screen_name": "allasca"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjozMDUwNjM3MDc4",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Indonesia"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": false
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Creator",
+                  "rest_id": "1580534801911513088"
+                 },
+                 "profile_bio": {
+                  "description": "untweeted.",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 169,
+                  "following": 788
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "3050637078",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 7,
+                  "tweets": 440
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118200407306752437"
+               ],
+               "editable_until_msecs": "1793856906000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Thu Nov 05 04:35:06 +0000 2026",
+               "display_text_range": [
+                12,
+                23
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev Create hope",
+               "id_str": "2118200407306752437",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "3050637078"
+              },
+              "rest_id": "2118200407306752437",
+              "unmention_data": {},
+              "views": {
+               "count": "212",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118200407306752437",
+          "sortIndex": "2119542660753512638"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 1406
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1036590869711712257/UqN0AkqW_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1036587095135936513/1535977654"
+                 },
+                 "core": {
+                  "created_at": "Mon Sep 03 12:09:57 +0000 2018",
+                  "name": "will",
+                  "screen_name": "willzero"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMDM2NTg3MDk1MTM1OTM2NTEz",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Orlando, FL"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2068572597873168697"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "CEO @ Kverona LLC / Nuvix Labs Limited\nSimalive Creator 📱 | All in AI 🚀\nAI Builder 🤖 · Ghost Programmer 👻\n✉️ will@kverona.llc",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "dsh.177.best",
+                      "expanded_url": "https://dsh.177.best",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/DozMVOwO8n"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 4209,
+                  "following": 3603
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1036587095135936513",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 528,
+                  "tweets": 8428
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/DozMVOwO8n"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118197718388715612"
+               ],
+               "editable_until_msecs": "1793856264000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118078603279904951",
+               "created_at": "Thu Nov 05 04:24:24 +0000 2026",
+               "display_text_range": [
+                27,
+                52
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 },
+                 {
+                  "id_str": "1018843473204654080",
+                  "indices": [
+                   12,
+                   26
+                  ],
+                  "name": "It's All Widgets!",
+                  "screen_name": "itsallwidgets"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@FlutterDev @itsallwidgets finally a built with view",
+               "id_str": "2118197718388715612",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118078603279904951",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1036587095135936513"
+              },
+              "rest_id": "2118197718388715612",
+              "unmention_data": {},
+              "views": {
+               "count": "89",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118197718388715612",
+          "sortIndex": "2119542660753512628"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 223
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2112834273799774208/4fRp6GU-_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1864896275088654336/1739891772"
+                 },
+                 "core": {
+                  "created_at": "Fri Dec 06 04:55:30 +0000 2024",
+                  "name": "Deepanshu Kaushik",
+                  "screen_name": "Deepanshu25u"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxODY0ODk2Mjc1MDg4NjU0MzM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2038856177514332277"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [
+                   {
+                    "icon_name": "IconBriefcaseStroke",
+                    "id": 1059,
+                    "name": "Engineer"
+                   }
+                  ],
+                  "professional_type": "Business",
+                  "rest_id": "1884233830107853053"
+                 },
+                 "profile_bio": {
+                  "description": "Hello!! I'm a Designer/Developer | Building Something",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "deepanshux.tech",
+                      "expanded_url": "https://www.deepanshux.tech/",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/60AFJgx2S3"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 47,
+                  "following": 124
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1864896275088654336",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 52,
+                  "tweets": 127
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/60AFJgx2S3"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118190924216094765"
+               ],
+               "editable_until_msecs": "1793854645000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Thu Nov 05 03:57:25 +0000 2026",
+               "display_text_range": [
+                12,
+                27
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev flutter analyze",
+               "id_str": "2118190924216094765",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1864896275088654336"
+              },
+              "rest_id": "2118190924216094765",
+              "unmention_data": {},
+              "views": {
+               "count": "30",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118190924216094765",
+          "sortIndex": "2119542660753512618"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2154
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2084310436145467393/taKWkZeZ_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1556432997901107200/1785792479"
+                 },
+                 "core": {
+                  "created_at": "Mon Aug 08 00:16:45 +0000 2022",
+                  "name": "Arley Goncalves",
+                  "screen_name": "GoncalvesArley2"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU2NDMyOTk3OTAxMTA3MjAw",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Brasil"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "I'm graduated in Science, hobby in computing, Groovy, C# JavaScript is object of studies. I lice vibe code.",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 12,
+                  "following": 190
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1556432997901107200",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 4,
+                  "tweets": 102
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118162582242721826"
+               ],
+               "editable_until_msecs": "1793847887000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Thu Nov 05 02:04:47 +0000 2026",
+               "display_text_range": [
+                12,
+                154
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev nice.\nI'm starting in Android Studio with Flutter.\nI'm not a Rich or best friend, but you can did one live for starting in flutter with AS?\n😅😅",
+               "id_str": "2118162582242721826",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1556432997901107200"
+              },
+              "rest_id": "2118162582242721826",
+              "unmention_data": {},
+              "views": {
+               "count": "384",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118162582242721826",
+          "sortIndex": "2119542660753512608"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 24102
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2061981599378636801/eRhQGgnw_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1885670320880922625/1793230007"
+                 },
+                 "core": {
+                  "created_at": "Sat Feb 01 12:44:05 +0000 2025",
+                  "name": "Nowshad",
+                  "screen_name": "nhrdev"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxODg1NjcwMzIwODgwOTIyNjI1",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "🟩⬜⬜⬜⬜⬜⬜⬜ road to $1K MRR"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2118287754157240619"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [
+                   {
+                    "icon_name": "IconBriefcaseStroke",
+                    "id": 1055,
+                    "name": "Software developer/Programmer/Software engineer"
+                   }
+                  ],
+                  "professional_type": "Creator",
+                  "rest_id": "1885682388610765007"
+                 },
+                 "profile_bio": {
+                  "description": "Solo dev from 🇧🇩 building \n\n👉 @ELSM_dev\n👉 @krawlup\n👉 @EncryptedClip - (failed)\n👉 @apipilot_dev - FREE, Open Source, 100+ users",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "nhrdev.com",
+                      "expanded_url": "https://nhrdev.com",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/HqWfqpK7Av"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 1481,
+                  "following": 1223
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1885670320880922625",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 1817,
+                  "tweets": 19250
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/HqWfqpK7Av"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118139647293530215"
+               ],
+               "editable_until_msecs": "1793842419000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Thu Nov 05 00:33:39 +0000 2026",
+               "display_text_range": [
+                12,
+                25
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev kotlin create",
+               "id_str": "2118139647293530215",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1885670320880922625"
+              },
+              "rest_id": "2118139647293530215",
+              "unmention_data": {},
+              "views": {
+               "count": "75",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118139647293530215",
+          "sortIndex": "2119542660753512598"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 832
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1757474852796039168/koRIoP3t_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": ""
+                 },
+                 "core": {
+                  "created_at": "Tue Feb 13 18:40:31 +0000 2024",
+                  "name": "Mobile Dev",
+                  "screen_name": "TObikansi35734"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNzU3NDc0NDc4ODQwMjk1NDI0",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2112834168648294548"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [
+                   {
+                    "icon_name": "IconBriefcaseStroke",
+                    "id": 1055,
+                    "name": "Software developer/Programmer/Software engineer"
+                   }
+                  ],
+                  "professional_type": "Creator",
+                  "rest_id": "1996077077930672384"
+                 },
+                 "profile_bio": {
+                  "description": "I am a mobile developer  building softwares with serverpod and flutter",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 98,
+                  "following": 1609
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1757474478840295424",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 24,
+                  "tweets": 2762
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118139149538541823"
+               ],
+               "editable_until_msecs": "1793842301000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Thu Nov 05 00:31:41 +0000 2026",
+               "display_text_range": [
+                12,
+                32
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@FlutterDev Flutter pub outdated",
+               "id_str": "2118139149538541823",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1757474478840295424"
+              },
+              "rest_id": "2118139149538541823",
+              "unmention_data": {},
+              "views": {
+               "count": "77",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118139149538541823",
+          "sortIndex": "2119542660753512588"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 3004
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1925210197917892608/xe6ni3PD_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/958722344628862976/1612390331"
+                 },
+                 "core": {
+                  "created_at": "Wed Jan 31 15:23:13 +0000 2018",
+                  "name": "Morgan Hunt",
+                  "screen_name": "mrgnhnt96_dev"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjo5NTg3MjIzNDQ2Mjg4NjI5NzY=",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Mesa, AZ"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "1867229436875337779"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "Flutter, Fluttering, Fluttered 💙 · Avid coder 👨‍💻 · Biggest freaking Legend of Zelda fan 🗡",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "mrgnhnt.com",
+                      "expanded_url": "http://mrgnhnt.com",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/WM4xik2WoQ"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 676,
+                  "following": 388
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "958722344628862976",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 180,
+                  "tweets": 2072
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/WM4xik2WoQ"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118132960226586842"
+               ],
+               "editable_until_msecs": "1793840825000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Thu Nov 05 00:07:05 +0000 2026",
+               "display_text_range": [
+                12,
+                43
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 12,
+               "favorited": false,
+               "full_text": "@FlutterDev “claude, make me a flutter app”",
+               "id_str": "2118132960226586842",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "958722344628862976"
+              },
+              "rest_id": "2118132960226586842",
+              "unmention_data": {},
+              "views": {
+               "count": "1163",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118132960226586842",
+          "sortIndex": "2119542660753512578"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 83201
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2077338765576826880/AmVtAI0y_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/588177231/1782369856"
+                 },
+                 "core": {
+                  "created_at": "Wed May 23 07:41:07 +0000 2012",
+                  "name": "yog",
+                  "screen_name": "yogesh_gosavi_"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjo1ODgxNzcyMzE=",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Nashik, India"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": false
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2117855731714236698"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "recommended by 16/20 cats! Sharing my journey! Creator of Ichigo - positivity journal, @ZeelWalls | 29 | booktwt 📚 | Aphantasia 🧠 | @Magnific Creative Partner",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "play.google.com/store/apps/det…",
+                      "expanded_url": "https://play.google.com/store/apps/details?id=app.ichigoichie.journal",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/jVPTFNljFv"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 29095,
+                  "following": 1670
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "588177231",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 5770,
+                  "tweets": 29102
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/jVPTFNljFv"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118126388347916438"
+               ],
+               "editable_until_msecs": "1793839258000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Wed Nov 04 23:40:58 +0000 2026",
+               "display_text_range": [
+                12,
+                44
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@FlutterDev i almost forgot flutter exists 😶",
+               "id_str": "2118126388347916438",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "588177231"
+              },
+              "rest_id": "2118126388347916438",
+              "unmention_data": {},
+              "views": {
+               "count": "306",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118126388347916438",
+          "sortIndex": "2119542660753512568"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 4425
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1900673975094521857/-8pa4NnS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1843769137601855488/1741990953"
+                 },
+                 "core": {
+                  "created_at": "Tue Oct 08 21:43:21 +0000 2024",
+                  "name": "Hi9841",
+                  "screen_name": "Hi9841s"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxODQzNzY5MTM3NjAxODU1NDg4",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "nowhere"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Business",
+                  "rest_id": "1925093900986798493"
+                 },
+                 "profile_bio": {
+                  "description": "Discord :Hi9841.",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 218,
+                  "following": 236
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1843769137601855488",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 76,
+                  "tweets": 1718
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118120312071991321"
+               ],
+               "editable_until_msecs": "1793837809000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Wed Nov 04 23:16:49 +0000 2026",
+               "display_text_range": [
+                12,
+                69
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@FlutterDev Why tf you use flutter \nWe have \nKotlin kmp \nReact native",
+               "id_str": "2118120312071991321",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 2,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1843769137601855488"
+              },
+              "rest_id": "2118120312071991321",
+              "unmention_data": {},
+              "views": {
+               "count": "584",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118120312071991321",
+          "sortIndex": "2119542660753512558"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 18863
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1650969746253176833/Y7_OL45h_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/941017261481086977/1681763704"
+                 },
+                 "core": {
+                  "created_at": "Wed Dec 13 18:49:33 +0000 2017",
+                  "name": "ohjooblacc🇬🇭💙",
+                  "screen_name": "KhobbyBlacc"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjo5NDEwMTcyNjE0ODEwODY5Nzc=",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Accra, Ghana"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "Software Dev. || Flutter Dev💙 Next.js & python || Bassist 🎸 || photographer, videographer",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 186,
+                  "following": 356
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "941017261481086977",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 23,
+                  "tweets": 517
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118108301481361461"
+               ],
+               "editable_until_msecs": "1793834946000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Wed Nov 04 22:29:06 +0000 2026",
+               "display_text_range": [
+                12,
+                24
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev Great joy 🌚💙",
+               "id_str": "2118108301481361461",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "941017261481086977"
+              },
+              "rest_id": "2118108301481361461",
+              "unmention_data": {},
+              "views": {
+               "count": "47",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118108301481361461",
+          "sortIndex": "2119542660753512548"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 5473
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2097998919263559681/sAbggpsL_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/756558629482983424/1693498023"
+                 },
+                 "core": {
+                  "created_at": "Fri Jul 22 18:36:48 +0000 2016",
+                  "name": "Erfan Karimi",
+                  "screen_name": "erfkarimi"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjo3NTY1NTg2Mjk0ODI5ODM0MjQ=",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "/"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "CS Specialist @snapp_team | ✈️Flight dispatcher stu | Interested in 🐧GNU/Linux, AI & Crypto",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "youtube.com/@erfkarimi",
+                      "expanded_url": "https://youtube.com/@erfkarimi",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/qlxhmuDeVP"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 703,
+                  "following": 448
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "756558629482983424",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 181,
+                  "tweets": 2662
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/qlxhmuDeVP"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118101381894524968"
+               ],
+               "editable_until_msecs": "1793833296000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Wed Nov 04 22:01:36 +0000 2026",
+               "display_text_range": [
+                12,
+                26
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev flutter doctor",
+               "id_str": "2118101381894524968",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "756558629482983424"
+              },
+              "rest_id": "2118101381894524968",
+              "unmention_data": {},
+              "views": {
+               "count": "86",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118101381894524968",
+          "sortIndex": "2119542660753512538"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 4621
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2119050891063910400/L5Enq7Dg_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1993200203550105601/1793371382"
+                 },
+                 "core": {
+                  "created_at": "Tue Nov 25 06:09:25 +0000 2025",
+                  "name": "Saeed ",
+                  "screen_name": "SaeidJeddi"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxOTkzMjAwMjAzNTUwMTA1NjAx",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2075632026640613806"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 112,
+                  "following": 620
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1993200203550105601",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 39,
+                  "tweets": 1250
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118100810433187911"
+               ],
+               "editable_until_msecs": "1793833160000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Wed Nov 04 21:59:20 +0000 2026",
+               "display_text_range": [
+                12,
+                76
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 2,
+               "favorited": false,
+               "full_text": "@FlutterDev find ~ -iname \"flutter\" -type d -exec rm -rf {} + 2&gt;/dev/null",
+               "id_str": "2118100810433187911",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1993200203550105601"
+              },
+              "rest_id": "2118100810433187911",
+              "unmention_data": {},
+              "views": {
+               "count": "524",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118100810433187911",
+          "sortIndex": "2119542660753512528"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 3637
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1635670717806116871/xCv1sWBR_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1090972654474088448/1695566764"
+                 },
+                 "core": {
+                  "created_at": "Thu Jan 31 13:58:44 +0000 2019",
+                  "name": "Seremba Patrick",
+                  "screen_name": "dev_seremba"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMDkwOTcyNjU0NDc0MDg4NDQ4",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "Uganda"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": false
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "Software Developer. Java, Spring, Spring Boot, JavaScript, React\n\nwhatever your hand finds to do, do it with all your might!",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "github.com/seremba",
+                      "expanded_url": "https://github.com/seremba",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/MUKJWh8iJI"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 1266,
+                  "following": 472
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1090972654474088448",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 66,
+                  "tweets": 5503
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/MUKJWh8iJI"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118084333940474037"
+               ],
+               "editable_until_msecs": "1793829231000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Wed Nov 04 20:53:51 +0000 2026",
+               "display_text_range": [
+                12,
+                26
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev flutter clean?",
+               "id_str": "2118084333940474037",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1090972654474088448"
+              },
+              "rest_id": "2118084333940474037",
+              "unmention_data": {},
+              "views": {
+               "count": "526",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118084333940474037",
+          "sortIndex": "2119542660753512518"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 1341
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2111561940745289728/rd2vFFvW_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1297168092221583360/1792270574"
+                 },
+                 "core": {
+                  "created_at": "Sat Aug 22 13:46:01 +0000 2020",
+                  "name": "Tahir Alvi",
+                  "screen_name": "iamtahiralvi"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMjk3MTY4MDkyMjIxNTgzMzYw",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "pakistan"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Business",
+                  "rest_id": "1588253144554917890"
+                 },
+                 "profile_bio": {
+                  "description": "App developer & product engineer. I build mobile apps, web platforms, APIs, and the systems behind them.",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "tahiralvi.com",
+                      "expanded_url": "https://tahiralvi.com",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/2mGw7IpKFq"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 233,
+                  "following": 335
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1297168092221583360",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 110,
+                  "tweets": 787
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/2mGw7IpKFq"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118071857920491718"
+               ],
+               "editable_until_msecs": "1793826257000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Wed Nov 04 20:04:17 +0000 2026",
+               "display_text_range": [
+                12,
+                34
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev flutter create magic ✨",
+               "id_str": "2118071857920491718",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1297168092221583360"
+              },
+              "rest_id": "2118071857920491718",
+              "unmention_data": {},
+              "views": {
+               "count": "168",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118071857920491718",
+          "sortIndex": "2119542660753512508"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACU81uMd0QO54LAAMAAAANdG86Rmx1dHRlckRldgoABVwqcbg9x1t1CAAGAAAAAQoABywnlcBBwdMRCgAIAAABob0QVC4AAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 5368
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2108887204978184192/jbJMf8FA_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/965284577119014913/1792806586"
+                 },
+                 "core": {
+                  "created_at": "Sun Feb 18 17:59:12 +0000 2018",
+                  "name": "محمد | T I N G ム",
+                  "screen_name": "phil_mo7med"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjo5NjUyODQ1NzcxMTkwMTQ5MTM=",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "                    '"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [
+                   {
+                    "icon_name": "IconBriefcaseStroke",
+                    "id": 713,
+                    "name": "Science & Technology"
+                   }
+                  ],
+                  "professional_type": "Creator",
+                  "rest_id": "1645611675976859649"
+                 },
+                 "profile_bio": {
+                  "description": "Dart 💙|  DEV | 🕸️⌨️.",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "curiouscat.me/phil_mo7med",
+                      "expanded_url": "https://curiouscat.me/phil_mo7med",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/oa5kWwbIKY"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 536,
+                  "following": 181
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "965284577119014913",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 133,
+                  "tweets": 3055
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/oa5kWwbIKY"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2118066640533229866"
+               ],
+               "editable_until_msecs": "1793825013000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118041788522877426",
+               "created_at": "Wed Nov 04 19:43:33 +0000 2026",
+               "display_text_range": [
+                12,
+                66
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "420730316",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "Flutter",
+                  "screen_name": "FlutterDev"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@FlutterDev flutter run --no-sound-null-safety\n\nHot Method 2021 🤣🤣",
+               "id_str": "2118066640533229866",
+               "in_reply_to_screen_name": "FlutterDev",
+               "in_reply_to_status_id_str": "2118041788522877426",
+               "in_reply_to_user_id_str": "420730316",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "965284577119014913"
+              },
+              "rest_id": "2118066640533229866",
+              "unmention_data": {},
+              "views": {
+               "count": "491",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2118066640533229866",
+          "sortIndex": "2119542660753512498"
+         }
+        ],
+        "type": "TimelineAddEntries"
+       },
+       {
+        "entry": {
+         "content": {
+          "__typename": "TimelineTimelineCursor",
+          "cursorType": "Top",
+          "entryType": "TimelineTimelineCursor",
+          "value": "DAADDAABCgABHWoaCKxbEE0KAAIdZOJjN5aRKgAIAAIAAAABCAADAAAAAAgABAAAAAEKAAUdaiDR9IAnEAoABh1qINH0f7HgCwAHAAAByEVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFDZ2RaaGgzWWRzd3ZSMWs1eUg4R2tER0hXVWV0SGxhTU5vZGFoYnZCcHNRSkIxbEV6T1lsekFaSFdnSHk2QWE0SnNkWjNWbU9GclFIUjFsT2FWakdnQWlIV1lWclcwYW9NNGRaVk5zUkZ0UUxSMW9QSnR2VjFFM0hXb2FDS3hiRUUwZGFKNFlRRnNRVkIxazRtTTNscEVxSFdla2pKY1hrWm9kYWhiOGV0cGcreDFveXBRQW14SE5IV2RnaWVyYUFIY2RaaWdLU05aQkpCMW9GWjF5RnZCOEhXVmNERGliVWJVZGFnNHgvVm9CV2gxcCtHS2NHNUI2SFdZelpzZ1dvUFFkYWZoSCs1cWlBQjFvYzZYQW10QVFIV1R5ZXNqWGdMVWRaU1JWaVJmQS94MWxKTWx0bWlCbkhXVlptaWlhTUZ3ZFpueTBFRmVnd2gxbGFnUC8ydUVvSFdWa3JMTWJBYWNkWmpSV3oxcUFUUjFsQ0VjcG1rQTFIV29PRjFiYXNaUWRaMmN0d0JyQXFoMWxBWGNFVmxCSEhXVUIvQklXVUNnZFpSaTZWdHZRbGc9PQAA"
+         },
+         "entryId": "cursor-top-9223372036854775807",
+         "sortIndex": "9223372036854775807"
+        },
+        "entry_id_to_replace": "cursor-top-9223372036854775807",
+        "type": "TimelineReplaceEntry"
+       },
+       {
+        "entry": {
+         "content": {
+          "__typename": "TimelineTimelineCursor",
+          "cursorType": "Bottom",
+          "entryType": "TimelineTimelineCursor",
+          "value": "DAADDAABCgABHWoaCKxbEE0KAAIdZOJjN5aRKgAIAAIAAAACCAADAAAAAAgABAAAAAEKAAUdaiDR9IAnEAoABh1qINH0f7HgCwAHAAAByEVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFDZ2RaaGgzWWRzd3ZSMWs1eUg4R2tER0hXVWV0SGxhTU5vZGFoYnZCcHNRSkIxbEV6T1lsekFaSFdnSHk2QWE0SnNkWjNWbU9GclFIUjFsT2FWakdnQWlIV1lWclcwYW9NNGRaVk5zUkZ0UUxSMW9QSnR2VjFFM0hXb2FDS3hiRUUwZGFKNFlRRnNRVkIxazRtTTNscEVxSFdla2pKY1hrWm9kYWhiOGV0cGcreDFveXBRQW14SE5IV2RnaWVyYUFIY2RaaWdLU05aQkpCMW9GWjF5RnZCOEhXVmNERGliVWJVZGFnNHgvVm9CV2gxcCtHS2NHNUI2SFdZelpzZ1dvUFFkYWZoSCs1cWlBQjFvYzZYQW10QVFIV1R5ZXNqWGdMVWRaU1JWaVJmQS94MWxKTWx0bWlCbkhXVlptaWlhTUZ3ZFpueTBFRmVnd2gxbGFnUC8ydUVvSFdWa3JMTWJBYWNkWmpSV3oxcUFUUjFsQ0VjcG1rQTFIV29PRjFiYXNaUWRaMmN0d0JyQXFoMWxBWGNFVmxCSEhXVUIvQklXVUNnZFpSaTZWdHZRbGc9PQAA"
+         },
+         "entryId": "cursor-bottom-0",
+         "sortIndex": "0"
+        },
+        "entry_id_to_replace": "cursor-bottom-0",
+        "type": "TimelineReplaceEntry"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

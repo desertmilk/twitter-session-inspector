@@ -1,0 +1,28 @@
+{
+ "scenario": "Home timeline",
+ "sourceUrl": "https://x.com/home",
+ "unstable": true,
+ "operation": "usePremiumPaywallOnLoadMutation",
+ "host": "x.com",
+ "queryId": "F6gikc1Bwzry7oHMrdrYzg",
+ "features": null,
+ "fieldToggles": null,
+ "variables": {},
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "50",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1794173290",
+  "x-rate-limit-remaining": "49"
+ },
+ "body": {
+  "data": {
+   "journeys_to_route_path": {
+    "__typename": "SubscriptionJourneysToRouteSuccess",
+    "occurred_moment_config": {
+     "__typename": "SubscriptionJourneyNoActionConfig"
+    }
+   }
+  }
+ }
+}

@@ -1,48 +1,78 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:logging/logging.dart';
 import 'package:quax/client/account_selector.dart';
-import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
-import 'package:quax/database/repository.dart';
 
-Future<List<Account>> getAccounts() async {
-  var database = await Repository.readOnly();
-  var query = await database.query(tableAccounts);
-  return List.from(query).map((e) => Account.fromMap(e)).toList();
+final _log = Logger('accounts');
+
+const _accountKeyPrefix = 'account/';
+const _secureStorage = FlutterSecureStorage();
+
+// Every request to X picks an account, and reading the secure storage goes through Android each time
+Future<List<Account>>? _accounts;
+
+Future<List<Account>> getAccounts() => _accounts ??= _readAccounts().onError((error, stackTrace) {
+      _accounts = null;
+      return Future.error(error!, stackTrace);
+    });
+
+Future<List<Account>> _readAccounts() async {
+  final entries = await _secureStorage.readAll();
+  return entries.entries
+      .where((entry) => entry.key.startsWith(_accountKeyPrefix))
+      .map((entry) => Account.fromMap(jsonDecode(entry.value)))
+      .toList();
 }
 
-/// Decoded auth header for a single healthy account, or null if none is usable.
+/// Decoded auth header for a random account, or null if there is none.
 /// Used by one-shot requests (e.g. translation) that don't drive the retry loop.
 Future<Map<dynamic, dynamic>?> pickAuthHeader() async {
   final accounts = await getAccounts();
-  final account = AccountSelector(accounts, DateTime.now()).pick(exclude: <String>{});
+  final account = AccountSelector(accounts).pick(exclude: <String>{});
   if (account == null) {
     return null;
   }
   return json.decode(account.authHeader);
 }
 
-/// Increment the consecutive-404 counter, flagging the account as not found only
-/// once it has thrown [notFoundThreshold] 404s in a row.
-Future<void> recordNotFound(String id) async {
-  var database = await Repository.writable();
-  await database.rawUpdate('''
-    UPDATE $tableAccounts SET
-      consecutive_not_found = consecutive_not_found + 1,
-      last_not_found_at = CASE WHEN consecutive_not_found + 1 >= $notFoundThreshold
-        THEN ? ELSE last_not_found_at END
-    WHERE id = ?''', [DateTime.now().toIso8601String(), id]);
+/// Saves [account] in place of any account saved before under the same screen name, so logging in again with an
+/// account leaves a single, fresh session for it.
+Future<void> saveAccount(Account account) async {
+  final screenName = account.screenName?.toLowerCase();
+  final sameScreenName =
+      (await getAccounts()).where((saved) => screenName != null && saved.screenName?.toLowerCase() == screenName);
+  for (final saved in sameScreenName) {
+    await _secureStorage.delete(key: _accountKey(saved.id));
+  }
+  await _writeAccount(account);
+  _accounts = null;
 }
 
-/// Clear the not-found flag after a successful response for the account.
-Future<void> recordAccountSuccess(String id) async {
-  var database = await Repository.writable();
-  await database.update(
-      tableAccounts,
-      {
-        'consecutive_not_found': 0,
-        'last_not_found_at': null,
-      },
-      where: 'id = ?',
-      whereArgs: [id]);
+Future<void> copyAccountsToSecureStorage(List<Account> accounts) async {
+  try {
+    for (final account in accounts) {
+      await _writeAccount(account);
+    }
+  } catch (e, stackTrace) {
+    _log.severe('Could not copy the accounts to the secure storage', e, stackTrace);
+  }
+  _accounts = null;
 }
+
+Future<void> deleteAccount(String id) async {
+  await _secureStorage.delete(key: _accountKey(id));
+  _accounts = null;
+}
+
+Future<void> _writeAccount(Account account) =>
+    _secureStorage.write(key: _accountKey(account.id), value: jsonEncode(account.toMap()));
+
+// The id of an account is its CSRF token, and the secure storage leaves the names of its keys readable
+String _accountKey(String id) => '$_accountKeyPrefix${sha256.convert(utf8.encode(id))}';
+
+@visibleForTesting
+void forgetCachedAccounts() => _accounts = null;

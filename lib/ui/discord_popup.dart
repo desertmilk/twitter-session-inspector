@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
@@ -51,16 +51,18 @@ class _DiscordInviteDialogState extends State<_DiscordInviteDialog> {
         children: [
           Text(L10n.of(context).discord_popup_message),
           const SizedBox(height: 8),
-          InkWell(
-            onTap: () => setState(() => _dontShowAgain = !_dontShowAgain),
-            child: Row(
-              children: [
-                Checkbox(
-                  value: _dontShowAgain,
-                  onChanged: (value) => setState(() => _dontShowAgain = value ?? false),
-                ),
-                Flexible(child: Text(L10n.of(context).discord_popup_dont_show_again)),
-              ],
+          MergeSemantics(
+            child: InkWell(
+              onTap: () => setState(() => _dontShowAgain = !_dontShowAgain),
+              child: Row(
+                children: [
+                  Checkbox(
+                    value: _dontShowAgain,
+                    onChanged: (value) => setState(() => _dontShowAgain = value ?? false),
+                  ),
+                  Flexible(child: Text(L10n.of(context).discord_popup_dont_show_again)),
+                ],
+              ),
             ),
           ),
         ],

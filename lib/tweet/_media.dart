@@ -1,23 +1,24 @@
-import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:async_button_builder/async_button_builder.dart';
 import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/profile/profile.dart';
+import 'package:quax/tweet/_card_frame.dart';
 import 'package:quax/tweet/_photo.dart';
 import 'package:quax/tweet/_video.dart';
+import 'package:quax/tweet/_video_controls.dart';
+import 'package:quax/tweet/tweet_action_display.dart';
+import 'package:quax/tweet/tweet_actions.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/utils/downloads.dart';
 import 'package:path/path.dart' as path;
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:uuid/uuid.dart';
 
 class _TweetMediaItem extends StatefulWidget {
   final int index;
@@ -140,6 +141,9 @@ class TweetMedia extends StatefulWidget {
   final int initialMediaIndex;
   // Used (with the media index) to cache/reuse video controllers across screens.
   final String? tweetId;
+  final EdgeInsetsGeometry margin;
+  final BorderRadius borderRadius;
+  final ValueChanged<int>? onPageChanged;
 
   const TweetMedia(
       {super.key,
@@ -147,7 +151,10 @@ class TweetMedia extends StatefulWidget {
       required this.media,
       required this.username,
       this.initialMediaIndex = 0,
-      this.tweetId});
+      this.tweetId,
+      this.margin = const EdgeInsets.only(top: 8, left: 16, right: 16),
+      this.borderRadius = cardRadius,
+      this.onPageChanged});
 
   @override
   State<TweetMedia> createState() => _TweetMediaState();
@@ -182,12 +189,15 @@ class _TweetMediaState extends State<TweetMedia> {
       }
 
       return Container(
-        margin: const EdgeInsets.only(top: 8, left: 16, right: 16),
+        margin: widget.margin,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(borderRadius: widget.borderRadius),
         child: AspectRatio(
           aspectRatio: largestAspectRatio,
           child: PageView.builder(
             controller: _controller,
             scrollDirection: Axis.horizontal,
+            onPageChanged: widget.onPageChanged,
             itemCount: widget.media.length,
             itemBuilder: (context, index) {
               var item = widget.media[index];
@@ -196,7 +206,7 @@ class _TweetMediaState extends State<TweetMedia> {
               // fullscreen media viewer. Photos and GIFs still open it.
               final isVideo = item.type == 'video';
 
-              return GestureDetector(
+              final tile = GestureDetector(
                 onTap: isVideo
                     ? null
                     : () => Navigator.push(
@@ -215,6 +225,7 @@ class _TweetMediaState extends State<TweetMedia> {
                     username: widget.username,
                     tweetId: widget.tweetId),
               );
+              return isVideo ? tile : Semantics(button: true, label: L10n.of(context).image, child: tile);
             },
           ),
         ),
@@ -255,6 +266,84 @@ Media createMediaFromUrl(String? url, double? height) {
   return media;
 }
 
+String _originalMediaUrl(Media media, {required bool tweetMedia}) =>
+    (tweetMedia ? '${media.mediaUrlHttps}:orig' : media.mediaUrlHttps) ?? '';
+
+Future<void> downloadTweetMedia(BuildContext context, Media media, String username, {bool tweetMedia = true}) async {
+  if (_isVideo(media)) {
+    var urls = await TweetVideoMetadata.fromMedia(media).streamUrlsBuilder();
+    if (context.mounted) {
+      await downloadTweetVideo(context, username, urls.downloadUrl);
+    }
+    return;
+  }
+
+  var fileName = _photoFileName(username, media);
+  var uri = Uri.parse(_originalMediaUrl(media, tweetMedia: tweetMedia));
+
+  await downloadUriToPickedFile(
+    context,
+    uri,
+    fileName,
+    prefs: PrefService.of(context, listen: false),
+    onStart: () {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(L10n.of(context).downloading_media),
+      ));
+    },
+    onSuccess: () {
+      ScaffoldMessenger.of(context).hideCurrentSnackBar(reason: SnackBarClosedReason.hide);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(L10n.of(context).successfully_saved_the_media),
+      ));
+    },
+  );
+}
+
+String _photoFileName(String username, Media media) => '$username-${path.basename(media.mediaUrlHttps!)}';
+
+bool _isVideo(Media media) => media.type == 'animated_gif' || media.type == 'video';
+
+Future<MediaDownload?> _mediaDownload(Media media, String username) async {
+  if (!_isVideo(media)) {
+    return MediaDownload(Uri.parse(_originalMediaUrl(media, tweetMedia: true)), _photoFileName(username, media));
+  }
+
+  final downloadUrl = (await TweetVideoMetadata.fromMedia(media).streamUrlsBuilder()).downloadUrl;
+  if (downloadUrl == null) {
+    return null;
+  }
+  final uri = Uri.parse(downloadUrl);
+  return MediaDownload(uri, videoFileName(username, uri));
+}
+
+Future<List<MediaDownload>> mediaDownloads(List<Media> media, String username) async =>
+    (await Future.wait(media.map((m) => _mediaDownload(m, username)))).nonNulls.toList();
+
+/// Saves every photo, video and GIF of a post into a single folder.
+Future<void> downloadAllTweetMedia(BuildContext context, List<Media> media, String username) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final l10n = L10n.of(context);
+
+  try {
+    final save = await pickBatchDestination(PrefService.of(context, listen: false));
+    if (save == null) {
+      return;
+    }
+
+    messenger.showSnackBar(SnackBar(content: Text(l10n.downloading_all_media)));
+    final downloads = await mediaDownloads(media, username);
+    final saved = await downloadAll(downloads, save);
+
+    messenger.hideCurrentSnackBar(reason: SnackBarClosedReason.hide);
+    messenger.showSnackBar(SnackBar(content: Text(l10n.saved_media_count(saved, media.length))));
+  } catch (e) {
+    if (context.mounted) {
+      showSnackBar(context, icon: '🙊', message: e.toString());
+    }
+  }
+}
+
 class _TweetMediaViewState extends State<TweetMediaView> {
   late Media _media;
 
@@ -263,10 +352,6 @@ class _TweetMediaViewState extends State<TweetMediaView> {
     super.initState();
 
     _media = widget.media[widget.initialIndex];
-  }
-
-  String originalMediaUrl() {
-    return (widget.tweetMedia ? '${_media.mediaUrlHttps}:orig' : _media.mediaUrlHttps) ?? "";
   }
 
   @override
@@ -286,58 +371,30 @@ class _TweetMediaViewState extends State<TweetMediaView> {
           AsyncButtonBuilder(
             child: const Icon(Icons.download),
             builder: (context, child, callback, buttonState) {
-              return IconButton(onPressed: callback, icon: child);
+              return IconButton(onPressed: callback, icon: Semantics(label: L10n.of(context).download, child: child));
             },
-            onPressed: () async {
-              var url = path.basename(_media.mediaUrlHttps!);
-              var fileName = '${widget.username}-$url';
-              var uri = Uri.parse(originalMediaUrl());
-
-              await downloadUriToPickedFile(
-                context,
-                uri,
-                fileName,
-                prefs: prefs,
-                onStart: () {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text(L10n.of(context).downloading_media),
-                  ));
-                },
-                onSuccess: () {
-                  ScaffoldMessenger.of(context).hideCurrentSnackBar(reason: SnackBarClosedReason.hide);
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text(L10n.of(context).successfully_saved_the_media),
-                  ));
-                },
-              );
-            },
+            onPressed: () => downloadTweetMedia(context, _media, widget.username, tweetMedia: widget.tweetMedia),
           ),
+          if (widget.tweetMedia && widget.media.length > 1)
+            AsyncButtonBuilder(
+              child: Icon(tweetActionIcon(TweetAction.downloadAll)),
+              builder: (context, child, callback, buttonState) {
+                return IconButton(
+                    onPressed: callback, icon: Semantics(label: L10n.of(context).download_all, child: child));
+              },
+              onPressed: () => downloadAllTweetMedia(context, widget.media, widget.username),
+            ),
           AsyncButtonBuilder(
             showSuccess: false,
             builder: (context, child, callback, buttonState) {
-              return IconButton(onPressed: callback, icon: child);
+              return IconButton(onPressed: callback, icon: Semantics(label: L10n.of(context).share, child: child));
             },
             onPressed: () async {
-              var uri = Uri.parse(originalMediaUrl());
+              var uri = Uri.parse(_originalMediaUrl(_media, tweetMedia: widget.tweetMedia));
 
               var fileBytes = await downloadFile(context, uri);
 
-              // The following is a workaround because of an issue with the share_plus package which uses the faulty mime_type library.
-              // When the issue is resolved (the PR https://github.com/dart-lang/mime/pull/81 is merged),
-              // then it should be replaced by the original code:
-              // Share.shareXFiles([XFile.fromData(fileBytes, mimeType: 'image/jpeg')]);
-              const uuid = Uuid();
-
-              final String tempPath = (await getTemporaryDirectory()).path;
-              final name = uuid.v4();
-              final path = '$tempPath/$name.jpg';
-
-              final file = File(path);
-              await file.writeAsBytes(fileBytes);
-
-              final xfile = XFile(path, mimeType: 'image/jpeg');
-
-              Share.shareXFiles([xfile]).then((value) => file.delete());
+              SharePlus.instance.share(ShareParams(files: [XFile.fromData(fileBytes, mimeType: 'image/jpeg')]));
             },
             child: const Icon(Icons.share),
           ),

@@ -1,20 +1,24 @@
+// ignore: implementation_imports - convertTwitterDateTime is not exported by twitter_api.dart
 import 'package:dart_twitter_api/src/utils/date_utils.dart';
 import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:extended_image/extended_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/group/group_model.dart';
+import 'package:quax/subscriptions/add_to_groups_sheet.dart';
+import 'package:quax/subscriptions/subscription_display.dart';
+import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:quax/profile/profile.dart';
 import 'package:quax/subscriptions/users_model.dart';
-import 'package:multi_select_flutter/multi_select_flutter.dart';
 import 'package:provider/provider.dart';
 
 Widget _createUserAvatar(String? uri, double size) {
   if (uri == null) {
     return SizedBox(width: size, height: size);
+  } else if (uri.startsWith('assets/')) {
+    return Image.asset(uri, width: size, height: size);
   } else {
     return ExtendedImage.network(
       // TODO: This can error if the profile image has changed... use SWR-like
@@ -89,7 +93,7 @@ class UserTile extends StatelessWidget {
         ],
       ),
       subtitle: Text('@${user.screenName}', maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: FollowButton(user: user),
+      trailing: FollowButton(subscription: user),
       onTap: () {
         Navigator.pushNamed(context, routeProfile, arguments: ProfileScreenArguments(user.id, user.screenName, null));
       },
@@ -97,57 +101,11 @@ class UserTile extends StatelessWidget {
   }
 }
 
-class FollowButtonSelectGroupDialog extends StatefulWidget {
-  final Subscription user;
-  final bool followed;
-  final List<String> groupsForUser;
-
-  const FollowButtonSelectGroupDialog(
-      {super.key, required this.user, required this.followed, required this.groupsForUser});
-
-  @override
-  State<FollowButtonSelectGroupDialog> createState() => _FollowButtonSelectGroupDialogState();
-}
-
-class _FollowButtonSelectGroupDialogState extends State<FollowButtonSelectGroupDialog> {
-  @override
-  Widget build(BuildContext context) {
-    var groupModel = context.read<GroupsModel>();
-    var subscriptionsModel = context.read<SubscriptionsModel>();
-
-    var color = Theme.of(context).brightness == Brightness.dark ? Colors.white70 : Colors.black54;
-
-    return MultiSelectDialog(
-      title: Text(L10n.of(context).select),
-      searchHint: L10n.of(context).search,
-      confirmText: Text(L10n.of(context).ok),
-      cancelText: Text(L10n.of(context).cancel),
-      searchIcon: Icon(Icons.search, color: color),
-      closeSearchIcon: Icon(Icons.close, color: color),
-      itemsTextStyle: Theme.of(context).textTheme.bodyLarge,
-      selectedColor: Theme.of(context).colorScheme.secondary,
-      unselectedColor: color,
-      selectedItemsTextStyle: Theme.of(context).textTheme.bodyLarge,
-      items: groupModel.state.map((e) => MultiSelectItem(e.id, e.name)).toList(),
-      initialValue: widget.groupsForUser,
-      onConfirm: (List<String> memberships) async {
-        // If we're not currently following the user, follow them first
-        if (widget.followed == false) {
-          await subscriptionsModel.toggleSubscribe(widget.user, widget.followed);
-        }
-
-        // Then add them to all the selected groups
-        await groupModel.saveUserGroupMembership(widget.user.id, memberships);
-      },
-    );
-  }
-}
-
 class FollowButton extends StatelessWidget {
-  final Subscription user;
+  final Subscription subscription;
   final Color? color;
 
-  const FollowButton({super.key, required this.user, this.color});
+  const FollowButton({super.key, required this.subscription, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -156,13 +114,16 @@ class FollowButton extends StatelessWidget {
     return ScopedBuilder<SubscriptionsModel, List<Subscription>>(
       store: model,
       onState: (_, state) {
-        var followed = state.any((element) => element.id == user.id);
-        var inFeed = followed ? state.any((element) => element.id == user.id && element.inFeed) : false;
+        var ref = SubscriptionRef.of(subscription);
+        var kind = ref.kind;
+        var followed = state.where((element) => SubscriptionRef.of(element) == ref).firstOrNull;
+        var inFeed = followed?.inFeed ?? false;
+        var hidden = followed != null && kind.canHideFromMainFeed && !inFeed;
 
-        var icon = followed
-            ? (inFeed ? Icon(Icons.person_remove, color: color) : Icon(Icons.visibility_off))
-            : Icon(Icons.person_add, color: color);
-        var text = followed ? L10n.of(context).unsubscribe : L10n.of(context).subscribe;
+        var icon = followed == null
+            ? Icon(kind.followIcon, color: color)
+            : (hidden ? Icon(Icons.visibility_off) : Icon(kind.unfollowIcon, color: color));
+        var text = followed != null ? L10n.of(context).unsubscribe : L10n.of(context).subscribe;
 
         return PopupMenuButton<String>(
           icon: icon,
@@ -170,9 +131,9 @@ class FollowButton extends StatelessWidget {
             PopupMenuItem(value: 'toggle_subscribe', child: Text(text)),
             PopupMenuItem(
               value: 'add_to_group',
-              child: Text(L10n.of(context).add_to_group),
+              child: Text(L10n.of(context).add_to_groups),
             ),
-            if (followed)
+            if (followed != null && kind.canHideFromMainFeed)
               PopupMenuItem(
                 value: 'toggle_in_main_feed',
                 child: Text(inFeed ? L10n.of(context).hide_from_main_feed : L10n.of(context).show_in_main_feed),
@@ -181,23 +142,16 @@ class FollowButton extends StatelessWidget {
           onSelected: (value) async {
             switch (value) {
               case 'add_to_group':
-                var groups = await context.read<GroupsModel>().listGroupsForUser(user.id);
-                if (context.mounted) {
-                  showDialog(
-                      context: context,
-                      builder: (_) => FollowButtonSelectGroupDialog(
-                            user: user,
-                            followed: followed,
-                            groupsForUser: groups,
-                          ));
+                if (followed == null) {
+                  await model.subscribe(subscription);
                 }
-                break;
+                if (context.mounted) {
+                  await showGroupsSheet(context, [subscription], onDone: () {});
+                }
               case 'toggle_subscribe':
-                await model.toggleSubscribe(user, followed);
-                break;
+                await (followed != null ? model.unsubscribe([followed]) : model.subscribe(subscription));
               case 'toggle_in_main_feed':
-                await model.toggleInFeed(user, inFeed);
-                break;
+                await model.setShownInMainFeed([subscription], shown: !inFeed);
             }
           },
         );
@@ -276,15 +230,52 @@ class UserWithExtra extends User {
   }
 
   factory UserWithExtra.fromNonLegacyJson(Map<String, dynamic> json) {
-    var userWithExtra = UserWithExtra.fromJson(json["legacy"]);
-    userWithExtra
-      ..name = json["core"]?["name"] ?? userWithExtra.name
-      ..createdAt = convertTwitterDateTime(json["core"]?["created_at"]) ?? userWithExtra.createdAt
-      ..screenName = json["core"]?["screen_name"] ?? userWithExtra.screenName
-      ..verified = json["is_blue_verified"] ?? userWithExtra.verified
-      ..profileImageUrlHttps = json["avatar"]?["image_url"] ?? userWithExtra.profileImageUrlHttps
-      ..idStr = json["rest_id"] ?? userWithExtra.idStr;
-    return userWithExtra;
+    var legacy = json['legacy'] as Map<String, dynamic>? ?? const {};
+    return UserWithExtra.fromJson({...legacy, ..._flattenModernUser(json)});
+  }
+
+  static Map<String, dynamic> _flattenModernUser(Map<String, dynamic> json) {
+    var avatar = _text(json['avatar']?['image_url']);
+    var modern = <String, dynamic>{
+      'id_str': json['rest_id'],
+      'name': json['core']?['name'],
+      'screen_name': json['core']?['screen_name'],
+      'created_at': json['core']?['created_at'],
+      'location': _text(json['location']?['location']),
+      'url': _text(json['website']?['url']),
+      'description': json['profile_bio']?['description'],
+      'entities': json['profile_bio']?['entities'],
+      'protected': json['privacy']?['protected'],
+      'verified': json['verification']?['verified'],
+      'verified_type': json['verification']?['verified_type'],
+      'is_blue_verified': json['is_blue_verified'],
+      'followers_count': json['relationship_counts']?['followers'],
+      'friends_count': json['relationship_counts']?['following'],
+      'favorites_count': json['action_counts']?['favorites_count'],
+      'statuses_count': json['tweet_counts']?['tweets'],
+      'profile_banner_url': _text(json['banner']?['image_url']),
+      'profile_image_url_https': avatar,
+      'possibly_sensitive': json['possibly_sensitive'],
+      'default_profile_image': avatar?.contains('default_profile_images'),
+    };
+    modern.removeWhere((_, value) => value == null);
+    return modern;
+  }
+
+  static String? _text(Object? value) {
+    var text = value as String?;
+    return (text == null || text.isEmpty) ? null : text;
+  }
+
+  static List<String> pinnedTweetIdsOf(Map<String, dynamic> json) {
+    var ids = json['pinned_items']?['tweet_ids_str'] ?? json['legacy']?['pinned_tweet_ids_str'];
+    return List<String>.from(ids as List<dynamic>? ?? const []);
+  }
+
+  static bool postsHiddenOf(Map<String, dynamic> json) {
+    var protected = json['privacy']?['protected'] ?? json['legacy']?['protected'];
+    var following = json['relationship_perspectives']?['following'] ?? json['legacy']?['following'];
+    return protected == true && following != true;
   }
 
   factory UserWithExtra.fromJson(Map<String, dynamic> json) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:quax/client/client.dart';
 import 'package:quax/profile/profile.dart';
@@ -72,9 +72,10 @@ class _ProfileTweetsState extends State<ProfileTweets> with AutomaticKeepAliveCl
       incrementTweetsCounter: incrementLoadTweetsCounter,
     );
 
-    // Stop when the cursor doesn't advance (or is gone), keeping the chains.
+    // Stop on an empty page, or when the cursor doesn't advance (or is gone), keeping the chains.
+    // X hands a fresh cursor even with an empty page.
     final next = result.cursorBottom;
-    return (items: result.chains, nextCursor: next == cursor ? null : next);
+    return (items: result.chains, nextCursor: result.chains.isEmpty || next == cursor ? null : next);
   }
 
   @override
@@ -106,16 +107,18 @@ class _ProfileTweetsState extends State<ProfileTweets> with AutomaticKeepAliveCl
                 return TweetConversation(
                     id: chain.id, tweets: chain.tweets, username: widget.user.screenName!, isPinned: chain.isPinned);
               },
-              firstPageErrorIndicatorBuilder: (context) => FullPageErrorWidget(
-                error: pagingErrorOf(state)?.error,
-                stackTrace: pagingErrorOf(state)?.stackTrace,
-                prefix: L10n.of(context).unable_to_load_the_tweets,
+              firstPageErrorIndicatorBuilder: (context, error) => FullPageErrorWidget(
+                error: pagingErrorOf(error)?.error,
+                stackTrace: pagingErrorOf(error)?.stackTrace,
+                prefix: (l10n) => l10n.unable_to_load_the_tweets,
+                screenName: widget.user.screenName,
                 onRetry: fetchNextPage,
               ),
-              newPageErrorIndicatorBuilder: (context) => FullPageErrorWidget(
-                error: pagingErrorOf(state)?.error,
-                stackTrace: pagingErrorOf(state)?.stackTrace,
-                prefix: L10n.of(context).unable_to_load_the_next_page_of_tweets,
+              newPageErrorIndicatorBuilder: (context, error) => ErrorCard(
+                error: pagingErrorOf(error)?.error,
+                stackTrace: pagingErrorOf(error)?.stackTrace,
+                prefix: (l10n) => l10n.unable_to_load_the_next_page_of_tweets,
+                screenName: widget.user.screenName,
                 onRetry: fetchNextPage,
               ),
               noItemsFoundIndicatorBuilder: (context) {

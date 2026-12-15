@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/client.dart';
 import 'package:quax/profile/profile.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
@@ -40,7 +40,6 @@ class _ForYouTweetsState extends State<ForYouTweets> with AutomaticKeepAliveClie
 
   Future<TweetPageResult> _loadTweets(String? cursor) async {
     final result = await Twitter.getTimelineTweets(
-      user.idStr!,
       widget.type,
       cursor: cursor,
       count: pageSize,
@@ -76,8 +75,8 @@ class _ForYouTweetsState extends State<ForYouTweets> with AutomaticKeepAliveClie
               loadPage: _loadTweets,
               username: user.screenName,
               onRefresh: () async {},
-              firstPageErrorPrefix: L10n.of(context).unable_to_load_the_tweets,
-              newPageErrorPrefix: L10n.of(context).unable_to_load_the_next_page_of_tweets,
+              firstPageErrorPrefix: (l10n) => l10n.unable_to_load_the_tweets,
+              newPageErrorPrefix: (l10n) => l10n.unable_to_load_the_next_page_of_tweets,
               emptyMessage: L10n.of(context).unable_to_load_the_tweets_for_the_feed,
             );
           });

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 import 'package:pref/pref.dart';
+import 'package:quax/client/chrome.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/profile/profile.dart' show profileTabs;
 import 'package:url_launcher/url_launcher_string.dart';
@@ -20,7 +21,21 @@ Future<void> openInDefaultBrowser(String url) async {
   await intent.launch();
 }
 
+/// The site shared links point to: the one chosen in the settings, or x.com.
+String shareBaseUrlOf(BasePrefService prefs) {
+  final chosen = prefs.get<String>(optionShareBaseUrl);
+  return chosen == null || chosen.isEmpty ? 'https://x.com' : chosen;
+}
+
+/// Whether [uri] opens a web page. A link of a post, or of a post from an imported backup, could otherwise launch any
+/// app that handles its scheme
+bool isWebLink(String uri) => const {'http', 'https'}.contains(Uri.tryParse(uri)?.scheme.toLowerCase());
+
+/// Opens [uri] in the browser, unless it is no web link
 Future<void> openUri(BuildContext context, String uri) async {
+  if (!isWebLink(uri)) {
+    return;
+  }
   final embedded = PrefService.of(context).get(optionOpenLinksInEmbeddedBrowser) == true;
   await launchUrlString(
     uri,
@@ -45,6 +60,11 @@ class ProfileUriInfo extends UriParseResult {
 
 ProfileUriInfo? _parseAsProfileLink(List<String> parts) {
   if (parts.isEmpty) return null;
+
+  // https://x.com/i/... does not refer to a profile
+  if (parts[0] == "i") {
+    return null;
+  }
 
   // https://x.com/DogsTrust
   if (parts.length == 1) {
@@ -107,16 +127,72 @@ PostUriInfo? _parseAsPostLink(List<String> parts) {
   return null;
 }
 
-Future<String?> _resolveShortUrl(Uri shortUrl) async {
-  final request = http.Request('GET', shortUrl)
-    ..followRedirects = false;
+/// Reads a post link without resolving it, so not for t.co links
+PostUriInfo? parsePostLink(Uri link) => _parseAsPostLink(link.pathSegments);
 
-  final response = await request.send();
-  if (response.isRedirect || response.statusCode == 301 || response.statusCode == 302) {
-    return response.headers['location'];
+/// Wayback Machine list of the captures of a post. Most predate x.com, and the trailing star also matches the
+/// variants with a query
+Uri waybackSearchUri(String screenName, String id) =>
+    Uri.parse('https://web.archive.org/web/*/twitter.com/$screenName/status/$id*');
+
+/// Where a t.co link leads, or null when t.co could not be reached
+Future<String?> _resolveShortUrl(Uri shortUrl) async {
+  // Android refuses plain HTTP, and t.co answers the same over HTTPS
+  final request = http.Request('GET', shortUrl.replace(scheme: 'https'))
+    ..followRedirects = false
+    ..headers.addAll(chromeHeaders);
+
+  try {
+    final response = await request.send();
+    if (response.isRedirect || response.statusCode == 301 || response.statusCode == 302) {
+      return response.headers['location'];
+    }
+    return response.request?.url.toString();
+  } catch (_) {
+    return null;
   }
-  return response.request?.url.toString();
 }
+
+// The sites whose links QuaX opens, as listed in AndroidManifest.xml, with any of their subdomains
+final _xHost = RegExp(r'^(?:[\w-]+\.)*(?:x\.com|twitter\.com|fxtwitter\.com|vxtwitter\.com|fixupx\.com)$');
+
+class CommunityUriInfo extends UriParseResult {
+  final String id;
+  final bool about;
+
+  CommunityUriInfo(this.id, {this.about = false});
+}
+
+// https://x.com/i/communities/1472249315724771329, and its /about page
+CommunityUriInfo? _parseAsCommunityLink(List<String> parts) {
+  if (parts.length < 3 || parts[0] != "i" || parts[1] != "communities") return null;
+  if (int.tryParse(parts[2]) == null) return null;
+  return CommunityUriInfo(parts[2], about: parts.length > 3 && parts[3] == "about");
+}
+
+class ListUriInfo extends UriParseResult {
+  final String id;
+  final bool members;
+
+  ListUriInfo(this.id, {this.members = false});
+}
+
+// https://x.com/i/lists/1273859202318864390, and its /members page
+ListUriInfo? _parseAsListLink(List<String> parts) {
+  if (parts.length < 3 || parts[0] != "i" || parts[1] != "lists") return null;
+  if (int.tryParse(parts[2]) == null) return null;
+  return ListUriInfo(parts[2], members: parts.length > 3 && parts[3] == "members");
+}
+
+class SpaceUriInfo extends UriParseResult {
+  final String id;
+
+  SpaceUriInfo(this.id);
+}
+
+// https://x.com/i/spaces/1nxeLMgMZVEJX, and its /peek page
+SpaceUriInfo? _parseAsSpaceLink(List<String> parts) =>
+    parts.length < 3 || parts[0] != "i" || parts[1] != "spaces" ? null : SpaceUriInfo(parts[2]);
 
 class UnknownResult extends UriParseResult {}
 
@@ -124,10 +200,13 @@ Future<UriParseResult> parseUri(Uri link) async {
   if (link.host == 't.co') {
     String? lnk = await _resolveShortUrl(link);
     if (lnk == null) return UnknownResult();
-    Uri parsed = Uri.parse(lnk);
-    if (parsed.host != 't.co') {
+    final parsed = Uri.tryParse(lnk);
+    if (parsed != null && parsed.host != 't.co') {
       return parseUri(parsed);
     }
+    return UnknownResult();
+  }
+  if (!_xHost.hasMatch(link.host)) {
     return UnknownResult();
   }
   link = link.replace(path: link.path.replaceAll(RegExp(r'/$'), ''));
@@ -141,5 +220,5 @@ Future<UriParseResult> parseUri(Uri link) async {
   if (postInfo != null) {
     return postInfo;
   }
-  return UnknownResult();
+  return _parseAsCommunityLink(parts) ?? _parseAsListLink(parts) ?? _parseAsSpaceLink(parts) ?? UnknownResult();
 }

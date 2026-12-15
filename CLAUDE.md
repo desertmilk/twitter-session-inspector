@@ -8,14 +8,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Build & Development Commands
 
-Use `fvm flutter` instead of raw `flutter` to enforce the pinned SDK version (3.44.1).
+Use `fvm flutter` instead of raw `flutter` to enforce the pinned SDK version (3.50.3).
 
 ```bash
 # Install the pinned Flutter SDK and activate it for this project
 fvm install
 fvm use
 
-# Generate launcher icon assets
+# Generate the PNG icons from the logo drawable
 python -mvenv .venv
 bash -c '
   source ./.venv/bin/activate
@@ -25,7 +25,6 @@ bash -c '
 
 # Run all build steps through fvm so the pinned SDK is used
 fvm flutter pub get
-fvm dart run flutter_launcher_icons
 fvm dart run dart_pubspec_licenses:generate
 fvm dart run intl_utils:generate
 fvm dart run flutter_iconpicker:generate_packs --packs material
@@ -48,6 +47,9 @@ Each feature folder contains its screen(s) and its model:
 | `database/` | SQLite repository, entity classes, schema migrations |
 | `home/` | Home screen with tab navigation |
 | `profile/` | User profile view |
+| `community/` | X communities: their page, its header, About tab and search tile |
+| `lists/` | X lists: their page, its header and search tile |
+| `space/` | X Spaces: the card of a shared Space, its page and its player |
 | `tweet/` | Tweet card rendering, threads, video playback |
 | `search/` | Search for tweets and users |
 | `trends/` | Trending topics |
@@ -55,6 +57,7 @@ Each feature folder contains its screen(s) and its model:
 | `group/` | Subscription groups (custom feeds) |
 | `saved/` | Offline saved tweets |
 | `settings/` | App preferences |
+| `ui/` | Widgets shared by features: error cards, the members page, paged results, banners, counts |
 | `utils/` | Shared helpers (downloads, caching, deep linking) |
 | `generated/` | Auto-generated localization — do not edit manually |
 
@@ -73,24 +76,43 @@ final text = result["data"]["text"] as String;
 
 `client.dart` wraps `dart_twitter_api` and adds caching via `FFCache`. `client_unauthenticated.dart` uses a hardcoded bearer token from `constants.dart`; `client_regular_account.dart` uses stored OAuth credentials.
 
-**Account selection strategy.** `_QuackerTwitterClient.fetch()` in `client.dart` does not pick a random account — it asks `AccountSelector` (`account_selector.dart`, a pure/testable policy) for a *healthy* account, then retries on another account on error. Two distinct health signals:
-- **Rate limit (`429`)** is **per-endpoint** (X rate-limits per endpoint, not per account). It is tracked **in memory** by `RateLimitTracker` (`rate_limit_tracker.dart`), keyed by `(accountId, uri.path)`, with the reset time from X's `x-rate-limit-reset` header (else `rateLimitFallback`). Not persisted — windows are short. The selector receives this via an injected `isRateLimited` predicate.
-- **Not-found (`404`)** is **per-account** and **persisted** (auth likely broken): flagged after `notFoundThreshold` consecutive 404s, for `notFoundCooldown`. Helpers `recordNotFound` / `recordAccountSuccess` live in `accounts.dart`; cooldown constants in `constants.dart`.
+To run the app without an X account (automated QA), use the mock of X described in `tool/mock_x/README.md`. It answers only requests identical to the recorded fixtures, so a request change in `client.dart` needs a fresh capture.
 
-`AccountSelector.pick()` prefers healthy accounts but **falls back to flagged ones**, so a real request is always attempted while any account exists — the flags only influence ordering, they never short-circuit. Errors therefore surface only from actual responses, each with a dedicated widget in `ui/errors.dart` (all built on the shared `ActionableErrorWidget`, offering add-account + retry):
-- every tried account was rate-limited on the endpoint → `RateLimitedException` (⏳);
-- every tried account returned 404 (likely broken auth) → `NoWorkingAccountException` (🤷);
-- there is no account at all → an unauthenticated (guest) request is attempted first; `NoAccountAvailableException` (🔑) is thrown only if that guest request also fails.
+Every request to x.com, api.x.com and t.co must send `chromeHeaders` (`lib/client/chrome.dart`), so that X sees the Chrome on Android that logged in: spread them into any new request. The login webview uses the same user agent and brands. Media from X's CDN does not send them yet. `tool/update_chrome.py` sets `chromeFullVersion` at each release; to bump it by hand, change only that line.
 
-Any other error response is surfaced as-is via `HttpException`. Retry simply re-runs `fetch()`, which always attempts a real request before surfacing any error.
+When requests fail because of the `x-client-transaction-id` header (e.g. `Couldn't find the sign module`), follow `docs/fix-client-transaction-id.md`.
+
+**Account selection strategy.** `_QuackerTwitterClient.fetch()` in `client.dart` asks `AccountSelector` (`account_selector.dart`, a pure/testable policy) for an account with credits left, then retries on another account on a 429. Only rate limits count: any other error is surfaced without trying another account.
+
+**Rate limit (`429`)** is **per-endpoint** (X rate-limits per endpoint, not per account). It is tracked **in memory** by `RateLimitTracker` (`rate_limit_tracker.dart`), keyed by `AccountEndpoint` (account id + `uri.path`), from the `x-rate-limit-remaining` / `x-rate-limit-reset` headers of **every** response (a `429` without headers falls back to `rateLimitFallback`). `fetch()` counts down one credit locally (`consume`) right when it picks an account, so a parallel batch (e.g. the per-chunk searches of a group feed) never sends more requests than the known quota left; an answer from X never raises the local count within the same window. An unknown quota counts as available. Not persisted — windows are short. The selector receives this via an injected `hasCredit` predicate. `RateLimitedException` carries the earliest reset time, shown in the error card.
+
+`AccountSelector.pick()` draws at random among the untried accounts with a credit left. Rate limits **short-circuit**: an account with no credit left on the endpoint is never picked, and when no untried account has a credit, `RateLimitedException` is thrown without sending anything. Errors surface through the single `ErrorCard` in `ui/errors.dart` (wrapped by `FullPageErrorWidget` when it takes the page), which gives each of these its own title and actions:
+- every account is out of credits, or got a 429, on the endpoint → `RateLimitedException`;
+- X answered 401, i.e. it no longer accepts the session of the account → `SessionRejectedException`, whose card offers to log in again. Logging in with an account already saved replaces it (`saveAccount()` in `accounts.dart`);
+- X answered 404, which happens now and then in normal use → `NotFoundException` (thrown in `get()`), whose card only offers retry, as its primary action;
+- there is no account at all → an unauthenticated (guest) request is attempted first; `NoAccountAvailableException` is thrown only if that guest request also fails.
+
+Any other error response is surfaced as-is via `HttpException`, and the card then offers to report it as a prefilled GitHub issue. Retry simply re-runs `fetch()`.
+
+Group feeds cache each chunk's tweets in `feed_group_chunk`: on open, the cache fills the list that loads the next pages, then a refresh reloads every chunk from scratch and replaces a chunk's cache only once X answered, so offline or rate-limited chunks keep theirs; each chunk then goes on from the `cursor_bottom` of its own last stored page. An empty page is stored without a cursor, and a chunk without a cursor is not searched again until the next refresh. `TweetFeedController.softRefresh()` stops loading next pages until the refreshed first page is in. A tweet already listed is not added again. At startup, `purgeOrphanFeedChunks()` drops the cache of the chunks no feed is made of anymore. They send one search per chunk in parallel, and a failing chunk must not block the others: `_listTweets()` (`group/_feed.dart`) keeps what X answered and the stored tweets of the failed chunks, and the error goes to `TweetFeedController.partialError`, shown above the tweets. When part of the feed loaded, a rate limit there becomes a `FeedRateLimitedException`, whose card says the whole feed could not be loaded, when to retry, and how many subscriptions loaded out of the total. When nothing loaded, the plain `RateLimitedException` is shown. The page only fails when every chunk did.
+
+With the "Keep the feed position" option, a feed opens on its cache without reloading it, on the tweet stored in `subscription_group.feed_position`. `PaginatedTweetList` remembers the highest tweet whose top is on the screen after each scroll, and lays the list out from that tweet (`CustomScrollView.center`), the newer tweets above it only once scrolled to, so opening there costs nothing. Scrolling to the top goes through `FeedScrollController.scrollToTop()`, which first lays the list out from its newest tweet again: `animateTo(0)` alone would stop on the remembered tweet.
+
+### Search filters (`lib/search/`)
+
+A search is a `SearchQuery`: the words left in the bar plus `SearchFilters`, written in X's advanced search syntax by `compose()` in the order of X's own advanced search, so the request matches what the website sends for the same filters. `SearchQuery.parse()` reads a raw query back (a saved search, a link, what the user typed) and moves to the filters only the operators the filters page can show. A quoted phrase is what the user searches for (a trend of several words comes quoted), so it stays in the bar, like anything else the page cannot show, as typed. The chips of the filters hide while the results scroll down. Typed operators move to the filters when the search is sent. `test/search/search_filters_x_test.dart` checks on recorded searches that X really applies each operator.
 
 ### Database (`lib/database/`)
 
-`repository.dart` is the single access point for SQLite (via `sqflite`). Schema changes must go through `sqflite_migration_plan` migrations — never alter the schema outside of a migration. Key entities: `Subscription`, `SubscriptionGroup`, `SavedTweet`, `Account` (carries account-health columns for the selection strategy: rate-limit / not-found timestamps stored as ISO-8601 TEXT, mapped to `DateTime?`).
+`repository.dart` is the single access point for SQLite (via `sqflite`). Schema changes must go through `sqflite_migration_plan` migrations — never alter the schema outside of a migration. Key entities: `Subscription`, `SubscriptionGroup`, `SavedTweet`.
+
+Accounts hold the authentication cookies, so they are not in SQLite: `accounts.dart` is their single access point, and keeps them in `flutter_secure_storage`, encrypted by a key the Android Keystore holds. Their keys are named after a hash of the account id, which is the CSRF token. It caches them in memory, as every request to X reads them. Migration 34 copies them out of the old `accounts` table, then drops it even if the copy failed, so that no cookie stays in the database: the user then logs in again. Android backups leave the secure storage out (`res/xml/*_rules.xml`, named after the files of flutter_secure_storage 11): its key never leaves the device, so after a restore the user logs in again. The login webview forgets its cookies when it opens and closes, and when an account is deleted (`forgetLoginSession()`), and backups leave its files out too, so that the cookies are kept in the secure storage only.
+
+Exported backups hold the accounts under `encryptedAccounts` (`settings/encrypted_accounts.dart`): Argon2id derives a key from a password the user picks, and AES-256-GCM encrypts them. The file states its Argon2id settings, so they can change without breaking older backups, and the import caps them, as anyone can hand over a backup. Backups made before hold them in clear under `accounts`.
 
 ### Navigation
 
-Routes are defined as constants in `constants.dart` (`routeHome`, `routeProfile`, etc.) and registered in `main.dart`. Deep links from x.com URLs are parsed in `utils/urls.dart` into sealed `ProfileUriInfo` / `PostUriInfo` classes, then navigated in `main.dart`.
+Routes are defined as constants in `constants.dart` (`routeHome`, `routeProfile`, etc.) and registered in `main.dart`. Deep links from x.com URLs are parsed in `utils/urls.dart` into sealed `ProfileUriInfo` / `PostUriInfo` / `CommunityUriInfo` / `ListUriInfo` classes, then navigated in `main.dart`.
 
 ### Localization
 
@@ -104,9 +126,19 @@ Strings live in `lib/l10n/*.arb` files. The `L10n` class in `lib/generated/l10n.
 - NEVER insert raw strings in the code if they are displayed on the UI, always use translated strings in arb files
 - Anytime when you are about to copy/paste code from somewhere, think about refactoring instead. Ask me first what to do in such cases.
 - Go easy on comments. Avoid comments that are obvious or redundant, or that simply describe the code you're about to write.
+- Put a comment right above the line it explains. A comment above a function, a class or a field describes it as a whole, never one detail of how it works.
 
 ## Custom Skills
+
+Do not rush into a task. Before reading or editing any code, check the skills below (and the skills listed by the session) and load every one that matches the task. Only then start working.
 
 - `/parse-api` — guidance for safely parsing reverse-engineered X API responses
 - `/port-from-squawker` — port a bug fix or feature from the Squawker codebase
 - `/translate` — user asked anything about translation, or you tried to add/remove/edit a text that appears in the UI
+
+## Writing tests
+
+When writing tests:
+- Use the Should convention, and always use a concise `reason` message in assertions to make it
+  perfectly clear what's broken when a test fails
+  Look at other tests to mimicate the style.

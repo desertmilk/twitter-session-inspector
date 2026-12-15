@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 
@@ -24,34 +24,108 @@ Future<void> downloadUriToPickedFile(BuildContext context, Uri uri, String fileN
       return;
     }
 
-    final downloadType = prefs.get(optionDownloadType);
-    final downloadPath = prefs.get(optionDownloadPath);
-
-    // If the user wants to pick a file every time a download happens
-    if (downloadType == optionDownloadTypeAsk || downloadPath == '') {
-      var fileInfo =
-          await FlutterFileDialog.saveFile(params: SaveFileDialogParams(fileName: sanitizedFilename, data: response));
-      if (fileInfo == null) {
-        return;
-      }
-
+    if (await saveToDownloads(prefs, sanitizedFilename, bytes: response)) {
       onSuccess();
-      return;
     }
-
-    // Finally, save to the user-defined directory
-    var savedFile = p.join(downloadPath, sanitizedFilename);
-    await File(savedFile).writeAsBytes(response);
-
-    // Notify Android's media scanner so the file appears in the gallery
-    const platform = MethodChannel('browser_resolver');
-    try {
-      await platform.invokeMethod('scanMediaFile', {'path': savedFile});
-    } catch (_) {}
-
-    onSuccess();
   } catch (e) {
-    showSnackBar(context, icon: '🙊', message: e.toString());
+    if (context.mounted) {
+      showSnackBar(context, icon: '🙊', message: e.toString());
+    }
+  }
+}
+
+/// Saves [bytes], or the file at [sourcePath], where the user keeps downloads. False if the user cancelled.
+Future<bool> saveToDownloads(BasePrefService prefs, String fileName, {Uint8List? bytes, String? sourcePath}) async {
+  final downloadPath = _downloadDirectory(prefs);
+  if (downloadPath == null) {
+    final savedPath = await FlutterFileDialog.saveFile(
+      params: SaveFileDialogParams(fileName: fileName, data: bytes, sourceFilePath: sourcePath),
+    );
+    return savedPath != null;
+  }
+
+  await _saveToDirectory(downloadPath, fileName, bytes: bytes, sourcePath: sourcePath);
+  return true;
+}
+
+/// The folder chosen in the settings, or null when the user wants to be asked.
+String? _downloadDirectory(BasePrefService prefs) {
+  final downloadPath = prefs.get<String>(optionDownloadPath) ?? '';
+  return prefs.get(optionDownloadType) == optionDownloadTypeAsk || downloadPath == '' ? null : downloadPath;
+}
+
+/// [fileName] made of letters, digits, `_`, `-` and `.` only, so that it cannot name a file outside the folder it is saved
+/// in, nor a hidden one
+String safeFileName(String fileName) =>
+    fileName.replaceAll(RegExp(r'[^\w.-]'), '_').replaceFirst(RegExp(r'^\.'), '_');
+
+Future<void> _saveToDirectory(String directory, String fileName, {Uint8List? bytes, String? sourcePath}) async {
+  final savedFile = p.join(directory, safeFileName(fileName));
+  if (bytes != null) {
+    await File(savedFile).writeAsBytes(bytes);
+  } else {
+    await File(sourcePath!).copy(savedFile);
+  }
+
+  // Notify Android's media scanner so the file appears in the gallery
+  const platform = MethodChannel('browser_resolver');
+  try {
+    await platform.invokeMethod('scanMediaFile', {'path': savedFile});
+  } catch (_) {}
+}
+
+class MediaDownload {
+  final Uri uri;
+  final String fileName;
+
+  const MediaDownload(this.uri, this.fileName);
+}
+
+typedef SaveDownload = Future<void> Function(String fileName, http.Response response);
+
+/// Where a batch of downloads goes: the folder chosen in the settings, else a folder picked once for the whole
+/// batch. Null if the user cancelled.
+Future<SaveDownload?> pickBatchDestination(BasePrefService prefs) async {
+  final downloadPath = _downloadDirectory(prefs);
+  if (downloadPath != null) {
+    return (fileName, response) => _saveToDirectory(downloadPath, fileName, bytes: response.bodyBytes);
+  }
+
+  final directory = await FlutterFileDialog.pickDirectory();
+  if (directory == null) {
+    return null;
+  }
+  return (fileName, response) => FlutterFileDialog.saveFileToDirectory(
+        directory: directory,
+        data: response.bodyBytes,
+        fileName: fileName,
+        mimeType: response.headers['content-type'],
+      );
+}
+
+/// Downloads [downloads] one after the other, so a post of 20 media does not flood X. Gives how many were saved.
+Future<int> downloadAll(Iterable<MediaDownload> downloads, SaveDownload save, {http.Client? client}) async {
+  final httpClient = client ?? http.Client();
+  try {
+    return await downloads.fold<Future<int>>(
+      Future.value(0),
+      (saved, download) async => await saved + await _downloadOne(httpClient, download, save),
+    );
+  } finally {
+    if (client == null) httpClient.close();
+  }
+}
+
+Future<int> _downloadOne(http.Client client, MediaDownload download, SaveDownload save) async {
+  try {
+    final response = await client.get(download.uri);
+    if (response.statusCode != 200) {
+      return 0;
+    }
+    await save(download.fileName, response);
+    return 1;
+  } catch (_) {
+    return 0;
   }
 }
 

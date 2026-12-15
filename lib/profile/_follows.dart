@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:quax/client/client.dart';
 import 'package:quax/database/entities.dart';
@@ -22,7 +22,7 @@ class _ProfileFollowsState extends State<ProfileFollows> with AutomaticKeepAlive
   late final CursorPagingController<String, UserWithExtra> _paging;
   PagingController<int, UserWithExtra> get _pagingController => _paging.pagingController;
 
-  final int _pageSize = 200;
+  final int _pageSize = 20;
   final Set<String> _seenIds = {};
 
   @override
@@ -67,16 +67,16 @@ class _ProfileFollowsState extends State<ProfileFollows> with AutomaticKeepAlive
             addAutomaticKeepAlives: false,
             builderDelegate: PagedChildBuilderDelegate(
               itemBuilder: (context, user, index) => UserTile(user: UserSubscription.fromUser(user)),
-              firstPageErrorIndicatorBuilder: (context) => FullPageErrorWidget(
-                error: pagingErrorOf(state)?.error,
-                stackTrace: pagingErrorOf(state)?.stackTrace,
-                prefix: L10n.of(context).unable_to_load_the_list_of_follows,
+              firstPageErrorIndicatorBuilder: (context, error) => FullPageErrorWidget(
+                error: pagingErrorOf(error)?.error,
+                stackTrace: pagingErrorOf(error)?.stackTrace,
+                prefix: (l10n) => l10n.unable_to_load_the_list_of_follows,
                 onRetry: fetchNextPage,
               ),
-              newPageErrorIndicatorBuilder: (context) => FullPageErrorWidget(
-                error: pagingErrorOf(state)?.error,
-                stackTrace: pagingErrorOf(state)?.stackTrace,
-                prefix: L10n.of(context).unable_to_load_the_next_page_of_follows,
+              newPageErrorIndicatorBuilder: (context, error) => ErrorCard(
+                error: pagingErrorOf(error)?.error,
+                stackTrace: pagingErrorOf(error)?.stackTrace,
+                prefix: (l10n) => l10n.unable_to_load_the_next_page_of_follows,
                 onRetry: fetchNextPage,
               ),
               noItemsFoundIndicatorBuilder: (context) {

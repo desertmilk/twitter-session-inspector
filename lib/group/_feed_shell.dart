@@ -1,14 +1,16 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/_settings.dart';
 import 'package:quax/group/feed_refresh_controller.dart';
+import 'package:quax/group/feed_scroll_controller.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/subscriptions/users_model.dart';
 
 class GroupFeedShell extends StatefulWidget {
-  final ScrollController scrollController;
+  final FeedScrollController scrollController;
   final String groupId;
   final WidgetBuilder titleBuilder;
   final WidgetBuilder bodyBuilder;
@@ -64,9 +66,7 @@ class _GroupFeedShellState extends State<GroupFeedShell> with AutomaticKeepAlive
   }
 
   // Triggered when subscriptions or group memberships change. Refresh the group
-  // state and bump the counter to remount the body — for pushed-route feeds
-  // this drops the stale (cached, just-invalidated) PagingController so the
-  // inner state re-fetches a fresh one from the cache.
+  // state and bump the counter to remount the body on its new chunks.
   void _onReload() {
     if (!mounted) return;
     setState(() {
@@ -88,8 +88,11 @@ class _GroupFeedShellState extends State<GroupFeedShell> with AutomaticKeepAlive
     return Provider<GroupModel>.value(
       value: _groupModel,
       builder: (context, child) {
-        return Provider<FeedRefreshController>.value(
-          value: _feedRefreshController,
+        return MultiProvider(
+          providers: [
+            Provider<FeedRefreshController>.value(value: _feedRefreshController),
+            InheritedProvider<FeedScrollController>.value(value: widget.scrollController),
+          ],
           child: NestedScrollView(
             controller: widget.scrollController,
             floatHeaderSlivers: true,
@@ -122,7 +125,7 @@ class _GroupFeedShellState extends State<GroupFeedShell> with AutomaticKeepAlive
 List<Widget> defaultGroupActions(
   BuildContext context, {
   required GroupModel model,
-  ScrollController? scrollToTopController,
+  FeedScrollController? scrollToTopController,
   bool showMore = true,
   bool showRefresh = true,
   VoidCallback? onRefresh,
@@ -130,22 +133,23 @@ List<Widget> defaultGroupActions(
 }) {
   return [
     if (showMore)
-      IconButton(icon: const Icon(Icons.more_vert), onPressed: () => showFeedSettings(context, model)),
+      IconButton(
+          icon: Icon(Icons.more_vert, semanticLabel: L10n.of(context).more_options),
+          onPressed: () => showFeedSettings(context, model)),
     if (scrollToTopController != null)
       IconButton(
-          icon: const Icon(Icons.arrow_upward),
+          icon: Icon(Icons.arrow_upward, semanticLabel: L10n.of(context).scroll_to_top),
           onPressed: () async {
             final disableAnimations = PrefService.of(context).get(optionDisableAnimations) == true;
-            await scrollToTopController.animateTo(0,
-                duration: disableAnimations ? Duration.zero : const Duration(seconds: 1),
-                curve: Curves.easeInOut);
+            await scrollToTopController.scrollToTop(animate: !disableAnimations);
           }),
     if (showRefresh)
       IconButton(
-          icon: const Icon(Icons.refresh),
+          icon: Icon(Icons.refresh, semanticLabel: L10n.of(context).refresh),
           onPressed: onRefresh ?? () async => await context.read<FeedRefreshController>().refresh()),
     IconButton(
-        icon: const Icon(Icons.settings), onPressed: () => Navigator.pushNamed(context, routeSettings)),
+        icon: Icon(Icons.settings, semanticLabel: L10n.of(context).settings),
+        onPressed: () => Navigator.pushNamed(context, routeSettings)),
     ...extra,
   ];
 }

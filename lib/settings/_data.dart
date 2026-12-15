@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
+import 'package:quax/client/accounts.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/database/repository.dart';
@@ -11,42 +12,48 @@ import 'package:quax/group/group_model.dart';
 import 'package:quax/import_data_model.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
+import 'package:quax/saved/saved_tweet_model.dart';
+import 'package:quax/settings/_backup_password_dialogs.dart';
+import 'package:quax/subscriptions/subscription_filters.dart';
+import 'package:quax/subscriptions/subscription_kind.dart';
 import 'package:quax/subscriptions/users_model.dart';
 import 'package:logging/logging.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
 
+final _log = Logger('importFromFile');
+
+// jsonDecode gives back List<dynamic>, which PrefService silently refuses to store
+Map<String, dynamic>? _settingsFromJson(Map<String, dynamic>? settings) =>
+    settings?.map((key, value) => MapEntry(key, value is List ? List<String>.from(value) : value));
+
 class SettingsData {
   final Map<String, dynamic>? settings;
-  final List<SearchSubscription>? searchSubscriptions;
-  final List<UserSubscription>? userSubscriptions;
+  final List<Subscription>? subscriptions;
   final List<SubscriptionGroup>? subscriptionGroups;
   final List<SubscriptionGroupMember>? subscriptionGroupMembers;
   final List<SavedTweet>? tweets;
   final List<SavedTweetFolder>? savedTweetFolders;
   final List<LikedTweet>? likedTweets;
-  final List<Account>? accounts;
+  // Only in backups made before the accounts were encrypted
+  final List<Account>? plainAccounts;
+  final Map<String, dynamic>? encryptedAccounts;
 
   SettingsData(
       {required this.settings,
-      required this.searchSubscriptions,
-      required this.userSubscriptions,
+      required this.subscriptions,
       required this.subscriptionGroups,
       required this.subscriptionGroupMembers,
       required this.tweets,
       required this.savedTweetFolders,
       required this.likedTweets,
-      required this.accounts});
+      required this.plainAccounts,
+      this.encryptedAccounts});
 
   factory SettingsData.fromJson(Map<String, dynamic> json) {
     return SettingsData(
-        settings: json['settings'],
-        searchSubscriptions: json['searchSubscriptions'] != null
-            ? List.from(json['searchSubscriptions']).map((e) => SearchSubscription.fromMap(e)).toList()
-            : null,
-        userSubscriptions: json['subscriptions'] != null
-            ? List.from(json['subscriptions']).map((e) => UserSubscription.fromMap(e)).toList()
-            : null,
+        settings: _settingsFromJson(json['settings']),
+        subscriptions: _subscriptionsFromJson(json),
         subscriptionGroups: json['subscriptionGroups'] != null
             ? List.from(json['subscriptionGroups']).map((e) => SubscriptionGroup.fromMap(e)).toList()
             : null,
@@ -60,48 +67,73 @@ class SettingsData {
         likedTweets: json['likedTweets'] != null
             ? List.from(json['likedTweets']).map((e) => LikedTweet.fromMap(e)).toList()
             : null,
-        accounts: json['accounts'] != null ? List.from(json['accounts']).map((e) => Account.fromMap(e)).toList() : null);
+        plainAccounts:
+            json['accounts'] != null ? List.from(json['accounts']).map((e) => Account.fromMap(e)).toList() : null,
+        encryptedAccounts: json['encryptedAccounts']);
   }
 
   Map<String, dynamic> toJson() {
     return {
       'settings': settings,
-      'searchSubscriptions': searchSubscriptions?.map((e) => e.toMap()).toList(),
-      'subscriptions': userSubscriptions?.map((e) => e.toMap()).toList(),
+      for (final kind in SubscriptionKind.values)
+        kind.backupKey: _subscriptions(kind)?.map((e) => e.toMap()).toList(),
       'subscriptionGroups': subscriptionGroups?.map((e) => e.toMap()).toList(),
       'subscriptionGroupMembers': subscriptionGroupMembers?.map((e) => e.toMap()).toList(),
       'tweets': tweets?.map((e) => e.toMap()).toList(),
       'savedTweetFolders': savedTweetFolders?.map((e) => e.toMap()).toList(),
       'likedTweets': likedTweets?.map((e) => e.toMap()).toList(),
-      'accounts': accounts?.map((e) => e.toMap()).toList()
+      'accounts': plainAccounts?.map((e) => e.toMap()).toList(),
+      'encryptedAccounts': encryptedAccounts
     };
+  }
+
+  List<Subscription>? _subscriptions(SubscriptionKind kind) {
+    final all = subscriptions;
+    return all == null ? null : subscriptionsOfKind(all, kind);
   }
 }
 
-Future<void> _importFromFile(BuildContext context, File file) async {
+/// Reads the subscriptions of a backup, where each kind has its own list. Null when there is none.
+List<Subscription>? _subscriptionsFromJson(Map<String, dynamic> json) {
+  final kinds = SubscriptionKind.values.where((kind) => json[kind.backupKey] != null).toList();
+  if (kinds.isEmpty) {
+    return null;
+  }
+  return kinds.expand((kind) => List.from(json[kind.backupKey]).map((e) => kind.fromRow(e))).toList();
+}
+
+/// The page that called it can rebuild or close before it ends, so it reads all it needs from [context] first.
+@visibleForTesting
+Future<void> importFromFile(BuildContext context, File file) async {
   var content = jsonDecode(file.readAsStringSync());
 
   var importModel = context.read<ImportDataModel>();
   var groupModel = context.read<GroupsModel>();
+  var subscriptionsModel = context.read<SubscriptionsModel>();
+  var savedTweetFolderModel = context.read<SavedTweetFolderModel>();
+  var savedTweetModel = context.read<SavedTweetModel>();
+  var likedTweetModel = context.read<LikedTweetModel>();
+  var messenger = ScaffoldMessenger.of(context);
+  var l10n = L10n.of(context);
   var prefs = PrefService.of(context);
 
   var data = SettingsData.fromJson(content);
 
+  await _restoreAccounts(context, data);
+
   var settings = data.settings;
   if (settings != null) {
-    prefs.fromMap(settings);
+    // Restored, it would let the home page replace the onboarding before the rest of the backup is written
+    await prefs.fromMap({...settings}..remove(optionOnboardingDone));
   }
 
   var dataToImport = <String, List<ToMappable>>{};
 
-  var searchSubscriptions = data.searchSubscriptions;
-  if (searchSubscriptions != null) {
-    dataToImport[tableSearchSubscription] = searchSubscriptions;
-  }
-
-  var userSubscriptions = data.userSubscriptions;
-  if (userSubscriptions != null) {
-    dataToImport[tableSubscription] = userSubscriptions;
+  var subscriptions = data.subscriptions;
+  if (subscriptions != null) {
+    for (final kind in SubscriptionKind.values) {
+      dataToImport[kind.table] = subscriptionsOfKind(subscriptions, kind);
+    }
   }
 
   var subscriptionGroups = data.subscriptionGroups;
@@ -111,7 +143,7 @@ Future<void> _importFromFile(BuildContext context, File file) async {
 
   var subscriptionGroupMembers = data.subscriptionGroupMembers;
   if (subscriptionGroupMembers != null) {
-    dataToImport[tableSubscriptionGroupMember] = subscriptionGroupMembers;
+    dataToImport[tableSubscriptionGroupMember] = membersWithKinds(subscriptionGroupMembers, data.subscriptions ?? []);
   }
 
   var tweets = data.tweets;
@@ -129,29 +161,40 @@ Future<void> _importFromFile(BuildContext context, File file) async {
     dataToImport[tableLikedTweet] = likedTweets;
   }
 
-  var accounts = data.accounts;
-  if(accounts != null) {
-    dataToImport[tableAccounts] = accounts;
-  }
-
   await importModel.importData(dataToImport);
   await groupModel.reloadGroups();
-  context.mounted ? await context.read<SubscriptionsModel>().reloadSubscriptions() : null;
-  context.mounted ? await context.read<SavedTweetFolderModel>().listFolders() : null;
-  context.mounted ? await context.read<LikedTweetModel>().listLikedTweets() : null;
+  await subscriptionsModel.reloadSubscriptions();
+  await savedTweetFolderModel.listFolders();
+  await savedTweetModel.listSavedTweets();
+  await likedTweetModel.listLikedTweets();
 
-  if (context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(L10n.of(context).data_imported_successfully),
-    ));
+  if (messenger.mounted) {
+    messenger.showSnackBar(SnackBar(content: Text(l10n.data_imported_successfully)));
   }
 }
 
-Future<void> importBackup(BuildContext context) async {
-  var path = await FlutterFileDialog.pickFile(params: const OpenFileDialogParams());
-  if (path != null && context.mounted) {
-    await _importFromFile(context, File(path));
+Future<void> _restoreAccounts(BuildContext context, SettingsData data) async {
+  final encrypted = data.encryptedAccounts;
+  final accounts =
+      encrypted == null ? data.plainAccounts : await askPasswordAndDecryptAccounts(context, encrypted);
+  try {
+    for (final account in accounts ?? <Account>[]) {
+      await saveAccount(account);
+    }
+  } catch (e, stackTrace) {
+    // The rest of the backup still restores: the user logs in again
+    _log.severe('Could not restore the accounts', e, stackTrace);
   }
+}
+
+/// Whether a backup was picked and imported.
+Future<bool> importBackup(BuildContext context) async {
+  var path = await FlutterFileDialog.pickFile(params: const OpenFileDialogParams());
+  if (path == null || !context.mounted) {
+    return false;
+  }
+  await importFromFile(context, File(path));
+  return true;
 }
 
 class SettingsDataFragment extends StatelessWidget {
@@ -176,4 +219,16 @@ class SettingsDataFragment extends StatelessWidget {
       ),
     ]);
   }
+}
+
+/// The backups of older versions do not say whether a group member is an account or a search: a member is a search
+/// when the backup has a saved search of its id.
+List<SubscriptionGroupMember> membersWithKinds(
+    List<SubscriptionGroupMember> members, List<Subscription> subscriptions) {
+  final searchIds = subscriptions.whereType<SearchSubscription>().map((s) => s.id).toSet();
+  return members
+      .map((m) => m.kind.isNotEmpty
+          ? m
+          : m.withKind((searchIds.contains(m.profile) ? SubscriptionKind.search : SubscriptionKind.user).name))
+      .toList();
 }

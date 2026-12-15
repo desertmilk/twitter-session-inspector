@@ -1,0 +1,505 @@
+{
+  "_comment": [
+    "Capture scenarios. One entry = one page to open.",
+    "Run:  fvm dart run tool/record/capture.dart",
+    "Every GraphQL response the page makes is saved, without exception, so the",
+    "fixtures describe X's behaviour rather than a guess about what QuaX needs.",
+    "The description is copied into every fixture the link produces, under the",
+    "\"scenario\" key, so a test can say why the fixture exists.",
+    "A profile URL triggers UserByScreenName AND the profile timeline at once,",
+    "and the script scrolls, so later pages come for free.",
+    "\"unstable\": true marks a page whose content changes between captures",
+    "(someone else's timeline, a search, the home timeline): tests may only check its shape."
+  ],
+  "scenarios": [
+    {
+      "url": "https://x.com/quax_tests",
+      "description": "Full profile: avatar, banner, bio with two links and a mention that has no entity"
+    },
+    {
+      "url": "https://x.com/quax_tests/with_replies",
+      "description": "Replies tab, the only place threads come from"
+    },
+    {
+      "url": "https://x.com/quax_tests/media",
+      "description": "Media tab of an account with 17 media tweets"
+    },
+    {
+      "url": "https://x.com/quax_tests/media?filter=photo",
+      "description": "Media tab filtered on photos: /media alone only lists videos now"
+    },
+    {
+      "url": "https://x.com/grok/media",
+      "description": "Media tab of @grok, where a profile-grid item has an empty tweet_results (issue #204)",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/grok/media?filter=photo",
+      "description": "Photos filter of @grok, a busy account with many photos",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/quax_tests_2/media?filter=photo",
+      "description": "Photos filter of an account without media: empty"
+    },
+    {
+      "url": "https://x.com/quax_tests/followers",
+      "description": "Followers of an account that has none"
+    },
+    {
+      "url": "https://x.com/quax_tests/following",
+      "description": "Following list of an account that follows nobody"
+    },
+    {
+      "url": "https://x.com/quax_tests_2",
+      "description": "Default avatar, no banner, empty bio, zero followers"
+    },
+    {
+      "url": "https://x.com/quax_tests_2/with_replies",
+      "description": "Replies tab of an account that only ever quoted"
+    },
+    {
+      "url": "https://x.com/quax_tests_2/media",
+      "description": "Empty media tab"
+    },
+    {
+      "url": "https://x.com/ce_pseudo_nexiste_pas_quax",
+      "description": "Unknown handle: X answers {\"data\": {}} with no errors array"
+    },
+    {
+      "url": "https://x.com/Osemka8",
+      "description": "Profile whose posts tab mixes subscriber-only previews (TweetPreviewDisplay) into its threads",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/Osemka8/status/2105589900078641579",
+      "description": "Subscriber-only post opened directly: the app showed it as unavailable"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095921351106146703",
+      "description": "Multi-codepoint emoji before the entities: 103 code points for 112 UTF-16 units, plus a summary card carrying @FlutterDev"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095921599056658635",
+      "description": "HTML escaping: entity indices count the escaped text, not the text on screen"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095922103644028999",
+      "description": "Unicode normalisation: precomposed against decomposed e-acute, plus compatibility forms"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095921998094331981",
+      "description": "Arabic: bidirectional text, Arabic-Indic digits, lang ar, is_translatable true"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095921800731345271",
+      "description": "Japanese with no spaces and a flag emoji in the middle, lang ja"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095922394959421815",
+      "description": "All four entity types at once, and an @handle that does not exist so produces no entity"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095912922601975848",
+      "description": "Bare tweet: entities is the empty object, without a single key"
+    },
+    {
+      "url": "https://x.com/quax_tests_2/status/2095923354242834733",
+      "description": "Quote with a mention, quoting a bare tweet"
+    },
+    {
+      "url": "https://x.com/quax_tests_2/status/2095923466830553371",
+      "description": "Quote with no entities at all, quoting a four-video tweet"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095918742400082069",
+      "description": "One square photo, 1200 by 1200"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095918809576091964",
+      "description": "One portrait photo, 900 by 1600"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095918861925163239",
+      "description": "One panoramic photo, 2000 by 800"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095918939641356306",
+      "description": "Two photos"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095919007438139510",
+      "description": "Three photos"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095919075536826410",
+      "description": "Four photos, four different ratios"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095919166830084474",
+      "description": "One 16:9 video, 1280 by 720, twelve seconds, HLS plus three MP4 variants"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095919923553775839",
+      "description": "One portrait 9:16 video"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095919982970282273",
+      "description": "One 640 by 360 video: X only derives two MP4 variants, which exercises the quality clamp"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095920036523172091",
+      "description": "One square 1:1 video"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095920085445619715",
+      "description": "Two videos in one tweet"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095920135890506153",
+      "description": "Three videos in one tweet"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095920215234138129",
+      "description": "Four videos in one tweet, different durations and ratios"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095920289687150903",
+      "description": "Two photos and two videos mixed; the photos carry an expanded_url ending in /video/1, so only the type field tells the truth"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095918053468848131",
+      "description": "Poll with two options"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095917352416108908",
+      "description": "Poll with four options"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2109301223363064091",
+      "description": "Poll whose options carry images"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095918535159472442",
+      "description": "Tweet with an animated GIF, which takes a different path from video"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095916385209651546",
+      "description": "Thread with a deleted tweet in the middle: the simplest tombstone there is"
+    },
+    {
+      "url": "https://x.com/quax_tests_2/status/2095934584533680451",
+      "description": "Quote of a deleted tweet: the quoted result comes back unavailable"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095934459606376826",
+      "description": "Deleted post opened directly"
+    },
+    {
+      "url": "https://x.com/quax_tests_2/status/2095951992489152745",
+      "description": "Quote of a tweet with limited replies: TweetWithVisibilityResults, unwrapped twice"
+    },
+    {
+      "url": "https://x.com/quax_tests/highlights",
+      "description": "Highlights tab"
+    },
+    {
+      "url": "https://x.com/quax_tests_2/reposts",
+      "description": "Reposts view: the only place a retweeted_status_result shows up"
+    },
+    {
+      "url": "https://x.com/quax_tests/reposts",
+      "description": "Reposts view of an account that has none"
+    },
+    {
+      "url": "https://x.com/quax_tests_2/all",
+      "description": "All view: posts, reposts and replies in one timeline"
+    },
+    {
+      "url": "https://x.com/quax_tests/all",
+      "description": "All view of the busier account, with the four-video and mixed-media posts"
+    },
+    {
+      "url": "https://x.com/quax_tests?sort=popular",
+      "description": "Profile timeline sorted by Popular instead of Most recent"
+    },
+    {
+      "url": "https://x.com/UKLabour/status/2026390853309063292",
+      "description": "Tweet carrying a community note, read from birdwatch_pivot.subtitle on the tweet itself"
+    },
+    {
+      "url": "https://x.com/UEFA/status/2082854732020760880",
+      "description": "Unified card of type image_carousel_website: swipeable images with a title and a destination"
+    },
+    {
+      "url": "https://x.com/elonmusk/status/2098507671083036843",
+      "description": "Unified card without type holding a grok_share component: conversation preview with grok:render tags"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2109403816038666716",
+      "description": "Grok share: a short conversation, the post text only adds a line before the link"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2109404168712823282",
+      "description": "Grok share whose answer is long"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2109405630372991224",
+      "description": "Grok share whose question is longer than three lines"
+    },
+    {
+      "url": "https://x.com/grok/status/2098526748400927166",
+      "description": "Reply whose card X only references as card://2035746613776322560, which the website draws as nothing and QuaX as an unsupported card"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095914386225344607",
+      "description": "Plain post with a mention, opened from its repost"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095914582808117532",
+      "description": "Plain post with a link, opened from its repost"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095914730011382213",
+      "description": "Plain post on several lines, opened from its repost"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095915139694248014",
+      "description": "First post of a two-post self-thread"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095915980287349182",
+      "description": "First post of a five-post self-thread"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095915984624275852",
+      "description": "Middle of a five-post self-thread: ancestors above the focal post, descendants below"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095915988608823380",
+      "description": "Last post of a five-post self-thread: only ancestors"
+    },
+    {
+      "url": "https://x.com/quax_tests/status/2095918690092884214",
+      "description": "Post with one photo, listed in the photos tab"
+    },
+    {
+      "url": "https://x.com/home",
+      "description": "Home timeline",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=quax&src=typed_query&f=live",
+      "description": "Search, Latest tab",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=quax&src=typed_query&f=user",
+      "description": "Search, People tab",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3Aquax_tests&src=typed_query&f=live",
+      "description": "Search, Latest tab: X hides the test accounts from Latest, so this comes back empty"
+    },
+    {
+      "url": "https://x.com/search?q=from%3Aquax_tests&src=typed_query&f=top",
+      "description": "Search, Top tab, on posts that never change"
+    },
+    {
+      "url": "https://x.com/search?q=from%3Aquax_tests&src=typed_query&f=media",
+      "description": "Search, Media tab: a grid of modules instead of a list of entries"
+    },
+    {
+      "url": "https://x.com/search?q=from%3Aquax_tests&src=typed_query&f=user",
+      "description": "Search, People tab, which the app loads along with the others: no account matches",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=quax_tests&src=typed_query&f=user",
+      "description": "Search, People tab, finding both test accounts",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3Aquax_tests_2%20zzqxjv&src=typed_query&f=live",
+      "description": "Search without a single result"
+    },
+    {
+      "url": "https://x.com/FlutterDev",
+      "description": "Profile to subscribe to, for the subscriptions feed",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/dart_lang",
+      "description": "Second profile to subscribe to, for the subscriptions feed",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=(from%3AFlutterDev%20OR%20from%3Adart_lang)%20include%3Anativeretweets&src=typed_query&f=live",
+      "description": "Subscriptions feed of @FlutterDev then @dart_lang, replies and reposts included (the default). Not the test accounts: X hides them from Latest",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=(from%3AFlutterDev%20OR%20from%3Adart_lang)%20-filter%3Areplies%20include%3Anativeretweets&src=typed_query&f=live",
+      "description": "Subscriptions feed of @FlutterDev then @dart_lang, replies hidden",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=(from%3AFlutterDev%20OR%20from%3Adart_lang)%20-filter%3Aretweets&src=typed_query&f=live",
+      "description": "Subscriptions feed of @FlutterDev then @dart_lang, reposts hidden",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=(from%3AFlutterDev%20OR%20from%3Adart_lang)%20-filter%3Areplies%20-filter%3Aretweets&src=typed_query&f=live",
+      "description": "Subscriptions feed of @FlutterDev then @dart_lang, replies and reposts hidden",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/explore/tabs/trending",
+      "description": "Trends",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3AFlutterDev%20filter%3Aimages&src=typed_query&f=live",
+      "description": "Search filter: posts with images only",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3AFlutterDev%20filter%3Avideos&src=typed_query&f=live",
+      "description": "Search filter: posts with videos only",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3AFlutterDev%20filter%3Areplies&src=typed_query&f=live",
+      "description": "Search filter: replies only",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3AFlutterDev%20filter%3Alinks&src=typed_query&f=live",
+      "description": "Search filter: posts with links only",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3AFlutterDev%20-filter%3Alinks&src=typed_query&f=live",
+      "description": "Search filter: posts without links",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=flutter%20lang%3Afr&src=typed_query&f=live",
+      "description": "Search filter: posts in French",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3AFlutterDev%20since%3A2025-01-01%20until%3A2025-07-01&src=typed_query&f=live",
+      "description": "Search filter: posts between two dates",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=from%3AFlutterDev%20min_replies%3A5%20min_faves%3A50%20min_retweets%3A10&src=typed_query&f=live",
+      "description": "Search filter: minimum replies, likes and reposts",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=to%3AFlutterDev&src=typed_query&f=live",
+      "description": "Search filter: replies to an account",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=%40FlutterDev&src=typed_query&f=live",
+      "description": "Search filter: posts mentioning an account",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=%22hot%20reload%22%20%28flutter%20OR%20dart%29%20-kotlin&src=typed_query&f=live",
+      "description": "Search filter: exact phrase, any of these words and none of these words",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=%28%23Flutter%20OR%20%23Dart%29%20from%3AFlutterDev&src=typed_query&f=live",
+      "description": "Search filter: any of these hashtags",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=dart%20%28from%3AFlutterDev%20OR%20from%3Adart_lang%29%20lang%3Aen%20-filter%3Areplies%20filter%3Alinks%20since%3A2025-01-01&src=typed_query&f=live",
+      "description": "Search filters combined, in the order the app writes them",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/i/communities/1472249315724771329",
+      "description": "Community page: header with banner, members and rules, then its Top posts",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/i/communities/1472249315724771329",
+      "tab": 2,
+      "description": "Latest posts of a community, as a group feed loads them",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/i/communities/1472249315724771329/members",
+      "description": "Members of a community, over several pages",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/i/communities/suggested?q=flutter",
+      "description": "Communities found by a search, over several pages",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=%28quoted_tweet_id%3A2026390853309063292%20OR%20url%3A%22status%2F2026390853309063292%2Fvideo%22%20OR%20url%3A%22status%2F2026390853309063292%2Fphoto%22%29&src=typed_query&f=top",
+      "description": "Quotes of a post, as the repost button searches them: quoted_tweet_id and the links to its photos and videos",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=min_faves%3A10000&src=typed_query&f=top",
+      "description": "Search, Top tab, of a filter alone: X answers an error and no timeline",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=x.com%2Fi%2Fspaces&src=typed_query",
+      "description": "Posts sharing X Spaces, live, ended with or without a recording, and scheduled, each Space loaded with AudioSpaceById",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=flutter&src=typed_query&f=list",
+      "description": "Lists found by a search, over several pages",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/i/lists/1273859202318864390",
+      "description": "List page: header with banner, owner and counts, then its latest posts",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/i/lists/1273859202318864390/members",
+      "description": "Members of a list, over several pages",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/i/lists/1273859202318864390/followers",
+      "description": "Followers of a list, over several pages",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=list%3A1273859202318864390%20-filter%3Areplies%20-filter%3Aretweets&src=typed_query&f=live",
+      "description": "Latest posts of a list, without replies and reposts, as a group feed asks for a followed list",
+      "unstable": true
+    },
+    {
+      "url": "https://x.com/search?q=list%3A1273859202318864390%20include%3Anativeretweets&src=typed_query&f=live",
+      "description": "Latest posts of a list with replies and reposts, as a group feed asks for a followed list",
+      "unstable": true
+    }
+  ],
+  "_to_publish_then_add": [
+    "a suspended or deactivated account to point at (UserUnavailable)",
+    "whatever makes X answer with a real errors array — trigger still unknown",
+    "@quax_tests_2 following 25+ accounts: Following page 2 and the subscription import",
+    "25+ accounts following @quax_tests: Followers page 2",
+    "a post of @quax_tests with 40+ replies: TweetDetail page 2 through cursor-bottom",
+    "a poll with three options (poll3choice_text_only)",
+    "a long post over 280 characters (note_tweet, needs Premium)",
+    "an X article (needs Premium)",
+    "cards image_website, video_website, promo_website, live_event and broadcast, from third-party posts"
+  ]
+}

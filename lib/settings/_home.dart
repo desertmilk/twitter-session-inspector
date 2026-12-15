@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/home/home_model.dart';
@@ -27,7 +27,7 @@ class SettingsHomeFragment extends StatelessWidget {
         child: ScopedBuilder<HomeModel, List<HomePage>>.transition(
           store: model,
           onError: (_, e) => ScaffoldErrorWidget(
-            prefix: L10n.current.unable_to_load_home_pages,
+            prefix: (l10n) => l10n.unable_to_load_home_pages,
             error: e,
             stackTrace: null,
             onRetry: () async => await model.resetPages(),
@@ -58,7 +58,7 @@ class SettingsHomeFragment extends StatelessWidget {
                   },
                 );
               },
-              onReorder: (oldIndex, newIndex) async {
+              onReorderItem: (oldIndex, newIndex) async {
                 await model.movePage(oldIndex, newIndex);
                 await model.save();
               },

@@ -6,12 +6,26 @@ import 'package:crypto/crypto.dart';
 import 'package:html/dom.dart' as html_dom;
 import 'package:html/parser.dart' as html_parser;
 import 'package:http/http.dart' as http;
+import 'package:quax/catcher/exceptions.dart';
+import 'package:quax/client/chrome.dart';
 
+import 'client_transaction_id_exception.dart';
 import 'constants.dart';
 import 'cubic_curve.dart';
 import 'interpolate.dart';
 import 'rotation.dart';
 import 'utils.dart';
+
+final _homePageHeaders = {
+  'accept-language': 'en-US,en;q=0.9',
+  'cache-control': 'no-cache',
+  'referer': 'https://x.com',
+  ...chromeHeaders,
+  'x-twitter-active-user': 'yes',
+  'x-twitter-client-language': 'en',
+};
+
+typedef TextFetcher = Future<String> Function(Uri uri);
 
 class ClientTransaction {
   final List<int> _keyBytes;
@@ -31,47 +45,61 @@ class ClientTransaction {
     String randomKeyword = defaultKeyword,
     int randomNumber = additionalRandomNumber,
   }) async {
-    final homePageResponse = await http.get(
-      Uri.https('x.com', '/home'),
-      headers: {
-        'Accept-Language': 'en-US,en;q=0.9',
-        'Cache-Control': 'no-cache',
-        'Referer': 'https://x.com',
-        'User-Agent':
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36',
-        'X-Twitter-Active-User': 'yes',
-        'X-Twitter-Client-Language': 'en',
-      },
-    );
-    final homePageHtml = homePageResponse.body;
-    final homePageDoc = html_parser.parse(homePageHtml);
-
-    final ondemandUrl = _getOndemandFileUrl(homePageHtml);
-    final ondemandResponse = await http.get(Uri.parse(ondemandUrl));
-    final ondemandFileText = ondemandResponse.body;
-
-    final (rowIndex, keyBytesIndices) = _getIndices(ondemandFileText);
-    final key = _getKey(homePageDoc);
-    final keyBytes = _getKeyBytes(key);
-    final animationKey = _computeAnimationKey(
-      keyBytes: keyBytes,
-      rowIndex: rowIndex,
-      keyBytesIndices: keyBytesIndices,
-      homePageDoc: homePageDoc,
-    );
-
-    return ClientTransaction._(
-      keyBytes: keyBytes,
-      animationKey: animationKey,
+    final (:homePageHtml, :signFileText) = await fetchSources();
+    return fromSources(
+      homePageHtml: homePageHtml,
+      signFileText: signFileText,
       randomKeyword: randomKeyword,
       randomNumber: randomNumber,
     );
   }
 
+  /// Downloads the x.com page and the sign module the generator is built from.
+  /// [fetch] lets the tests replay recorded files instead of using the network.
+  static Future<({String homePageHtml, String signFileText})> fetchSources({TextFetcher fetch = _fetchText}) async {
+    final homePageHtml = await fetch(Uri.https('x.com', '/home'));
+    final signFileText = await fetch(await _findSignFileUrl(homePageHtml, fetch));
+    return (homePageHtml: homePageHtml, signFileText: signFileText);
+  }
+
+  /// Builds the generator from an already fetched x.com page and sign module.
+  static ClientTransaction fromSources({
+    required String homePageHtml,
+    required String signFileText,
+    String randomKeyword = defaultKeyword,
+    int randomNumber = additionalRandomNumber,
+  }) {
+    try {
+      final homePageDoc = html_parser.parse(homePageHtml);
+      final (rowIndex, keyBytesIndices) = _getIndices(signFileText);
+      final keyBytes = _getKeyBytes(_getKey(homePageDoc));
+      final animationKey = _computeAnimationKey(
+        keyBytes: keyBytes,
+        rowIndex: rowIndex,
+        keyBytesIndices: keyBytesIndices,
+        homePageDoc: homePageDoc,
+      );
+
+      return ClientTransaction._(
+        keyBytes: keyBytes,
+        animationKey: animationKey,
+        randomKeyword: randomKeyword,
+        randomNumber: randomNumber,
+      );
+    } on ClientTransactionIdException {
+      rethrow;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(
+        ClientTransactionIdException("Couldn't read the page and the sign module: $error"),
+        stackTrace,
+      );
+    }
+  }
+
   /// Generates the x-client-transaction-id for the given HTTP method and path.
-  String generateTransactionId(String method, String path) {
+  String generateTransactionId(String method, String path, {DateTime? now}) {
     final timeNow =
-        (DateTime.now().millisecondsSinceEpoch - 1682924400 * 1000) ~/ 1000;
+        ((now ?? DateTime.now()).millisecondsSinceEpoch - 1682924400 * 1000) ~/ 1000;
     final timeNowBytes = List.generate(4, (i) => (timeNow >> (i * 8)) & 0xFF);
 
     final hashInput = '$method!$path!$timeNow$_randomKeyword$_animationKey';
@@ -95,12 +123,12 @@ class ClientTransaction {
 
   // --- Private helpers (static, mirroring Python class methods) ---
 
-  static (int, List<int>) _getIndices(String ondemandFileText) {
+  static (int, List<int>) _getIndices(String signFileText) {
     final indices = indicesRegex
-        .allMatches(ondemandFileText)
+        .allMatches(signFileText)
         .map((m) => int.parse(m.group(2)!))
         .toList();
-    if (indices.isEmpty) throw Exception("Couldn't get KEY_BYTE indices");
+    if (indices.isEmpty) throw const ClientTransactionIdException("Couldn't get KEY_BYTE indices");
     return (indices[0], indices.sublist(1));
   }
 
@@ -108,7 +136,7 @@ class ClientTransaction {
     final element =
         doc.querySelector("meta[name='twitter-site-verification']");
     if (element == null) {
-      throw Exception(
+      throw const ClientTransactionIdException(
           "Couldn't get [twitter-site-verification] key from the page source");
     }
     return element.attributes['content']!;
@@ -116,21 +144,41 @@ class ClientTransaction {
 
   static List<int> _getKeyBytes(String key) => base64.decode(key).toList();
 
-  static String _getOndemandFileUrl(String html) {
-    final indexMatch = onDemandFileRegex.firstMatch(html);
-    if (indexMatch == null) throw Exception("Couldn't find ondemand file index");
-    final fileIndex = indexMatch.group(1)!;
-    final hashRegex = RegExp(',${RegExp.escape(fileIndex)}:"([0-9a-f]+)"');
-    final hashMatch = hashRegex.firstMatch(html);
-    if (hashMatch == null) throw Exception("Couldn't find ondemand file hash");
-    final filename = hashMatch.group(1)!;
-    return onDemandFileUrlTemplate.replaceAll('{filename}', filename);
+  /// An error page (e.g. a 503) is not a change in how X signs requests, so it
+  /// must not end up as a [ClientTransactionIdException].
+  static Future<String> _fetchText(Uri uri) async {
+    final response = await http.get(uri, headers: _homePageHeaders);
+    if (response.statusCode < 200 || response.statusCode >= 300) throw HttpException(response);
+    return response.body;
+  }
+
+  static Future<Uri> _findSignFileUrl(String homePageHtml, TextFetcher fetch) async {
+    final entryUrl = _resolveImport(Uri.https('x.com', '/'), homePageHtml, entryScriptRegex, 'entry script');
+    final entryText = await fetch(entryUrl);
+    final imports = staticImportRegex.allMatches(entryText).map((match) => entryUrl.resolve(match.group(1)!));
+    return _findSignFileImportedBy(imports, fetch);
+  }
+
+  /// X names its modules by a hash only, so the module importing the sign
+  /// module is the first one, among those of the entry script, that does.
+  static Future<Uri> _findSignFileImportedBy(Iterable<Uri> modules, TextFetcher fetch) async {
+    for (final module in modules) {
+      final match = signFileRegex.firstMatch(await fetch(module));
+      if (match != null) return module.resolve(match.group(1)!);
+    }
+    throw const ClientTransactionIdException("Couldn't find the sign module");
+  }
+
+  static Uri _resolveImport(Uri base, String text, RegExp regex, String what) {
+    final match = regex.firstMatch(text);
+    if (match == null) throw ClientTransactionIdException("Couldn't find the $what");
+    return base.resolve(match.group(1)!);
   }
 
   static List<List<int>> _get2dArray(
       List<int> keyBytes, html_dom.Document doc) {
-    final frames = doc.querySelectorAll('[id^="loading-x-anim"]');
-    final frame = frames[keyBytes[5] % 4];
+    // The page also has a style and a div whose ids start with loading-x-anim.
+    final frame = doc.getElementById('loading-x-anim-${keyBytes[5] % 4}')!;
     final pathElement = frame.children[0].children[1];
     final d = pathElement.attributes['d']!.substring(9);
     return d

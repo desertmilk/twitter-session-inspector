@@ -1,14 +1,13 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
-import 'package:quax/client/accounts.dart';
-import 'package:quax/database/entities.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
+import 'package:quax/settings/_backup_password_dialogs.dart';
 import 'package:quax/settings/_data.dart';
 import 'package:quax/subscriptions/users_model.dart';
 import 'package:intl/intl.dart';
@@ -113,26 +112,29 @@ class _SettingsExportScreenState extends State<SettingsExportScreen> {
       floatingActionButton: noExportOptionSelected()
           ? null
           : FloatingActionButton(
-              child: const Icon(Icons.save),
+              child: Icon(Icons.save, semanticLabel: L10n.of(context).export),
               onPressed: () async {
                 var groupModel = context.read<GroupsModel>();
                 var savedTweetFolderModel = context.read<SavedTweetFolderModel>();
                 var likedTweetModel = context.read<LikedTweetModel>();
+                var subscriptionsModel = context.read<SubscriptionsModel>();
+                var savedTweetModel = context.read<SavedTweetModel>();
+                var prefs = PrefService.of(context);
+
+                final accounts = _exportAccounts ? await encryptAccountsToExport(context) : (encrypted: null);
+                if (accounts == null) {
+                  return;
+                }
+
                 await groupModel.reloadGroups();
 
-                var subscriptionsModel = context.read<SubscriptionsModel>();
                 await subscriptionsModel.reloadSubscriptions();
 
-                var savedTweetModel = context.read<SavedTweetModel>();
                 await savedTweetModel.listSavedTweets();
 
                 await savedTweetFolderModel.listFolders();
 
                 await likedTweetModel.listLikedTweets();
-
-                List<Account>? accounts = _exportAccounts ? await getAccounts() : null;
-
-                var prefs = PrefService.of(context);
 
                 // TODO: Check exporting
                 var settings = _exportSettings ? prefs.toMap() : null;
@@ -152,25 +154,25 @@ class _SettingsExportScreenState extends State<SettingsExportScreen> {
 
                 var data = SettingsData(
                     settings: settings,
-                    searchSubscriptions: subscriptions?.whereType<SearchSubscription>().toList(),
-                    userSubscriptions: subscriptions?.whereType<UserSubscription>().toList(),
+                    subscriptions: subscriptions,
                     subscriptionGroups: subscriptionGroups,
                     subscriptionGroupMembers: subscriptionGroupMembers,
                     tweets: tweets,
                     savedTweetFolders: savedTweetFolders,
                     likedTweets: likedTweets,
-                    accounts: accounts);
+                    plainAccounts: null,
+                    encryptedAccounts: accounts.encrypted);
 
                 var exportData = jsonEncode(data.toJson());
 
-                var dateFormat = DateFormat('yyyy-MM-dd');
+                var dateFormat = DateFormat('yyyy-MM-dd', 'en_US');
                 var fileName = 'quax-${dateFormat.format(DateTime.now())}.json';
 
                 // This platform can support the directory picker, so display it
                 var path = await FlutterFileDialog.saveFile(
                     params:
                         SaveFileDialogParams(fileName: fileName, data: Uint8List.fromList(utf8.encode(exportData))));
-                if (path != null) {
+                if (path != null && context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(

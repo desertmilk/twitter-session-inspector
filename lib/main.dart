@@ -4,32 +4,37 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dynamic_color/dynamic_color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_portal/flutter_portal.dart';
 import 'package:quax/client/accounts.dart';
-import 'package:quax/client/login_webview.dart';
 
 import 'package:quax/constants.dart';
 import 'package:quax/database/repository.dart';
 import 'package:quax/generated/l10n.dart';
-import 'package:quax/group/feed_session_cache.dart';
+import 'package:quax/ui/locale_fallback.dart';
+import 'package:quax/community/community_screen.dart';
+import 'package:quax/lists/x_list_screen.dart';
+import 'package:quax/space/space_screen.dart';
+import 'package:quax/tweet/tweet_actions.dart';
 import 'package:quax/tweet/video_controller_pool.dart';
+import 'package:quax/tweet/video_player_budget.dart';
+import 'package:quax/group/feed_cache.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/group/group_screen.dart';
 import 'package:quax/home/_feed.dart';
 import 'package:quax/home/home_model.dart';
 import 'package:quax/home/home_screen.dart';
 import 'package:quax/import_data_model.dart';
+import 'package:quax/onboarding/onboarding_screen.dart';
 import 'package:quax/profile/profile.dart';
+import 'package:quax/release_notes/release_notes_model.dart';
 import 'package:quax/saved/liked_tweet_model.dart';
 import 'package:quax/saved/saved_folders_screen.dart';
 import 'package:quax/saved/saved_tweet_folder_model.dart';
 import 'package:quax/saved/saved_tweet_model.dart';
 import 'package:quax/search/search.dart';
 import 'package:quax/search/search_model.dart';
-import 'package:quax/settings/_data.dart';
 import 'package:quax/settings/_home.dart';
 import 'package:quax/settings/settings.dart';
 import 'package:quax/settings/settings_export_screen.dart';
@@ -38,24 +43,26 @@ import 'package:quax/subscriptions/users_model.dart';
 import 'package:quax/trends/trends_model.dart';
 import 'package:quax/tweet/_video.dart';
 import 'package:quax/ui/discord_popup.dart';
+import 'package:quax/ui/back_interceptors.dart';
+import 'package:quax/ui/confirm.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:logging/logging.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
 import 'package:quax/utils/urls.dart';
+import 'package:quax/utils/math_font.dart';
 import 'package:secure_content/secure_content.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'package:app_links/app_links.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-Future checkForUpdates(context) async {
+Future<void> checkForUpdates(BuildContext context) async {
   Logger.root.info('Checking for updates');
 
   PackageInfo packageInfo = await PackageInfo.fromPlatform();
   final client = HttpClient();
-  client.userAgent =
-      "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36";
+  client.userAgent = 'QuaX/${packageInfo.version}';
 
   final request = await client.getUrl(Uri.parse("https://api.github.com/repos/teskann/quax/releases/latest"));
   final response = await request.close();
@@ -65,6 +72,10 @@ Future checkForUpdates(context) async {
     final Map<dynamic, dynamic> map = json.decode(contentAsString);
     if (map["tag_name"] != null) {
       if (map["tag_name"] != 'v${packageInfo.version}') {
+        if (!context.mounted) {
+          return;
+        }
+
         await showDialog(
           context: context,
           builder: (BuildContext context) {
@@ -80,7 +91,9 @@ Future checkForUpdates(context) async {
                   child: Text(L10n.of(context).view_on_github),
                   onPressed: () async {
                     await openUri(context, map['html_url']);
-                    Navigator.of(context).pop();
+                    if (context.mounted) {
+                      Navigator.of(context).pop();
+                    }
                   },
                 ),
               ],
@@ -91,41 +104,6 @@ Future checkForUpdates(context) async {
         Logger.root.severe('Unable to check for updates');
       }
     }
-  }
-}
-
-Future checkForAccounts(context) async {
-  Logger.root.info('Checking for accounts');
-
-  final accounts = await getAccounts();
-  if (accounts.isEmpty) {
-    await showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text("⚠️ ${L10n.of(context).not_logged_in}"),
-          content: Text(L10n.of(context).quax_doesnt_work_without_account_please_login),
-          actions: [
-            TextButton(
-              child: Text(L10n.of(context).import_backup),
-              onPressed: () async {
-                await importBackup(context);
-                if (context.mounted) {
-                  Navigator.of(context).pop();
-                }
-              },
-            ),
-            TextButton(
-              child: Text(L10n.of(context).login),
-              onPressed: () {
-                Navigator.of(context).pop();
-                Navigator.push(context, MaterialPageRoute(builder: (_) => const TwitterLoginWebview()));
-              },
-            ),
-          ],
-        );
-      },
-    );
   }
 }
 
@@ -199,6 +177,25 @@ Future<void> _migrateMediaQualityPrefs(BasePrefService prefs) async {
   await prefs.set(optionMediaQualitySplitMigrated, true);
 }
 
+// Runs before _decideOnboarding: a stored onboarding means an install upgraded from the fixed bar.
+Future<void> _migrateTweetActionsPrefs(BasePrefService prefs) async {
+  if ((prefs.get<String>(optionTweetActions) ?? '').isNotEmpty) {
+    return;
+  }
+
+  final upgrading = prefs.get<bool>(optionOnboardingDone) != null;
+  await prefs.set(optionTweetActions, initialTweetActions(upgrading: upgrading).encode());
+}
+
+// Decided on the first launch only, so that a newcomer who logs in, then leaves, gets the onboarding back
+Future<void> _decideOnboarding(BasePrefService prefs, SubscriptionsModel subscriptionsModel) async {
+  if (prefs.get<bool>(optionOnboardingDone) != null) {
+    return;
+  }
+  final setUp = subscriptionsModel.state.isNotEmpty || (await getAccounts()).isNotEmpty;
+  await prefs.set(optionOnboardingDone, setUp);
+}
+
 Future<void> main() async {
   Logger.root.onRecord.listen((event) async {
     log(event.message, error: event.error, stackTrace: event.stackTrace);
@@ -210,13 +207,14 @@ Future<void> main() async {
   }
 
   WidgetsFlutterBinding.ensureInitialized();
+  registerMathFontLicense();
 
   setTimeagoLocales();
 
   final prefService = await PrefServiceShared.init(prefix: 'pref_', defaults: {
     optionConfirmClose: true,
     optionDisableAnimations: false,
-    optionTextScaleFactor: 1.0,
+    optionTextScaleFactor: 1.1,
     optionDisableScreenshots: false,
     optionDownloadPath: '',
     optionDownloadType: optionDownloadTypeAsk,
@@ -239,19 +237,17 @@ Future<void> main() async {
     optionShouldCheckForUpdates: true,
     optionOpenLinksInEmbeddedBrowser: false,
     optionDiscordPopupDismissed: false,
-    optionSubscriptionGroupsOrderByAscending: true,
     optionDisableWarningsForUnrelatedPostsInFeed: false,
+    optionKeepFeedOffset: false,
     alwaysShowFullTweetContents: false,
-    optionSubscriptionGroupsOrderByField: 'name',
-    optionSubscriptionOrderByAscending: true,
-    optionSubscriptionOrderByField: 'name',
-    optionSubscriptionOrderCustom: '',
+    ...subscriptionPrefDefaults,
     optionThemeMode: 'system',
     optionThemeColor: 'accent',
-    optionThemeTrueBlack: true,
-    optionThemeTrueBlackTweetCards: true,
+    optionThemeTrueBlack: false,
+    optionThemeTrueBlackTweetCards: false,
     optionShowNavigationLabels: false,
     optionTweetsHideSensitive: true,
+    optionTweetActions: '',
     optionSavedShowAllTab: true,
     optionSavedShowUnfiledTab: true,
     optionSavedShowFavoritesTab: true,
@@ -269,6 +265,7 @@ Future<void> main() async {
   });
 
   await _migrateMediaQualityPrefs(prefService);
+  await _migrateTweetActionsPrefs(prefService);
 
   try {
     // Run the migrations early, so models work. We also do this later on so we can display errors to the user
@@ -280,7 +277,9 @@ Future<void> main() async {
 
     var importDataModel = ImportDataModel();
 
-    var groupsModel = GroupsModel(prefService);
+    var groupsModel = GroupsModel();
+    var groupMembershipsModel = GroupMembershipsModel(groupsModel);
+    // The memberships reload with the groups
     await groupsModel.reloadGroups();
 
     var homeModel = HomeModel(prefService, groupsModel);
@@ -288,25 +287,26 @@ Future<void> main() async {
 
     var subscriptionsModel = SubscriptionsModel(prefService, groupsModel);
     await subscriptionsModel.reloadSubscriptions();
+    unawaited(Repository.writable().then(purgeOrphanFeedChunks));
 
-    var feedSessionCache = FeedSessionCache();
-    // Registration order matters: invalidateAll must run before any
-    // GroupFeedShell reload listener, so by the time the shell remounts the
-    // body via KeyedSubtree, the inner feed reads fresh controllers from the
-    // cache. LinkedHashMap iterates in insertion order, and registering here
-    // (before any shell exists) guarantees we win.
-    groupsModel.addReloadListener('FeedSessionCache', feedSessionCache.invalidateAll);
-    subscriptionsModel.addReloadListener('FeedSessionCache', feedSessionCache.invalidateAll);
+    await _decideOnboarding(prefService, subscriptionsModel);
+
+    var releaseNotesModel = ReleaseNotesModel((await PackageInfo.fromPlatform()).version);
+    await releaseNotesModel.load();
 
     var trendLocationModel = UserTrendLocationModel(prefService);
+
+    var videoPlayerBudget = await loadVideoPlayerBudget();
 
     runApp(PrefService(
         service: prefService,
         child: MultiProvider(
           providers: [
             Provider(create: (context) => groupsModel),
-            Provider(create: (context) => feedSessionCache),
-            Provider(create: (context) => VideoControllerPool(maxSize: 2)),
+            Provider(create: (context) => groupMembershipsModel),
+            Provider(create: (context) => BackInterceptors()),
+            Provider(create: (context) => releaseNotesModel),
+            Provider(create: (context) => VideoControllerPool(maxSize: videoPlayerBudget)),
             Provider(create: (context) => homeModel),
             ChangeNotifierProvider(create: (context) => importDataModel),
             Provider(create: (context) => subscriptionsModel),
@@ -319,7 +319,7 @@ Future<void> main() async {
             Provider(create: (context) => TrendsModel(trendLocationModel)),
             ChangeNotifierProvider(create: (_) => VideoContextState(prefService.get(optionMediaDefaultMute))),
           ],
-          child: FritterApp(),
+          child: FritterApp(onboarding: !prefService.get<bool>(optionOnboardingDone)!),
         )));
   } catch (e, stackTrace) {
     log('Unable to start Fritter', error: e, stackTrace: stackTrace);
@@ -327,7 +327,10 @@ Future<void> main() async {
 }
 
 class FritterApp extends StatefulWidget {
-  const FritterApp({super.key});
+  /// Whether the app opens on the onboarding, which then replaces the dialogs shown at launch
+  final bool onboarding;
+
+  const FritterApp({super.key, required this.onboarding});
 
   @override
   State<FritterApp> createState() => _FritterAppState();
@@ -344,7 +347,6 @@ class _FritterAppState extends State<FritterApp> {
   bool _trueBlack = true;
   bool _checkUpdates = false;
   bool _updateDialogShown = false;
-  bool _accountDialogShown = false;
   bool _discordDialogShown = false;
   bool _isSecure = false;
   double _textScaleFactor = 1.0;
@@ -458,111 +460,102 @@ class _FritterAppState extends State<FritterApp> {
         ),
         child: DynamicColorBuilder(builder: (lightDynamic, darkDynamic) {
           return Portal(
-              child: SecureWidget(
-                  isSecure: _isSecure,
-                  builder: (BuildContext context, a, b) => MaterialApp(
-                        navigatorKey: _navigatorKey,
-                        localizationsDelegates: const [
-                          L10n.delegate,
-                          GlobalMaterialLocalizations.delegate,
-                          GlobalWidgetsLocalizations.delegate,
-                          GlobalCupertinoLocalizations.delegate,
-                        ],
-                        supportedLocales: L10n.delegate.supportedLocales,
-                        locale: _locale,
-                        title: 'QuaX',
-                        theme: ThemeData(
-                          colorScheme: _themeColor == 'accent'
-                              ? lightDynamic
-                              : ColorScheme.fromSeed(
-                                  seedColor: themeColors[_themeColor]!
-                                      .harmonizeWith(lightDynamic?.primary ?? Colors.transparent),
-                                  brightness: Brightness.light),
-                          pageTransitionsTheme: _disableAnimations == true
-                              ? PageTransitionsTheme(
-                                  builders: {
-                                    TargetPlatform.android: NoAnimationPageTransitionsBuilder(),
-                                    TargetPlatform.iOS: NoAnimationPageTransitionsBuilder(),
-                                  },
-                                )
-                              : null,
-                          useMaterial3: true,
-                        ),
-                        darkTheme: ThemeData(
-                          colorScheme: (_trueBlack == true
-                              ? (_themeColor == 'accent'
-                                      ? darkDynamic
-                                      : ColorScheme.fromSeed(
-                                          seedColor: themeColors[_themeColor]!
-                                              .harmonizeWith(darkDynamic?.primary ?? Colors.transparent),
-                                          brightness: Brightness.dark))
-                                  ?.copyWith(surface: Colors.black)
-                              : (_themeColor == 'accent'
-                                  ? darkDynamic
-                                  : ColorScheme.fromSeed(
-                                      seedColor: themeColors[_themeColor]!
-                                          .harmonizeWith(darkDynamic?.primary ?? Colors.transparent),
-                                      brightness: Brightness.dark))),
-                          navigationBarTheme:
-                              (_trueBlack == true ? NavigationBarThemeData(backgroundColor: Colors.black) : null),
-                          scaffoldBackgroundColor: (_trueBlack == true ? Colors.black : null),
-                          appBarTheme: (_trueBlack == true ? AppBarThemeData(backgroundColor: Colors.black) : null),
-                          pageTransitionsTheme: _disableAnimations == true
-                              ? PageTransitionsTheme(
-                                  builders: {
-                                    TargetPlatform.android: NoAnimationPageTransitionsBuilder(),
-                                    TargetPlatform.iOS: NoAnimationPageTransitionsBuilder(),
-                                  },
-                                )
-                              : null,
-                          useMaterial3: true,
-                        ),
-                        themeMode: themeMode,
-                        initialRoute: '/',
-                        routes: {
-                          routeHome: (context) => const DefaultPage(),
-                          routeGroup: (context) => const GroupScreen(),
-                          routeProfile: (context) => const ProfileScreen(),
-                          routeSearch: (context) => const ResultsScreen(),
-                          routeSavedFolders: (context) => const SavedFoldersScreen(),
-                          routeSettings: (context) => const SettingsScreen(),
-                          routeSettingsExport: (context) => const SettingsExportScreen(),
-                          routeSettingsHome: (context) => const SettingsHomeFragment(),
-                          routeStatus: (context) => const StatusScreen(),
-                        },
-                        builder: (context, child) {
-                          if (_checkUpdates && !_updateDialogShown) {
-                            _updateDialogShown = true;
-                            // Use navigatorKey's context for showDialog
-                            WidgetsBinding.instance.addPostFrameCallback((_) {
-                              checkForUpdates(_navigatorKey.currentContext!);
-                            });
-                          }
+              child: MaterialApp(
+                  navigatorKey: _navigatorKey,
+                  localizationsDelegates: appLocalizationsDelegates,
+                  supportedLocales: L10n.delegate.supportedLocales,
+                  locale: _locale,
+                  title: 'QuaX',
+                  theme: ThemeData(
+                    colorScheme: _themeColor == 'accent'
+                        ? lightDynamic
+                        : ColorScheme.fromSeed(
+                            seedColor: themeColors[_themeColor]!
+                                .harmonizeWith(lightDynamic?.primary ?? Colors.transparent),
+                            brightness: Brightness.light),
+                    pageTransitionsTheme: _disableAnimations == true ? _noAnimationPageTransitionsTheme : null,
+                    fontFamilyFallback: appFontFamilyFallback,
+                    useMaterial3: true,
+                  ),
+                  darkTheme: ThemeData(
+                    colorScheme: (_trueBlack == true
+                        ? (_themeColor == 'accent'
+                                ? darkDynamic
+                                : ColorScheme.fromSeed(
+                                    seedColor: themeColors[_themeColor]!
+                                        .harmonizeWith(darkDynamic?.primary ?? Colors.transparent),
+                                    brightness: Brightness.dark))
+                            ?.copyWith(surface: Colors.black)
+                        : (_themeColor == 'accent'
+                            ? darkDynamic
+                            : ColorScheme.fromSeed(
+                                seedColor: themeColors[_themeColor]!
+                                    .harmonizeWith(darkDynamic?.primary ?? Colors.transparent),
+                                brightness: Brightness.dark))),
+                    navigationBarTheme:
+                        (_trueBlack == true ? NavigationBarThemeData(backgroundColor: Colors.black) : null),
+                    scaffoldBackgroundColor: (_trueBlack == true ? Colors.black : null),
+                    appBarTheme: (_trueBlack == true ? AppBarThemeData(backgroundColor: Colors.black) : null),
+                    pageTransitionsTheme: _disableAnimations == true ? _noAnimationPageTransitionsTheme : null,
+                    fontFamilyFallback: appFontFamilyFallback,
+                    useMaterial3: true,
+                  ),
+                  themeMode: themeMode,
+                  initialRoute: '/',
+                  routes: {
+                    routeHome: (context) => PrefService.of(context, listen: false).get<bool>(optionOnboardingDone)!
+                        ? const DefaultPage()
+                        : const OnboardingWizard(),
+                    routeCommunity: (context) => const CommunityScreen(),
+                    routeList: (context) => const XListScreen(),
+                    routeSpace: (context) => const SpaceScreen(),
+                    routeGroup: (context) => const GroupScreen(),
+                    routeProfile: (context) => const ProfileScreen(),
+                    routeSearch: (context) => const ResultsScreen(),
+                    routeSavedFolders: (context) => const SavedFoldersScreen(),
+                    routeSettings: (context) => const SettingsScreen(),
+                    routeSettingsExport: (context) => const SettingsExportScreen(),
+                    routeSettingsHome: (context) => const SettingsHomeFragment(),
+                    routeStatus: (context) => const StatusScreen(),
+                  },
+                  builder: (context, child) {
+                    if (widget.onboarding) {
+                      _updateDialogShown = _discordDialogShown = true;
+                    }
 
-                          if (!_accountDialogShown) {
-                            WidgetsBinding.instance.addPostFrameCallback((_) {
-                              _accountDialogShown = true;
-                              checkForAccounts(_navigatorKey.currentContext!);
-                            });
-                          }
+                    if (_checkUpdates && !_updateDialogShown) {
+                      _updateDialogShown = true;
+                      // Use navigatorKey's context for showDialog
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        checkForUpdates(_navigatorKey.currentContext!);
+                      });
+                    }
 
-                          if (!_discordDialogShown) {
-                            WidgetsBinding.instance.addPostFrameCallback((_) {
-                              _discordDialogShown = true;
-                              checkForDiscord(_navigatorKey.currentContext!);
-                            });
-                          }
+                    if (!_discordDialogShown) {
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        _discordDialogShown = true;
+                        checkForDiscord(_navigatorKey.currentContext!);
+                      });
+                    }
 
-                          // Replace the default red screen of death with a slightly friendlier one
-                          ErrorWidget.builder = (FlutterErrorDetails details) => FullPageErrorWidget(
-                                error: details.exception,
-                                stackTrace: details.stack,
-                                prefix: L10n.of(context).something_broke_in_fritter,
-                              );
+                    // Replace the default red screen of death with a slightly friendlier one
+                    ErrorWidget.builder = (FlutterErrorDetails details) => FullPageErrorWidget(
+                          error: details.exception,
+                          stackTrace: details.stack,
+                          prefix: (l10n) => l10n.something_broke_in_fritter,
+                        );
 
-                          return child ?? Container();
-                        },
-                      )));
+                    // ignore: deprecated_member_use
+                    return MaterialUiCompatibilityBridge(
+                      child: SecureContentScope(
+                        enabled: _isSecure,
+                        // FLAG_SECURE already hides Recents; this cover would black out the app behind dialogs.
+                        protectInAppSwitcher: false,
+                        child: child ?? Container(),
+                      ),
+                    );
+                  },
+                ));
         }));
   }
 }
@@ -581,6 +574,9 @@ class _DefaultPageState extends State<DefaultPage> {
 
   void handleInitialLink(Uri link) async {
     final parsed = await parseUri(link);
+    if (!mounted) {
+      return;
+    }
     switch (parsed) {
       case ProfileUriInfo(screenName: final screenName, profileTabIndex: final tab):
         Navigator.pushNamed(context, routeProfile,
@@ -591,7 +587,18 @@ class _DefaultPageState extends State<DefaultPage> {
             arguments: StatusScreenArguments(
               id: id,
               username: screenName,
+              initialMediaIndex: photoNumber == null || photoNumber < 1 ? 0 : photoNumber - 1,
+              openMediaFullScreen: direct || photoNumber != null,
             ));
+        return;
+      case CommunityUriInfo(id: final id, about: final about):
+        Navigator.pushNamed(context, routeCommunity, arguments: CommunityScreenArguments(id, showAbout: about));
+        return;
+      case ListUriInfo(id: final id, members: final members):
+        Navigator.pushNamed(context, routeList, arguments: XListScreenArguments(id, showMembers: members));
+        return;
+      case SpaceUriInfo(id: final id):
+        openSpace(context, id);
         return;
       case UnknownResult():
         showDialog(
@@ -604,7 +611,7 @@ class _DefaultPageState extends State<DefaultPage> {
               actions: [
                 TextButton(
                   child: Text(L10n.of(context).report),
-                  onPressed:  () => openUri(context, 'https://github.com/teskann/quax/issues'),
+                  onPressed:  () => openUri(context, issuesUrl),
                 ),
                 TextButton(
                   child: Text(L10n.of(context).open_in_browser),
@@ -651,42 +658,10 @@ class _DefaultPageState extends State<DefaultPage> {
       return ScaffoldErrorWidget(
           error: _migrationError,
           stackTrace: _migrationStackTrace,
-          prefix: L10n.of(context).unable_to_run_the_database_migrations);
+          prefix: (l10n) => l10n.unable_to_run_the_database_migrations);
     }
 
-    return PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (didPop, result) async {
-          if (didPop) return;
-          var prefService = PrefService.of(context);
-          if (!prefService.get(optionConfirmClose)) {
-            SystemNavigator.pop();
-            return;
-          }
-
-          final confirmed = await showDialog<bool>(
-            context: context,
-            builder: (c) => AlertDialog(
-              title: Text(L10n.current.are_you_sure),
-              content: Text(L10n.current.confirm_close_fritter),
-              actions: [
-                TextButton(
-                  child: Text(L10n.current.no),
-                  onPressed: () => Navigator.pop(c, false),
-                ),
-                TextButton(
-                  child: Text(L10n.current.yes),
-                  onPressed: () => Navigator.pop(c, true),
-                ),
-              ],
-            ),
-          );
-
-          if (confirmed == true && context.mounted) {
-            SystemNavigator.pop();
-          }
-        },
-        child: const HomeScreen());
+    return const BackInterceptorsScope(onBackNotUsed: _closeApp, child: HomeScreen());
   }
 
   @override
@@ -696,7 +671,15 @@ class _DefaultPageState extends State<DefaultPage> {
   }
 }
 
+const _noAnimationPageTransitionsTheme = PageTransitionsTheme(
+  builders: {
+    TargetPlatform.android: NoAnimationPageTransitionsBuilder(),
+  },
+);
+
 class NoAnimationPageTransitionsBuilder extends PageTransitionsBuilder {
+  const NoAnimationPageTransitionsBuilder();
+
   @override
   Widget buildTransitions<T>(
     PageRoute<T> route,
@@ -707,5 +690,17 @@ class NoAnimationPageTransitionsBuilder extends PageTransitionsBuilder {
   ) {
     // No animation, simply return the child
     return child;
+  }
+}
+
+Future<void> _closeApp(BuildContext context) async {
+  final confirmed = !PrefService.of(context).get(optionConfirmClose) ||
+      await confirm(context,
+          title: L10n.current.are_you_sure,
+          content: L10n.current.confirm_close_fritter,
+          cancelLabel: L10n.current.no,
+          confirmLabel: L10n.current.yes);
+  if (confirmed && context.mounted) {
+    SystemNavigator.pop();
   }
 }

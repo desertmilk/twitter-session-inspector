@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:quax/client/client_regular_account.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/client/login_webview.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/client/accounts.dart';
+
+void openAccountSettings(BuildContext context, {Key key = const Key('Settings')}) =>
+    Navigator.push(context, MaterialPageRoute(builder: (_) => SettingsAccountFragment(key: key)));
 
 class SettingsAccountFragment extends StatefulWidget {
   const SettingsAccountFragment({super.key});
@@ -15,14 +17,13 @@ class SettingsAccountFragment extends StatefulWidget {
 class _SettingsAccountFragment extends State<SettingsAccountFragment> {
   @override
   Widget build(BuildContext context) {
-    var model = XRegularAccount();
     return Scaffold(
       appBar: AppBar(
         title: Text(L10n.current.account),
         actions: [
           IconButton(
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TwitterLoginWebview())),
-              icon: const Icon(Icons.add))
+              icon: Icon(Icons.add, semanticLabel: L10n.of(context).add_account))
         ],
       ),
       body: FutureBuilder(
@@ -38,7 +39,8 @@ class _SettingsAccountFragment extends State<SettingsAccountFragment> {
                     return Dismissible(
                         key: widget.key!,
                         onDismissed: (DismissDirection direction) async {
-                          await model.deleteAccount(data[index].id.toString());
+                          await deleteAccount(data[index].id);
+                          await forgetLoginSession();
                           setState(() {});
                         },
                         child: Card(

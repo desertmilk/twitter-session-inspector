@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/database/entities.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/home/_saved.dart';
@@ -66,16 +66,18 @@ class _ProfileSavedState extends State<ProfileSaved> {
           addAutomaticKeepAlives: false,
           builderDelegate: PagedChildBuilderDelegate(
             itemBuilder: (context, savedTweet, index) => SavedTweetTile(id: savedTweet.id, content: savedTweet.content),
-            firstPageErrorIndicatorBuilder: (context) => FullPageErrorWidget(
-              error: pagingErrorOf(state)?.error,
-              stackTrace: pagingErrorOf(state)?.stackTrace,
-              prefix: L10n.of(context).unable_to_load_the_tweets,
+            firstPageErrorIndicatorBuilder: (context, error) => FullPageErrorWidget(
+              error: pagingErrorOf(error)?.error,
+              stackTrace: pagingErrorOf(error)?.stackTrace,
+              prefix: (l10n) => l10n.unable_to_load_the_tweets,
+              screenName: widget.user.screenName,
               onRetry: fetchNextPage,
             ),
-            newPageErrorIndicatorBuilder: (context) => FullPageErrorWidget(
-              error: pagingErrorOf(state)?.error,
-              stackTrace: pagingErrorOf(state)?.stackTrace,
-              prefix: L10n.of(context).unable_to_load_the_next_page_of_tweets,
+            newPageErrorIndicatorBuilder: (context, error) => ErrorCard(
+              error: pagingErrorOf(error)?.error,
+              stackTrace: pagingErrorOf(error)?.stackTrace,
+              prefix: (l10n) => l10n.unable_to_load_the_next_page_of_tweets,
+              screenName: widget.user.screenName,
               onRetry: fetchNextPage,
             ),
             noItemsFoundIndicatorBuilder: (context) {

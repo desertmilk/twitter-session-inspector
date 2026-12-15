@@ -1,0 +1,4058 @@
+{
+ "scenario": "Search, Latest tab",
+ "sourceUrl": "https://x.com/search?q=quax&src=typed_query&f=live",
+ "unstable": true,
+ "operation": "SearchTimeline",
+ "host": "x.com",
+ "queryId": "vLHjqbDv7TPFMBkIIO1nOA",
+ "features": {
+  "rweb_video_screen_enabled": false,
+  "rweb_cashtags_enabled": true,
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "creator_subscriptions_tweet_preview_api_enabled": true,
+  "responsive_web_graphql_timeline_navigation_enabled": true,
+  "premium_content_api_read_enabled": false,
+  "communities_web_enable_tweet_community_results_fetch": true,
+  "c9s_tweet_anatomy_moderator_badge_enabled": true,
+  "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
+  "responsive_web_grok_analyze_post_followups_enabled": true,
+  "rweb_cashtags_composer_attachment_enabled": true,
+  "responsive_web_jetfuel_frame": true,
+  "rweb_sports_post_context_enabled": true,
+  "x_elections_post_context_enabled": true,
+  "responsive_web_grok_share_attachment_enabled": true,
+  "responsive_web_grok_annotations_enabled": true,
+  "articles_preview_enabled": true,
+  "responsive_web_edit_tweet_api_enabled": true,
+  "rweb_conversational_replies_downvote_enabled": false,
+  "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
+  "view_counts_everywhere_api_enabled": true,
+  "longform_notetweets_consumption_enabled": true,
+  "responsive_web_twitter_article_tweet_consumption_enabled": true,
+  "content_disclosure_indicator_enabled": true,
+  "content_disclosure_ai_generated_indicator_enabled": true,
+  "responsive_web_grok_show_grok_translated_post": true,
+  "responsive_web_grok_analysis_button_from_backend": true,
+  "post_ctas_fetch_enabled": true,
+  "freedom_of_speech_not_reach_fetch_enabled": true,
+  "standardized_nudges_misinfo": true,
+  "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
+  "longform_notetweets_rich_text_read_enabled": true,
+  "longform_notetweets_inline_media_enabled": false,
+  "responsive_web_nested_quote_preview_enabled": true,
+  "responsive_web_grok_image_annotation_enabled": true,
+  "responsive_web_grok_imagine_annotation_enabled": true,
+  "responsive_web_made_on_x_label_enabled": false,
+  "responsive_web_grok_community_note_auto_translation_is_enabled": true,
+  "responsive_web_enhance_cards_enabled": false
+ },
+ "fieldToggles": null,
+ "variables": {
+  "rawQuery": "quax",
+  "count": 20,
+  "cursor": "DAADDAABCgABHWocW6IbEN4KAAIdad8Cr5owYAAIAAIAAAACCAADAAAAAAgABAAAAAAKAAUdah1NQoAnEAoABh1qHU1Cf9jwCwAHAAAA8EVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFCUWRhZ1ZCd05xQmhCMXFCQmMzRzZBakhXb0hsb2FiUWVNZGFoZUkyNWN3aGgxcUR2aVVGZ0RaSFdvY1NodVgwT0VkYWY0VG1scVJOUjFxRDZQUUY3SFpIV250TEhEV2tmSWRhZjl1dDVxZ2ZSMXA4VGRCVnlESEhXbitDblBYTVJjZGFoamhSbHBSWlIxcDN3S3ZtakJnSFduaTE0MFhFWElkYWhaSEJCdlJUQjFxQUJxTm1zQUJIV250dFlvWFVWc2RhZ0pIbjVxQXpSMXFIRnVpR3hEZQAA",
+  "querySource": "typed_query",
+  "product": "Latest",
+  "withGrokTranslatedBio": false,
+  "withQuickPromoteEligibilityTweetFields": false
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "50",
+  "content-type": "application/json",
+  "x-rate-limit-remaining": "48",
+  "x-rate-limit-reset": "1794173301"
+ },
+ "body": {
+  "data": {
+   "search_by_raw_query": {
+    "search_timeline": {
+     "timeline": {
+      "instructions": [
+       {
+        "entries": [
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 22623
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1669796635411349505/hwI31BrI_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1039163381033394177/1703652174"
+                 },
+                 "core": {
+                  "created_at": "Mon Sep 10 14:47:11 +0000 2018",
+                  "name": "Gavin “Quax” Hung 🔜 NYC",
+                  "screen_name": "QuaxCasts"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMDM5MTYzMzgxMDMzMzk0MTc3",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Minnesota "
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2018899118312292785"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Business",
+                  "rest_id": "1706417428865990973"
+                 },
+                 "profile_bio": {
+                  "description": "Color Caster For @LPL_english| If You've Seen Me, It's Probably In A Suit lol| | Co-Host of @TheSaltMinePod| hungx020@gmail.com",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 518,
+                  "following": 594
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1039163381033394177",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 1040,
+                  "tweets": 5373
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119229774803378541"
+               ],
+               "editable_until_msecs": "1794102326000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119229774803378541",
+               "created_at": "Sun Nov 08 00:45:26 +0000 2026",
+               "display_text_range": [
+                0,
+                253
+               ],
+               "entities": {
+                "hashtags": [
+                 {
+                  "indices": [
+                   242,
+                   253
+                  ],
+                  "text": "Worlds2026"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "God damn it we were so…not even close\n\nGood attempt from the IG boys regardless. From Nirvana to Worlds semi’s is still a huge run and I’m a firm believer that JiaQi will be one of if not the hottest ADC commodities in the offseason for LPL\n\n#Worlds2026",
+               "id_str": "2119229774803378541",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1039163381033394177"
+              },
+              "rest_id": "2119229774803378541",
+              "unmention_data": {},
+              "views": {
+               "count": "276",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119229774803378541",
+          "sortIndex": "2119538792296601840"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 13567
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2111081283153444864/k2wGFYR1_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1146304694060498950/1789503576"
+                 },
+                 "core": {
+                  "created_at": "Wed Jul 03 06:28:31 +0000 2019",
+                  "name": "Sir Quax 🇨🇴🏳️‍🌈",
+                  "screen_name": "Kharza2004"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMTQ2MzA0Njk0MDYwNDk4OTUw",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "Link Clicker - #1 Luguangsito fan\ncollege student\n\"Though at times we may find ourselves in darkness, eventually we meet people who shine their light on us\"",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 50,
+                  "following": 939
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1146304694060498950",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 231,
+                  "tweets": 2618
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119226364016378009"
+               ],
+               "editable_until_msecs": "1794101513000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": true
+              },
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119226364016378009",
+               "created_at": "Sun Nov 08 00:31:53 +0000 2026",
+               "display_text_range": [
+                0,
+                37
+               ],
+               "entities": {
+                "media": [
+                 {
+                  "display_url": "pic.x.com/NptFtxQHDq",
+                  "expanded_url": "https://x.com/Kharza2004/status/2119226364016378009/photo/1",
+                  "ext_media_availability": {
+                   "status": "Available"
+                  },
+                  "features": {
+                   "large": {
+                    "faces": []
+                   },
+                   "medium": {
+                    "faces": []
+                   },
+                   "orig": {
+                    "faces": []
+                   },
+                   "small": {
+                    "faces": []
+                   }
+                  },
+                  "id_str": "2119226356395368448",
+                  "indices": [
+                   38,
+                   61
+                  ],
+                  "media_key": "3_2119226356395368448",
+                  "media_results": {
+                   "result": {
+                    "media_key": "3_2119226356395368448"
+                   }
+                  },
+                  "media_url_https": "https://pbs.twimg.com/media/HWkBJJuXYAAaNN7.jpg",
+                  "original_info": {
+                   "focus_rects": [
+                    {
+                     "h": 860,
+                     "w": 1536,
+                     "x": 0,
+                     "y": 645
+                    },
+                    {
+                     "h": 1536,
+                     "w": 1536,
+                     "x": 0,
+                     "y": 307
+                    },
+                    {
+                     "h": 1751,
+                     "w": 1536,
+                     "x": 0,
+                     "y": 200
+                    },
+                    {
+                     "h": 2048,
+                     "w": 1024,
+                     "x": 460,
+                     "y": 0
+                    },
+                    {
+                     "h": 2048,
+                     "w": 1536,
+                     "x": 0,
+                     "y": 0
+                    }
+                   ],
+                   "height": 2048,
+                   "width": 1536
+                  },
+                  "sizes": {
+                   "large": {
+                    "h": 2048,
+                    "resize": "fit",
+                    "w": 1536
+                   },
+                   "medium": {
+                    "h": 1200,
+                    "resize": "fit",
+                    "w": 900
+                   },
+                   "small": {
+                    "h": 680,
+                    "resize": "fit",
+                    "w": 510
+                   },
+                   "thumb": {
+                    "h": 150,
+                    "resize": "crop",
+                    "w": 150
+                   }
+                  },
+                  "type": "photo",
+                  "url": "https://t.co/NptFtxQHDq"
+                 }
+                ]
+               },
+               "extended_entities": {
+                "media": [
+                 {
+                  "display_url": "pic.x.com/NptFtxQHDq",
+                  "expanded_url": "https://x.com/Kharza2004/status/2119226364016378009/photo/1",
+                  "ext_media_availability": {
+                   "status": "Available"
+                  },
+                  "features": {
+                   "large": {
+                    "faces": []
+                   },
+                   "medium": {
+                    "faces": []
+                   },
+                   "orig": {
+                    "faces": []
+                   },
+                   "small": {
+                    "faces": []
+                   }
+                  },
+                  "id_str": "2119226356395368448",
+                  "indices": [
+                   38,
+                   61
+                  ],
+                  "media_key": "3_2119226356395368448",
+                  "media_results": {
+                   "result": {
+                    "media_key": "3_2119226356395368448"
+                   }
+                  },
+                  "media_url_https": "https://pbs.twimg.com/media/HWkBJJuXYAAaNN7.jpg",
+                  "original_info": {
+                   "focus_rects": [
+                    {
+                     "h": 860,
+                     "w": 1536,
+                     "x": 0,
+                     "y": 645
+                    },
+                    {
+                     "h": 1536,
+                     "w": 1536,
+                     "x": 0,
+                     "y": 307
+                    },
+                    {
+                     "h": 1751,
+                     "w": 1536,
+                     "x": 0,
+                     "y": 200
+                    },
+                    {
+                     "h": 2048,
+                     "w": 1024,
+                     "x": 460,
+                     "y": 0
+                    },
+                    {
+                     "h": 2048,
+                     "w": 1536,
+                     "x": 0,
+                     "y": 0
+                    }
+                   ],
+                   "height": 2048,
+                   "width": 1536
+                  },
+                  "sizes": {
+                   "large": {
+                    "h": 2048,
+                    "resize": "fit",
+                    "w": 1536
+                   },
+                   "medium": {
+                    "h": 1200,
+                    "resize": "fit",
+                    "w": 900
+                   },
+                   "small": {
+                    "h": 680,
+                    "resize": "fit",
+                    "w": 510
+                   },
+                   "thumb": {
+                    "h": 150,
+                    "resize": "crop",
+                    "w": 150
+                   }
+                  },
+                  "type": "photo",
+                  "url": "https://t.co/NptFtxQHDq"
+                 }
+                ]
+               },
+               "favorite_count": 3,
+               "favorited": false,
+               "full_text": "Lu Guang feeling the Christmas spirit https://t.co/NptFtxQHDq",
+               "id_str": "2119226364016378009",
+               "is_quote_status": false,
+               "lang": "en",
+               "possibly_sensitive": false,
+               "possibly_sensitive_editable": true,
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 1,
+               "retweeted": false,
+               "user_id_str": "1146304694060498950"
+              },
+              "rest_id": "2119226364016378009",
+              "unmention_data": {},
+              "views": {
+               "count": "18",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119226364016378009",
+          "sortIndex": "2119538792296601830"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 18678
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2061196101802196994/qK26jj3W_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1538963670633525253/1792312003"
+                 },
+                 "core": {
+                  "created_at": "Mon Jun 20 19:15:14 +0000 2022",
+                  "name": "Quax Kubuś",
+                  "screen_name": "Kubl_Mgmt"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTM4OTYzNjcwNjMzNTI1MjUz",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Poland"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2083583738990968859"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Creator",
+                  "rest_id": "1591600495784857605"
+                 },
+                 "profile_bio": {
+                  "description": "Founder @TalentForgeEU | GM @TeamQuax | Building brands, managing talent & creating partnerships\n\nBusiness Inquiries: kubi.talentforge@vp.pl",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "linktr.ee/kubl_mgmt",
+                      "expanded_url": "https://linktr.ee/kubl_mgmt",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/fHNsIFpaga"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 2028,
+                  "following": 602
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1538963670633525253",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 576,
+                  "tweets": 13042
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/fHNsIFpaga"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119193930042429944"
+               ],
+               "editable_until_msecs": "1794093780000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119188272354332726",
+               "created_at": "Sat Nov 07 22:23:00 +0000 2026",
+               "display_text_range": [
+                13,
+                17
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1202156974789603328",
+                  "indices": [
+                   0,
+                   12
+                  ],
+                  "name": "jbot!",
+                  "screen_name": "nextlvljbot"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@nextlvljbot Nice",
+               "id_str": "2119193930042429944",
+               "in_reply_to_screen_name": "nextlvljbot",
+               "in_reply_to_status_id_str": "2119188272354332726",
+               "in_reply_to_user_id_str": "1202156974789603328",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1538963670633525253"
+              },
+              "rest_id": "2119193930042429944",
+              "unmention_data": {},
+              "views": {
+               "count": "101",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119193930042429944",
+          "sortIndex": "2119538792296601820"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119193669601210392"
+               ],
+               "editable_until_msecs": "1794093718000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119192597814231305",
+               "created_at": "Sat Nov 07 22:21:58 +0000 2026",
+               "display_text_range": [
+                10,
+                18
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1611475036421881857",
+                  "indices": [
+                   0,
+                   9
+                  ],
+                  "name": "krixx!",
+                  "screen_name": "krixx_fn"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@krixx_fn xddddddd",
+               "id_str": "2119193669601210392",
+               "in_reply_to_screen_name": "krixx_fn",
+               "in_reply_to_status_id_str": "2119192597814231305",
+               "in_reply_to_user_id_str": "1611475036421881857",
+               "is_quote_status": false,
+               "lang": "und",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119193669601210392",
+              "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+              "unmention_data": {},
+              "views": {
+               "count": "7",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119193669601210392",
+          "sortIndex": "2119538792296601810"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119182328652042301"
+               ],
+               "editable_until_msecs": "1794091014000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119169061993017516",
+               "created_at": "Sat Nov 07 21:36:54 +0000 2026",
+               "display_text_range": [
+                19,
+                21
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1455403217186082817",
+                  "indices": [
+                   0,
+                   8
+                  ],
+                  "name": "dinus",
+                  "screen_name": "DinusFn"
+                 },
+                 {
+                  "id_str": "1937543612746633216",
+                  "indices": [
+                   9,
+                   18
+                  ],
+                  "name": "TeamQuax",
+                  "screen_name": "TeamQuax"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@DinusFn @TeamQuax Gz",
+               "id_str": "2119182328652042301",
+               "in_reply_to_screen_name": "DinusFn",
+               "in_reply_to_status_id_str": "2119169061993017516",
+               "in_reply_to_user_id_str": "1455403217186082817",
+               "is_quote_status": false,
+               "lang": "und",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119182328652042301",
+              "unmention_data": {},
+              "views": {
+               "count": "43",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119182328652042301",
+          "sortIndex": "2119538792296601800"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119174730884198762"
+               ],
+               "editable_until_msecs": "1794089202000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119169522091380874",
+               "created_at": "Sat Nov 07 21:06:42 +0000 2026",
+               "display_text_range": [
+                24,
+                33
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1438951559480717313",
+                  "indices": [
+                   0,
+                   8
+                  ],
+                  "name": "wifi",
+                  "screen_name": "wififn1"
+                 },
+                 {
+                  "id_str": "2102770079611883520",
+                  "indices": [
+                   9,
+                   23
+                  ],
+                  "name": "Beyond Glory",
+                  "screen_name": "beyondgloryeu"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@wififn1 @beyondgloryeu Fajnie gz",
+               "id_str": "2119174730884198762",
+               "in_reply_to_screen_name": "wififn1",
+               "in_reply_to_status_id_str": "2119169522091380874",
+               "in_reply_to_user_id_str": "1438951559480717313",
+               "is_quote_status": false,
+               "lang": "pl",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119174730884198762",
+              "unmention_data": {},
+              "views": {
+               "count": "38",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119174730884198762",
+          "sortIndex": "2119538792296601790"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119174353979863316"
+               ],
+               "editable_until_msecs": "1794089113000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119171073270771829",
+               "created_at": "Sat Nov 07 21:05:13 +0000 2026",
+               "display_text_range": [
+                26,
+                30
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1277677909407404033",
+                  "indices": [
+                   0,
+                   10
+                  ],
+                  "name": "matez",
+                  "screen_name": "mateziak_"
+                 },
+                 {
+                  "id_str": "2081515218513850368",
+                  "indices": [
+                   11,
+                   25
+                  ],
+                  "name": "CLUE Esports",
+                  "screen_name": "ClueEsportsHQ"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@mateziak_ @ClueEsportsHQ Gzgz",
+               "id_str": "2119174353979863316",
+               "in_reply_to_screen_name": "mateziak_",
+               "in_reply_to_status_id_str": "2119171073270771829",
+               "in_reply_to_user_id_str": "1277677909407404033",
+               "is_quote_status": false,
+               "lang": "es",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119174353979863316",
+              "unmention_data": {},
+              "views": {
+               "count": "58",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119174353979863316",
+          "sortIndex": "2119538792296601780"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119174163634295048"
+               ],
+               "editable_until_msecs": "1794089067000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119170730537685195",
+               "created_at": "Sat Nov 07 21:04:27 +0000 2026",
+               "display_text_range": [
+                24,
+                39
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1472875193727074311",
+                  "indices": [
+                   0,
+                   11
+                  ],
+                  "name": "egy kapisowski",
+                  "screen_name": "kapisowski"
+                 },
+                 {
+                  "id_str": "1777803663479566338",
+                  "indices": [
+                   12,
+                   23
+                  ],
+                  "name": "EGY Esports",
+                  "screen_name": "EGYEsports"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@kapisowski @EGYEsports Kapisiosikigzzz",
+               "id_str": "2119174163634295048",
+               "in_reply_to_screen_name": "kapisowski",
+               "in_reply_to_status_id_str": "2119170730537685195",
+               "in_reply_to_user_id_str": "1472875193727074311",
+               "is_quote_status": false,
+               "lang": "tl",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119174163634295048",
+              "unmention_data": {},
+              "views": {
+               "count": "31",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119174163634295048",
+          "sortIndex": "2119538792296601770"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119174059036684420"
+               ],
+               "editable_until_msecs": "1794089042000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119170586744361431",
+               "created_at": "Sat Nov 07 21:04:02 +0000 2026",
+               "display_text_range": [
+                23,
+                24
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1637096746705645568",
+                  "indices": [
+                   0,
+                   9
+                  ],
+                  "name": "szarik",
+                  "screen_name": "szarik17"
+                 },
+                 {
+                  "id_str": "1398769878472003584",
+                  "indices": [
+                   10,
+                   22
+                  ],
+                  "name": "Wooka Esport",
+                  "screen_name": "WookaEsport"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@szarik17 @WookaEsport W",
+               "id_str": "2119174059036684420",
+               "in_reply_to_screen_name": "szarik17",
+               "in_reply_to_status_id_str": "2119170586744361431",
+               "in_reply_to_user_id_str": "1637096746705645568",
+               "is_quote_status": false,
+               "lang": "und",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119174059036684420",
+              "unmention_data": {},
+              "views": {
+               "count": "13",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119174059036684420",
+          "sortIndex": "2119538792296601760"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119174025901396302"
+               ],
+               "editable_until_msecs": "1794089034000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119173598481137750",
+               "created_at": "Sat Nov 07 21:03:54 +0000 2026",
+               "display_text_range": [
+                11,
+                14
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1365200627232632832",
+                  "indices": [
+                   0,
+                   10
+                  ],
+                  "name": "radas",
+                  "screen_name": "radasu001"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@radasu001 Gzz",
+               "id_str": "2119174025901396302",
+               "in_reply_to_screen_name": "radasu001",
+               "in_reply_to_status_id_str": "2119173598481137750",
+               "in_reply_to_user_id_str": "1365200627232632832",
+               "is_quote_status": false,
+               "lang": "und",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119174025901396302",
+              "unmention_data": {},
+              "views": {
+               "count": "37",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119174025901396302",
+          "sortIndex": "2119538792296601750"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119168775325180363"
+               ],
+               "editable_until_msecs": "1794087782000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": true
+              },
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119168775325180363",
+               "created_at": "Sat Nov 07 20:43:02 +0000 2026",
+               "display_text_range": [
+                0,
+                35
+               ],
+               "entities": {
+                "media": [
+                 {
+                  "display_url": "pic.x.com/SSMa2adqvU",
+                  "expanded_url": "https://x.com/FishyYummy/status/2119168775325180363/photo/1",
+                  "ext_media_availability": {
+                   "status": "Available"
+                  },
+                  "features": {
+                   "large": {
+                    "faces": []
+                   },
+                   "medium": {
+                    "faces": []
+                   },
+                   "orig": {
+                    "faces": []
+                   },
+                   "small": {
+                    "faces": []
+                   }
+                  },
+                  "id_str": "2119168710350897152",
+                  "indices": [
+                   36,
+                   59
+                  ],
+                  "media_key": "3_2119168710350897152",
+                  "media_results": {
+                   "result": {
+                    "media_key": "3_2119168710350897152"
+                   }
+                  },
+                  "media_url_https": "https://pbs.twimg.com/media/HWjMtteWgAAEckO.jpg",
+                  "original_info": {
+                   "focus_rects": [
+                    {
+                     "h": 1075,
+                     "w": 1920,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 1080,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 947,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 540,
+                     "x": 66,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 1920,
+                     "x": 0,
+                     "y": 0
+                    }
+                   ],
+                   "height": 1080,
+                   "width": 1920
+                  },
+                  "sizes": {
+                   "large": {
+                    "h": 1080,
+                    "resize": "fit",
+                    "w": 1920
+                   },
+                   "medium": {
+                    "h": 675,
+                    "resize": "fit",
+                    "w": 1200
+                   },
+                   "small": {
+                    "h": 383,
+                    "resize": "fit",
+                    "w": 680
+                   },
+                   "thumb": {
+                    "h": 150,
+                    "resize": "crop",
+                    "w": 150
+                   }
+                  },
+                  "type": "photo",
+                  "url": "https://t.co/SSMa2adqvU"
+                 }
+                ],
+                "user_mentions": [
+                 {
+                  "id_str": "1937543612746633216",
+                  "indices": [
+                   26,
+                   35
+                  ],
+                  "name": "TeamQuax",
+                  "screen_name": "TeamQuax"
+                 }
+                ]
+               },
+               "extended_entities": {
+                "media": [
+                 {
+                  "display_url": "pic.x.com/SSMa2adqvU",
+                  "expanded_url": "https://x.com/FishyYummy/status/2119168775325180363/photo/1",
+                  "ext_media_availability": {
+                   "status": "Available"
+                  },
+                  "features": {
+                   "large": {
+                    "faces": []
+                   },
+                   "medium": {
+                    "faces": []
+                   },
+                   "orig": {
+                    "faces": []
+                   },
+                   "small": {
+                    "faces": []
+                   }
+                  },
+                  "id_str": "2119168710350897152",
+                  "indices": [
+                   36,
+                   59
+                  ],
+                  "media_key": "3_2119168710350897152",
+                  "media_results": {
+                   "result": {
+                    "media_key": "3_2119168710350897152"
+                   }
+                  },
+                  "media_url_https": "https://pbs.twimg.com/media/HWjMtteWgAAEckO.jpg",
+                  "original_info": {
+                   "focus_rects": [
+                    {
+                     "h": 1075,
+                     "w": 1920,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 1080,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 947,
+                     "x": 0,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 540,
+                     "x": 66,
+                     "y": 0
+                    },
+                    {
+                     "h": 1080,
+                     "w": 1920,
+                     "x": 0,
+                     "y": 0
+                    }
+                   ],
+                   "height": 1080,
+                   "width": 1920
+                  },
+                  "sizes": {
+                   "large": {
+                    "h": 1080,
+                    "resize": "fit",
+                    "w": 1920
+                   },
+                   "medium": {
+                    "h": 675,
+                    "resize": "fit",
+                    "w": 1200
+                   },
+                   "small": {
+                    "h": 383,
+                    "resize": "fit",
+                    "w": 680
+                   },
+                   "thumb": {
+                    "h": 150,
+                    "resize": "crop",
+                    "w": 150
+                   }
+                  },
+                  "type": "photo",
+                  "url": "https://t.co/SSMa2adqvU"
+                 }
+                ]
+               },
+               "favorite_count": 36,
+               "favorited": false,
+               "full_text": "qualed reload hardest cup @TeamQuax https://t.co/SSMa2adqvU",
+               "id_str": "2119168775325180363",
+               "is_quote_status": false,
+               "lang": "en",
+               "possibly_sensitive": false,
+               "possibly_sensitive_editable": true,
+               "quote_count": 0,
+               "reply_count": 15,
+               "retweet_count": 2,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119168775325180363",
+              "unmention_data": {},
+              "views": {
+               "count": "705",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119168775325180363",
+          "sortIndex": "2119538792296601740"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 18678
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2061196101802196994/qK26jj3W_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1538963670633525253/1792312003"
+                 },
+                 "core": {
+                  "created_at": "Mon Jun 20 19:15:14 +0000 2022",
+                  "name": "Quax Kubuś",
+                  "screen_name": "Kubl_Mgmt"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTM4OTYzNjcwNjMzNTI1MjUz",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Poland"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2083583738990968859"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Creator",
+                  "rest_id": "1591600495784857605"
+                 },
+                 "profile_bio": {
+                  "description": "Founder @TalentForgeEU | GM @TeamQuax | Building brands, managing talent & creating partnerships\n\nBusiness Inquiries: kubi.talentforge@vp.pl",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "linktr.ee/kubl_mgmt",
+                      "expanded_url": "https://linktr.ee/kubl_mgmt",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/fHNsIFpaga"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 2028,
+                  "following": 602
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1538963670633525253",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 576,
+                  "tweets": 13042
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/fHNsIFpaga"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119142434680504533"
+               ],
+               "editable_until_msecs": "1794081502000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119138465535152632",
+               "created_at": "Sat Nov 07 18:58:22 +0000 2026",
+               "display_text_range": [
+                20,
+                24
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1937543612746633216",
+                  "indices": [
+                   0,
+                   9
+                  ],
+                  "name": "TeamQuax",
+                  "screen_name": "TeamQuax"
+                 },
+                 {
+                  "id_str": "1431564178142154753",
+                  "indices": [
+                   10,
+                   19
+                  ],
+                  "name": "Kiełba",
+                  "screen_name": "Kielbafn"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@TeamQuax @Kielbafn Goat",
+               "id_str": "2119142434680504533",
+               "in_reply_to_screen_name": "TeamQuax",
+               "in_reply_to_status_id_str": "2119138465535152632",
+               "in_reply_to_user_id_str": "1937543612746633216",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1538963670633525253"
+              },
+              "rest_id": "2119142434680504533",
+              "source": "<a href=\"https://mobile.twitter.com\" rel=\"nofollow\">Twitter Web App</a>",
+              "unmention_data": {},
+              "views": {
+               "count": "28",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119142434680504533",
+          "sortIndex": "2119538792296601730"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 18678
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2061196101802196994/qK26jj3W_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1538963670633525253/1792312003"
+                 },
+                 "core": {
+                  "created_at": "Mon Jun 20 19:15:14 +0000 2022",
+                  "name": "Quax Kubuś",
+                  "screen_name": "Kubl_Mgmt"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTM4OTYzNjcwNjMzNTI1MjUz",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Poland"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2083583738990968859"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Creator",
+                  "rest_id": "1591600495784857605"
+                 },
+                 "profile_bio": {
+                  "description": "Founder @TalentForgeEU | GM @TeamQuax | Building brands, managing talent & creating partnerships\n\nBusiness Inquiries: kubi.talentforge@vp.pl",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "linktr.ee/kubl_mgmt",
+                      "expanded_url": "https://linktr.ee/kubl_mgmt",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/fHNsIFpaga"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 2028,
+                  "following": 602
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1538963670633525253",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 576,
+                  "tweets": 13042
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/fHNsIFpaga"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119137449465327929"
+               ],
+               "editable_until_msecs": "1794080314000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "1875595404244611558",
+               "created_at": "Sat Nov 07 18:38:34 +0000 2026",
+               "display_text_range": [
+                20,
+                31
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1749488354276564992",
+                  "indices": [
+                   0,
+                   9
+                  ],
+                  "name": "errie",
+                  "screen_name": "errieMNG"
+                 },
+                 {
+                  "id_str": "1767183359606738945",
+                  "indices": [
+                   10,
+                   19
+                  ],
+                  "name": "Pawix",
+                  "screen_name": "pawixmng"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@errieMNG @pawixmng można można",
+               "id_str": "2119137449465327929",
+               "in_reply_to_screen_name": "errieMNG",
+               "in_reply_to_status_id_str": "2119136128750047390",
+               "in_reply_to_user_id_str": "1749488354276564992",
+               "is_quote_status": false,
+               "lang": "pl",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1538963670633525253"
+              },
+              "rest_id": "2119137449465327929",
+              "unmention_data": {},
+              "views": {
+               "count": "30",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119137449465327929",
+          "sortIndex": "2119538792296601720"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 2400
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2083587760581963776/q_z9u3QS_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1555464952789467136/1787950010"
+                 },
+                 "core": {
+                  "created_at": "Fri Aug 05 08:05:33 +0000 2022",
+                  "name": "QUAX YUMMY",
+                  "screen_name": "FishyYummy"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTU1NDY0OTUyNzg5NDY3MTM2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": ""
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "🇵🇱 1k$ \ncontact : @smerfmng @MichxshMNG\nplaying for : @Teamquax",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 552,
+                  "following": 159
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1555464952789467136",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 145,
+                  "tweets": 1590
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119132571703693361"
+               ],
+               "editable_until_msecs": "1794079151000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119119129038999585",
+               "created_at": "Sat Nov 07 18:19:11 +0000 2026",
+               "display_text_range": [
+                30,
+                35
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1365200627232632832",
+                  "indices": [
+                   0,
+                   10
+                  ],
+                  "name": "radas",
+                  "screen_name": "radasu001"
+                 },
+                 {
+                  "id_str": "1431564178142154753",
+                  "indices": [
+                   11,
+                   20
+                  ],
+                  "name": "Kiełba",
+                  "screen_name": "Kielbafn"
+                 },
+                 {
+                  "id_str": "1264265448809529345",
+                  "indices": [
+                   21,
+                   29
+                  ],
+                  "name": "Gobaw",
+                  "screen_name": "GobawFN"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@radasu001 @Kielbafn @GobawFN shesh",
+               "id_str": "2119132571703693361",
+               "in_reply_to_screen_name": "radasu001",
+               "in_reply_to_status_id_str": "2119119129038999585",
+               "in_reply_to_user_id_str": "1365200627232632832",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1555464952789467136"
+              },
+              "rest_id": "2119132571703693361",
+              "unmention_data": {},
+              "views": {
+               "count": "47",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119132571703693361",
+          "sortIndex": "2119538792296601710"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 22623
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1669796635411349505/hwI31BrI_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1039163381033394177/1703652174"
+                 },
+                 "core": {
+                  "created_at": "Mon Sep 10 14:47:11 +0000 2018",
+                  "name": "Gavin “Quax” Hung 🔜 NYC",
+                  "screen_name": "QuaxCasts"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxMDM5MTYzMzgxMDMzMzk0MTc3",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Minnesota "
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2018899118312292785"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Business",
+                  "rest_id": "1706417428865990973"
+                 },
+                 "profile_bio": {
+                  "description": "Color Caster For @LPL_english| If You've Seen Me, It's Probably In A Suit lol| | Co-Host of @TheSaltMinePod| hungx020@gmail.com",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 518,
+                  "following": 594
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1039163381033394177",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 1040,
+                  "tweets": 5373
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119126202480984260"
+               ],
+               "editable_until_msecs": "1794077632000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119114534895894686",
+               "created_at": "Sat Nov 07 17:53:52 +0000 2026",
+               "display_text_range": [
+                10,
+                64
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "715175617",
+                  "indices": [
+                   0,
+                   9
+                  ],
+                  "name": "boc",
+                  "screen_name": "BoccChoy"
+                 }
+                ]
+               },
+               "favorite_count": 5,
+               "favorited": false,
+               "full_text": "@BoccChoy Holy shit I’m gonna be able to meet a REAL BALD PERSON",
+               "id_str": "2119126202480984260",
+               "in_reply_to_screen_name": "BoccChoy",
+               "in_reply_to_status_id_str": "2119114534895894686",
+               "in_reply_to_user_id_str": "715175617",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 1,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1039163381033394177"
+              },
+              "rest_id": "2119126202480984260",
+              "unmention_data": {},
+              "views": {
+               "count": "115",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119126202480984260",
+          "sortIndex": "2119538792296601700"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 18678
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2061196101802196994/qK26jj3W_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1538963670633525253/1792312003"
+                 },
+                 "core": {
+                  "created_at": "Mon Jun 20 19:15:14 +0000 2022",
+                  "name": "Quax Kubuś",
+                  "screen_name": "Kubl_Mgmt"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTM4OTYzNjcwNjMzNTI1MjUz",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Poland"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2083583738990968859"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Creator",
+                  "rest_id": "1591600495784857605"
+                 },
+                 "profile_bio": {
+                  "description": "Founder @TalentForgeEU | GM @TeamQuax | Building brands, managing talent & creating partnerships\n\nBusiness Inquiries: kubi.talentforge@vp.pl",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "linktr.ee/kubl_mgmt",
+                      "expanded_url": "https://linktr.ee/kubl_mgmt",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/fHNsIFpaga"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 2028,
+                  "following": 602
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1538963670633525253",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 576,
+                  "tweets": 13042
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/fHNsIFpaga"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119119503283941585"
+               ],
+               "editable_until_msecs": "1794076035000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119119164132761695",
+               "created_at": "Sat Nov 07 17:27:15 +0000 2026",
+               "display_text_range": [
+                39,
+                67
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1640442359904083988",
+                  "indices": [
+                   0,
+                   9
+                  ],
+                  "name": "prism",
+                  "screen_name": "prismfnr"
+                 },
+                 {
+                  "id_str": "1420768594275807244",
+                  "indices": [
+                   10,
+                   19
+                  ],
+                  "name": "Auvahalo",
+                  "screen_name": "auvahalo"
+                 },
+                 {
+                  "id_str": "1466454788275679237",
+                  "indices": [
+                   20,
+                   30
+                  ],
+                  "name": "ghxsty",
+                  "screen_name": "ghxstyahh"
+                 },
+                 {
+                  "id_str": "1980241386717712384",
+                  "indices": [
+                   31,
+                   38
+                  ],
+                  "name": "XP42 Fortnite",
+                  "screen_name": "XP42FN"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@prismfnr @auvahalo @ghxstyahh @XP42FN what i can say more the goat",
+               "id_str": "2119119503283941585",
+               "in_reply_to_screen_name": "prismfnr",
+               "in_reply_to_status_id_str": "2119119164132761695",
+               "in_reply_to_user_id_str": "1640442359904083988",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1538963670633525253"
+              },
+              "rest_id": "2119119503283941585",
+              "unmention_data": {},
+              "views": {
+               "count": "106",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119119503283941585",
+          "sortIndex": "2119538792296601690"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 18678
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2061196101802196994/qK26jj3W_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1538963670633525253/1792312003"
+                 },
+                 "core": {
+                  "created_at": "Mon Jun 20 19:15:14 +0000 2022",
+                  "name": "Quax Kubuś",
+                  "screen_name": "Kubl_Mgmt"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTM4OTYzNjcwNjMzNTI1MjUz",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Poland"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2083583738990968859"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Creator",
+                  "rest_id": "1591600495784857605"
+                 },
+                 "profile_bio": {
+                  "description": "Founder @TalentForgeEU | GM @TeamQuax | Building brands, managing talent & creating partnerships\n\nBusiness Inquiries: kubi.talentforge@vp.pl",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "linktr.ee/kubl_mgmt",
+                      "expanded_url": "https://linktr.ee/kubl_mgmt",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/fHNsIFpaga"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 2028,
+                  "following": 602
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1538963670633525253",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 576,
+                  "tweets": 13042
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/fHNsIFpaga"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119115412340146495"
+               ],
+               "editable_until_msecs": "1794075060000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2118823205695524889",
+               "created_at": "Sat Nov 07 17:11:00 +0000 2026",
+               "display_text_range": [
+                10,
+                12
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1749488354276564992",
+                  "indices": [
+                   0,
+                   9
+                  ],
+                  "name": "errie",
+                  "screen_name": "errieMNG"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@errieMNG fr",
+               "id_str": "2119115412340146495",
+               "in_reply_to_screen_name": "errieMNG",
+               "in_reply_to_status_id_str": "2118823205695524889",
+               "in_reply_to_user_id_str": "1749488354276564992",
+               "is_quote_status": false,
+               "lang": "und",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1538963670633525253"
+              },
+              "rest_id": "2119115412340146495",
+              "unmention_data": {},
+              "views": {
+               "count": "51",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119115412340146495",
+          "sortIndex": "2119538792296601680"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 63370
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1613125744317861888/S-Noqjm4_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": ""
+                 },
+                 "core": {
+                  "created_at": "Tue Nov 30 14:20:39 +0000 2021",
+                  "name": "Quax",
+                  "screen_name": "hatcher_aidobe"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNDY1Njg3MTc0NTQ5MjE3Mjg2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "( ᐛ )"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "第5人格とブルアカを少々やっています",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "ja",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 10,
+                  "following": 298
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1465687174549217286",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 4,
+                  "tweets": 959
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119086877521453567"
+               ],
+               "editable_until_msecs": "1794068256000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": true,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119068970972238294",
+               "created_at": "Sat Nov 07 15:17:36 +0000 2026",
+               "display_text_range": [
+                8,
+                28
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1470685152678641664",
+                  "indices": [
+                   0,
+                   7
+                  ],
+                  "name": "中遊橋",
+                  "screen_name": "6izonb"
+                 }
+                ]
+               },
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "@6izonb 強いていえば逆ギレしながらしてるのは好き",
+               "id_str": "2119086877521453567",
+               "in_reply_to_screen_name": "6izonb",
+               "in_reply_to_status_id_str": "2119071943035158849",
+               "in_reply_to_user_id_str": "1470685152678641664",
+               "is_quote_status": false,
+               "lang": "ja",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1465687174549217286"
+              },
+              "rest_id": "2119086877521453567",
+              "unmention_data": {},
+              "views": {
+               "count": "9",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119086877521453567",
+          "sortIndex": "2119538792296601670"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 63370
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/1613125744317861888/S-Noqjm4_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": ""
+                 },
+                 "core": {
+                  "created_at": "Tue Nov 30 14:20:39 +0000 2021",
+                  "name": "Quax",
+                  "screen_name": "hatcher_aidobe"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNDY1Njg3MTc0NTQ5MjE3Mjg2",
+                 "is_blue_verified": false,
+                 "location": {
+                  "location": "( ᐛ )"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {},
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "第5人格とブルアカを少々やっています",
+                  "entities": {
+                   "description": {}
+                  }
+                 },
+                 "profile_description_language": "ja",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 10,
+                  "following": 298
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1465687174549217286",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 4,
+                  "tweets": 959
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": ""
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119068970972238294"
+               ],
+               "editable_until_msecs": "1794063987000",
+               "edits_remaining": "5",
+               "is_edit_eligible": true
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": true,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119068970972238294",
+               "created_at": "Sat Nov 07 14:06:27 +0000 2026",
+               "display_text_range": [
+                0,
+                23
+               ],
+               "entities": {},
+               "favorite_count": 0,
+               "favorited": false,
+               "full_text": "わかるような分からないような\nそんな重視しない",
+               "id_str": "2119068970972238294",
+               "is_quote_status": false,
+               "lang": "ja",
+               "quote_count": 0,
+               "reply_count": 1,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1465687174549217286"
+              },
+              "rest_id": "2119068970972238294",
+              "unmention_data": {},
+              "views": {
+               "count": "19",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119068970972238294",
+          "sortIndex": "2119538792296601660"
+         },
+         {
+          "content": {
+           "__typename": "TimelineTimelineItem",
+           "clientEventInfo": {
+            "component": "latest_nightowl_recency",
+            "details": {
+             "timelinesDetails": {
+              "controllerData": "DAACDAAFDAABDAABDAABCgABAAAAEkAAAAAAAAwAAgoAAQAAAAAAAAABCgACzbt+GdBv3YsLAAMAAAAEcXVheAoABUZfSO98FvWGCAAGAAAAAQoAB3oCWfw31ROiCgAIAAABob0CQewAAAAAAA=="
+             }
+            },
+            "element": "tweet"
+           },
+           "entryType": "TimelineTimelineItem",
+           "itemContent": {
+            "__typename": "TimelineTweet",
+            "itemType": "TimelineTweet",
+            "tweetDisplayType": "Tweet",
+            "tweet_results": {
+             "result": {
+              "__typename": "Tweet",
+              "cashtag_attachments": [],
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "action_counts": {
+                  "favorites_count": 18678
+                 },
+                 "affiliates_highlighted_label": {},
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/2061196101802196994/qK26jj3W_normal.jpg"
+                 },
+                 "banner": {
+                  "image_url": "https://pbs.twimg.com/profile_banners/1538963670633525253/1792312003"
+                 },
+                 "core": {
+                  "created_at": "Mon Jun 20 19:15:14 +0000 2022",
+                  "name": "Quax Kubuś",
+                  "screen_name": "Kubl_Mgmt"
+                 },
+                 "follow_request_sent": false,
+                 "has_graduated_access": true,
+                 "id": "VXNlcjoxNTM4OTYzNjcwNjMzNTI1MjUz",
+                 "is_blue_verified": true,
+                 "location": {
+                  "location": "Poland"
+                 },
+                 "media_permissions": {
+                  "can_media_tag": true
+                 },
+                 "notifications_settings": {
+                  "notifications_enabled": false
+                 },
+                 "parody_commentary_fan_label": "None",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "2083583738990968859"
+                  ]
+                 },
+                 "possibly_sensitive": false,
+                 "privacy": {
+                  "protected": false
+                 },
+                 "professional": {
+                  "category": [],
+                  "professional_type": "Creator",
+                  "rest_id": "1591600495784857605"
+                 },
+                 "profile_bio": {
+                  "description": "Founder @TalentForgeEU | GM @TeamQuax | Building brands, managing talent & creating partnerships\n\nBusiness Inquiries: kubi.talentforge@vp.pl",
+                  "entities": {
+                   "description": {},
+                   "url": {
+                    "urls": [
+                     {
+                      "display_url": "linktr.ee/kubl_mgmt",
+                      "expanded_url": "https://linktr.ee/kubl_mgmt",
+                      "indices": [
+                       0,
+                       23
+                      ],
+                      "url": "https://t.co/fHNsIFpaga"
+                     }
+                    ]
+                   }
+                  }
+                 },
+                 "profile_description_language": "en",
+                 "profile_image_shape": "Circle",
+                 "profile_metadata": {
+                  "profile_interstitial_type": ""
+                 },
+                 "profile_translation": {
+                  "translator_type": "none"
+                 },
+                 "relationship_counts": {
+                  "followers": 2028,
+                  "following": 602
+                 },
+                 "relationship_perspectives": {
+                  "blocked_by": false,
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": false,
+                  "live_following": false,
+                  "muting": false
+                 },
+                 "rest_id": "1538963670633525253",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "media_tweets": 576,
+                  "tweets": 13042
+                 },
+                 "verification": {
+                  "verified": false
+                 },
+                 "website": {
+                  "url": "https://t.co/fHNsIFpaga"
+                 }
+                }
+               }
+              },
+              "edit_control": {
+               "edit_tweet_ids": [
+                "2119044428061098059"
+               ],
+               "editable_until_msecs": "1794058136000",
+               "edits_remaining": "5",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "is_translatable": false,
+              "legacy": {
+               "bookmark_count": 0,
+               "bookmarked": false,
+               "conversation_id_str": "2119040142648246464",
+               "created_at": "Sat Nov 07 12:28:56 +0000 2026",
+               "display_text_range": [
+                23,
+                29
+               ],
+               "entities": {
+                "user_mentions": [
+                 {
+                  "id_str": "1774914374299222016",
+                  "indices": [
+                   0,
+                   13
+                  ],
+                  "name": "Goalkiker",
+                  "screen_name": "Goalkikermng"
+                 },
+                 {
+                  "id_str": "1192914995195105282",
+                  "indices": [
+                   14,
+                   22
+                  ],
+                  "name": "1P wheat",
+                  "screen_name": "28wheat"
+                 }
+                ]
+               },
+               "favorite_count": 1,
+               "favorited": false,
+               "full_text": "@Goalkikermng @28wheat Nice g",
+               "id_str": "2119044428061098059",
+               "in_reply_to_screen_name": "Goalkikermng",
+               "in_reply_to_status_id_str": "2119040142648246464",
+               "in_reply_to_user_id_str": "1774914374299222016",
+               "is_quote_status": false,
+               "lang": "en",
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0,
+               "retweeted": false,
+               "user_id_str": "1538963670633525253"
+              },
+              "rest_id": "2119044428061098059",
+              "unmention_data": {},
+              "views": {
+               "count": "69",
+               "state": "EnabledWithCount"
+              }
+             }
+            }
+           }
+          },
+          "entryId": "tweet-2119044428061098059",
+          "sortIndex": "2119538792296601650"
+         }
+        ],
+        "type": "TimelineAddEntries"
+       },
+       {
+        "entry": {
+         "content": {
+          "__typename": "TimelineTimelineCursor",
+          "cursorType": "Top",
+          "entryType": "TimelineTimelineCursor",
+          "value": "DAADDAABCgABHWocW6IbEN4KAAIdaFuuHdpASwAIAAIAAAABCAADAAAAAAgABAAAAAEKAAUdah1NQoAnEAoABh1qHU1Cf7HgCwAHAAAByEVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFDZ2RhZ1ZCd05xQmhCMXBCRUNFbGlGdEhXaWY5ZTNYY05FZGFoZUkyNWN3aGgxcUR2aVVGZ0RaSFdvSGxvYWJRZU1kYUlKSnB0dWgveDFxR09GR1dsRmxIV24rQ25QWE1SY2RhUUVtWWRiQW1SMW80NmJDVjlINEhXbmkxNDBYRVhJZGFGdXVIZHBBU3gxcUZrY0VHOUZNSFdpMDBRK1dnTlVkYU5HTWR4WlJUaDFxQUJxTm1zQUJIV250dFlvWFVWc2RhTkl3bTFZeGFoMXFBa2VmbW9ETkhXalpHWm1YRUQwZGFOSFkyaFp4RkIxb25EMXVsd0UvSFdvRUZ6Y2JvQ01kYWh4S0c1ZlE0UjFxRDZQUUY3SFpIV24rRTVwYWtUVWRhTEJJV1p1eE9SMXA3U3h3MXBIeUhXbi9icmVhb0gwZGFNekYrRnRoeXgxbzQyb2UxakFZSFdueE4wRlhJTWNkYWQ4Q3I1b3dZQjFvY2dCMVdsSFdIV2ltRGJVYUFNUWRhS3ZZcUZ2UU1SMXFIRnVpR3hEZUhXalJySWlia1FnZGFOR1VMaHF3aEE9PQAA"
+         },
+         "entryId": "cursor-top-9223372036854775807",
+         "sortIndex": "9223372036854775807"
+        },
+        "entry_id_to_replace": "cursor-top-9223372036854775807",
+        "type": "TimelineReplaceEntry"
+       },
+       {
+        "entry": {
+         "content": {
+          "__typename": "TimelineTimelineCursor",
+          "cursorType": "Bottom",
+          "entryType": "TimelineTimelineCursor",
+          "value": "DAADDAABCgABHWocW6IbEN4KAAIdaFuuHdpASwAIAAIAAAACCAADAAAAAAgABAAAAAEKAAUdah1NQoAnEAoABh1qHU1Cf7HgCwAHAAAByEVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFDZ2RhZ1ZCd05xQmhCMXBCRUNFbGlGdEhXaWY5ZTNYY05FZGFoZUkyNWN3aGgxcUR2aVVGZ0RaSFdvSGxvYWJRZU1kYUlKSnB0dWgveDFxR09GR1dsRmxIV24rQ25QWE1SY2RhUUVtWWRiQW1SMW80NmJDVjlINEhXbmkxNDBYRVhJZGFGdXVIZHBBU3gxcUZrY0VHOUZNSFdpMDBRK1dnTlVkYU5HTWR4WlJUaDFxQUJxTm1zQUJIV250dFlvWFVWc2RhTkl3bTFZeGFoMXFBa2VmbW9ETkhXalpHWm1YRUQwZGFOSFkyaFp4RkIxb25EMXVsd0UvSFdvRUZ6Y2JvQ01kYWh4S0c1ZlE0UjFxRDZQUUY3SFpIV24rRTVwYWtUVWRhTEJJV1p1eE9SMXA3U3h3MXBIeUhXbi9icmVhb0gwZGFNekYrRnRoeXgxbzQyb2UxakFZSFdueE4wRlhJTWNkYWQ4Q3I1b3dZQjFvY2dCMVdsSFdIV2ltRGJVYUFNUWRhS3ZZcUZ2UU1SMXFIRnVpR3hEZUhXalJySWlia1FnZGFOR1VMaHF3aEE9PQAA"
+         },
+         "entryId": "cursor-bottom-0",
+         "sortIndex": "0"
+        },
+        "entry_id_to_replace": "cursor-bottom-0",
+        "type": "TimelineReplaceEntry"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

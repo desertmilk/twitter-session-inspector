@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quax/group/group_model.dart';
 import 'package:quax/user.dart';
 import 'package:intl/intl.dart';
+import 'package:quax/community/community.dart';
+import 'package:quax/lists/x_list.dart';
 
-final DateFormat sqliteDateFormat = DateFormat('yyyy-MM-dd hh:mm:ss');
+final DateFormat sqliteDateFormat = DateFormat('yyyy-MM-dd HH:mm:ss', 'en_US');
 
 mixin ToMappable {
   Map<String, dynamic> toMap();
@@ -14,15 +16,21 @@ class SavedTweet with ToMappable {
   final String? user;
   final String? content;
   final String? folderId;
+  final DateTime? savedAt;
 
-  SavedTweet({required this.id, required this.user, required this.content, this.folderId});
+  SavedTweet({required this.id, required this.user, required this.content, this.folderId, this.savedAt});
 
   factory SavedTweet.fromMap(Map<String, Object?> map) {
     return SavedTweet(
         id: map['id'] as String,
         user: map['user_id'] as String?,
         content: map['content'] as String?,
-        folderId: map['folder_id'] as String?);
+        folderId: map['folder_id'] as String?,
+        savedAt: switch (map['saved_at']) {
+          // SQLite's CURRENT_TIMESTAMP is in UTC
+          String savedAt => sqliteDateFormat.tryParseUtc(savedAt),
+          _ => null,
+        });
   }
 
   // `folderId` is nullable and null is meaningful ("unfiled"), so the sentinel lets
@@ -34,12 +42,20 @@ class SavedTweet with ToMappable {
         id: id ?? this.id,
         user: user ?? this.user,
         content: content ?? this.content,
-        folderId: identical(folderId, _unset) ? this.folderId : folderId as String?);
+        folderId: identical(folderId, _unset) ? this.folderId : folderId as String?,
+        savedAt: savedAt);
   }
 
   @override
   Map<String, dynamic> toMap() {
-    return {'id': id, 'content': content, 'user_id': user, 'folder_id': folderId};
+    final savedAt = this.savedAt;
+    return {
+      'id': id,
+      'content': content,
+      'user_id': user,
+      'folder_id': folderId,
+      if (savedAt != null) 'saved_at': sqliteDateFormat.format(savedAt.toUtc()),
+    };
   }
 }
 
@@ -88,7 +104,7 @@ class SavedTweetFolder with ToMappable {
   }
 }
 
-abstract class Subscription with ToMappable {
+sealed class Subscription with ToMappable {
   final String id;
   final String screenName;
   final String name;
@@ -108,7 +124,67 @@ abstract class Subscription with ToMappable {
       });
 }
 
-class SearchSubscription extends Subscription {
+/// An account or a saved search. X finds its posts with a search.
+sealed class SearchableSubscription extends Subscription {
+  SearchableSubscription(
+      {required super.id,
+      required super.screenName,
+      required super.name,
+      required super.profileImageUrlHttps,
+      required super.verified,
+      required super.createdAt,
+      required super.inFeed});
+
+  /// How X looks this subscription up in a search query.
+  String get searchTerm;
+}
+
+/// A subscription stored and shown with a name and a banner, such as a community.
+sealed class BannerSubscription extends Subscription {
+  final String? bannerUrl;
+
+  BannerSubscription({required super.id, required super.name, required this.bannerUrl, required super.createdAt})
+      : super(screenName: name, verified: false, profileImageUrlHttps: bannerUrl, inFeed: true);
+
+  BannerSubscription.fromMap(Map<String, Object?> map)
+      : this(
+            id: map['id'] as String,
+            name: map['name'] as String,
+            bannerUrl: map['banner_url'] as String?,
+            createdAt: DateTime.parse(map['created_at'] as String));
+
+  // Two kinds of subscription can have the same id
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || other is BannerSubscription && runtimeType == other.runtimeType && id == other.id;
+
+  @override
+  int get hashCode => id.hashCode;
+
+  @override
+  Map<String, dynamic> toMap() =>
+      {'id': id, 'name': name, 'banner_url': bannerUrl, 'created_at': sqliteDateFormat.format(createdAt)};
+}
+
+class CommunitySubscription extends BannerSubscription {
+  CommunitySubscription({required super.id, required super.name, required super.bannerUrl, required super.createdAt});
+
+  factory CommunitySubscription.fromCommunity(Community community) => CommunitySubscription(
+      id: community.id, name: community.name, bannerUrl: community.bannerUrl, createdAt: DateTime.now());
+
+  CommunitySubscription.fromMap(super.map) : super.fromMap();
+}
+
+class ListSubscription extends BannerSubscription {
+  ListSubscription({required super.id, required super.name, required super.bannerUrl, required super.createdAt});
+
+  factory ListSubscription.fromList(XList list) =>
+      ListSubscription(id: list.id, name: list.name, bannerUrl: list.bannerUrl, createdAt: DateTime.now());
+
+  ListSubscription.fromMap(super.map) : super.fromMap();
+}
+
+class SearchSubscription extends SearchableSubscription {
   SearchSubscription({required super.id, required super.createdAt})
       : super(name: id, screenName: id, verified: false, profileImageUrlHttps: null, inFeed: true);
 
@@ -124,13 +200,16 @@ class SearchSubscription extends Subscription {
   int get hashCode => id.hashCode;
 
   @override
+  String get searchTerm => '($id)';
+
+  @override
   Map<String, dynamic> toMap() {
     // TODO: Created at date format
     return {'id': id, 'created_at': sqliteDateFormat.format(createdAt)};
   }
 }
 
-class UserSubscription extends Subscription {
+class UserSubscription extends SearchableSubscription {
   UserSubscription(
       {required super.id,
       required super.screenName,
@@ -163,10 +242,22 @@ class UserSubscription extends Subscription {
         screenName: user.screenName!,
         name: user.name!,
         profileImageUrlHttps: user.profileImageUrlHttps,
-        verified: user.verified!,
-        createdAt: user.createdAt!,
+        verified: user.verified ?? false,
+        // Some lists, like the members of a community, send no account creation date
+        createdAt: user.createdAt ?? DateTime.now(),
         inFeed: true
     );
+  }
+
+  UserSubscription copyWith({String? name, String? profileImageUrlHttps}) {
+    return UserSubscription(
+        id: id,
+        screenName: screenName,
+        name: name ?? this.name,
+        profileImageUrlHttps: profileImageUrlHttps ?? this.profileImageUrlHttps,
+        verified: verified,
+        createdAt: createdAt,
+        inFeed: inFeed);
   }
 
   @override
@@ -175,6 +266,9 @@ class UserSubscription extends Subscription {
 
   @override
   int get hashCode => id.hashCode;
+
+  @override
+  String get searchTerm => 'from:$screenName';
 
   @override
   Map<String, dynamic> toMap() {
@@ -245,8 +339,10 @@ class SubscriptionGroupGet {
   final String name;
   final String icon;
   final List<Subscription> subscriptions;
+  final Set<String> groupMemberIds;
   bool includeReplies;
   bool includeRetweets;
+  bool includeGroupMembers;
 
   SubscriptionGroupGet(
       {required this.id,
@@ -254,33 +350,34 @@ class SubscriptionGroupGet {
       required this.icon,
       required this.subscriptions,
       required this.includeReplies,
-      required this.includeRetweets});
-}
+      required this.includeRetweets,
+      this.includeGroupMembers = true,
+      this.groupMemberIds = const {}});
 
-class SubscriptionGroupEdit {
-  final String? id;
-  String name;
-  String icon;
-  Color? color;
-  Set<String> members;
+  bool get isMainFeed => id == '-1';
 
-  SubscriptionGroupEdit(
-      {required this.id, required this.name, required this.icon, required this.color, required this.members});
+  Iterable<Subscription> get feedSubscriptions => isMainFeed
+      ? subscriptions.where((s) => s.inFeed && (includeGroupMembers || !groupMemberIds.contains(s.id)))
+      : subscriptions;
 }
 
 class SubscriptionGroupMember with ToMappable {
   final String group;
   final String profile;
 
-  SubscriptionGroupMember({required this.group, required this.profile});
+  /// The name of the kind of subscription, empty in the backups of older versions.
+  final String kind;
 
-  factory SubscriptionGroupMember.fromMap(Map<String, Object?> json) {
-    return SubscriptionGroupMember(group: json['group_id'] as String, profile: json['profile_id'] as String);
-  }
+  SubscriptionGroupMember({required this.group, required this.profile, required this.kind});
+
+  factory SubscriptionGroupMember.fromMap(Map<String, Object?> json) => SubscriptionGroupMember(
+      group: json['group_id'] as String, profile: json['profile_id'] as String, kind: json['kind'] as String? ?? '');
+
+  SubscriptionGroupMember withKind(String kind) => SubscriptionGroupMember(group: group, profile: profile, kind: kind);
 
   @override
   Map<String, dynamic> toMap() {
-    return {'group_id': group, 'profile_id': profile};
+    return {'group_id': group, 'profile_id': profile, 'kind': kind};
   }
 }
 
@@ -288,28 +385,14 @@ class Account with ToMappable {
   final String id;
   final dynamic authHeader;
   final String? screenName;
-  final DateTime? lastNotFoundAt;
-  final int consecutiveNotFound;
 
-  Account(
-      {required this.id,
-      required this.authHeader,
-      required this.screenName,
-      this.lastNotFoundAt,
-      this.consecutiveNotFound = 0});
-
-  static DateTime? _date(Object? value) => value == null ? null : DateTime.parse(value as String);
-
-  /// No flag set, so a successful response needs no database write (hot-path guard).
-  bool get isClean => consecutiveNotFound == 0 && lastNotFoundAt == null;
+  Account({required this.id, required this.authHeader, required this.screenName});
 
   factory Account.fromMap(Map<String, Object?> map) {
     return Account(
         id: map['id'] as String,
         authHeader: map['auth_header'],
-        screenName: map['screen_name'] as String?,
-        lastNotFoundAt: _date(map['last_not_found_at']),
-        consecutiveNotFound: (map['consecutive_not_found'] as int?) ?? 0);
+        screenName: map['screen_name'] as String?);
   }
 
   @override
@@ -321,12 +404,6 @@ class Account with ToMappable {
 
   @override
   Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'auth_header': authHeader,
-      'screen_name': screenName,
-      'last_not_found_at': lastNotFoundAt?.toIso8601String(),
-      'consecutive_not_found': consecutiveNotFound
-    };
+    return {'id': id, 'auth_header': authHeader, 'screen_name': screenName};
   }
 }

@@ -1,10 +1,12 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
+import 'package:quax/group/feed_scroll_controller.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/ui/back_interceptors.dart';
 import 'package:quax/generated/l10n.dart';
 import 'package:quax/group/group_screen.dart';
 import 'package:quax/home/_feed.dart';
@@ -29,7 +31,7 @@ class NavigationPage {
 
 final List<NavigationPage> defaultHomePages = [
   NavigationPage('feed', (c) => L10n.of(c).home, const Icon(Icons.home_outlined), const Icon(Icons.home)),
-  NavigationPage('subscriptions', (c) => L10n.of(c).subscriptions, const Icon(Icons.people_outlined),
+  NavigationPage(subscriptionsPageId, (c) => L10n.of(c).subscriptions, const Icon(Icons.people_outlined),
       const Icon(Icons.people)),
   NavigationPage('trending', (c) => L10n.of(c).search, const Icon(Icons.search_outlined), const Icon(Icons.search)),
   NavigationPage(
@@ -89,7 +91,7 @@ class _HomeScreenState extends State<_HomeScreen> {
     return ScopedBuilder<HomeModel, List<HomePage>>.transition(
       store: widget.model,
       onError: (_, e) => ScaffoldErrorWidget(
-        prefix: L10n.current.unable_to_load_home_pages,
+        prefix: (l10n) => l10n.unable_to_load_home_pages,
         error: e,
         stackTrace: null,
         onRetry: () async => await widget.model.resetPages(),
@@ -118,7 +120,7 @@ class _HomeScreenState extends State<_HomeScreen> {
                     id: '-1',
                     name: L10n.current.feed,
                   );
-                case 'subscriptions':
+                case subscriptionsPageId:
                   return SubscriptionsScreen(
                     scrollController: scrollControllers[index]!,
                   );
@@ -146,7 +148,7 @@ class ScaffoldWithBottomNavigation extends StatefulWidget {
   final List<NavigationPage> pages;
   final BasePrefService prefs;
   final int initialPage;
-  final List<Widget> Function(Map<int, ScrollController> scrollControllers, Map<int, FocusNode> focusNodes) builder; // changed here
+  final List<Widget> Function(Map<int, FeedScrollController> scrollControllers, Map<int, FocusNode> focusNodes) builder; // changed here
 
   const ScaffoldWithBottomNavigation(
       {super.key, required this.pages, required this.prefs, required this.initialPage, required this.builder});
@@ -158,7 +160,7 @@ class ScaffoldWithBottomNavigation extends StatefulWidget {
 class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigation> {
   late PageController _pageController;
   late int _currentPage;
-  final Map<int, ScrollController> _scrollControllers = {};
+  final Map<int, FeedScrollController> _scrollControllers = {};
   final Map<int, FocusNode> _focusNodes = {};
 
   void unfocusOtherPages(){
@@ -172,11 +174,26 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
   @override
   void initState() {
     super.initState();
-    _currentPage = widget.initialPage;
+    _showPage(widget.initialPage);
     _pageController = PageController(initialPage: widget.initialPage);
-    for (int i = 0; i < widget.pages.length; i++) {
-      _scrollControllers[i] = ScrollController();
-      _focusNodes[i] = FocusNode();
+    _fitControllersToPages();
+  }
+
+  void _showPage(int index) {
+    _currentPage = index;
+    context.read<BackInterceptors>().shownPage = widget.pages[index].id;
+  }
+
+  void _fitControllersToPages() {
+    _fitToPageCount(_scrollControllers, FeedScrollController.new);
+    _fitToPageCount(_focusNodes, FocusNode.new);
+  }
+
+  void _fitToPageCount<T extends ChangeNotifier>(Map<int, T> byPage, T Function() create) {
+    final count = widget.pages.length;
+    byPage.keys.where((k) => k >= count).toList().forEach((k) => byPage.remove(k)!.dispose());
+    for (int i = 0; i < count; i++) {
+      byPage.putIfAbsent(i, create);
     }
   }
 
@@ -184,17 +201,7 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
   void didUpdateWidget(covariant ScaffoldWithBottomNavigation oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.pages.length != oldWidget.pages.length) {
-      // Dispose controllers that are no longer needed.
-      _scrollControllers.keys.where((k) => k >= widget.pages.length).toList().forEach((k) {
-        _scrollControllers[k]?.dispose();
-        _scrollControllers.remove(k);
-      });
-      // Create controllers for new pages.
-      for (int i = 0; i < widget.pages.length; i++) {
-        if (!_scrollControllers.containsKey(i)) {
-          _scrollControllers[i] = ScrollController();
-        }
-      }
+      _fitControllersToPages();
     }
   }
 
@@ -210,7 +217,7 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
               leading: const Icon(Icons.search),
               title: Text(l10n.search),
               onTap: () =>
-                  Navigator.pushNamed(context, routeSearch, arguments: SearchArguments(0, focusInputOnOpen: true)),
+                  Navigator.pushNamed(context, routeSearch, arguments: SearchArguments(SearchTab.top, focusInputOnOpen: true)),
             ),
             ListTile(
               leading: const Icon(Icons.settings),
@@ -223,9 +230,7 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
       body: PageView(
         controller: _pageController,
         onPageChanged: (page) {
-          setState(() {
-            _currentPage = page;
-          });
+          setState(() => _showPage(page));
         },
         children: widget.builder(_scrollControllers, _focusNodes),
       ),
@@ -268,7 +273,7 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
             if (tappedId == "feed" || tappedId.startsWith("group-")) {
               final scrollController = _scrollControllers[_currentPage];
               if (scrollController != null) {
-                await scrollController.animateTo(0, duration: const Duration(seconds: 1), curve: Curves.easeInOut);
+                await scrollController.scrollToTop(animate: true);
               }
             }
             if (tappedId == "trending") {
@@ -277,6 +282,8 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
           }
           unfocusOtherPages();
           _pageController.jumpToPage(index);
+          // A PageView that just got more pages reports a wrong page after the jump
+          setState(() => _showPage(index));
         },
       ),
     );
@@ -285,7 +292,7 @@ class _ScaffoldWithBottomNavigationState extends State<ScaffoldWithBottomNavigat
   @override
   void dispose() {
     _pageController.dispose();
-    for (final controller in _scrollControllers.values) {
+    for (final controller in [..._scrollControllers.values, ..._focusNodes.values]) {
       controller.dispose();
     }
     super.dispose();

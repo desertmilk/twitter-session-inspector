@@ -1,3 +1,218 @@
+## QuaX v4.24.4
+
+What's new in QuaX v4.24.4:
+  - Fixed 8 security and privacy issues from an audit by Claude Fable 5.2. Those were at most medium. Please see the commit details for more information. <sup>[[view modified code]](https://github.com/teskann/quax/commit/9641427f71ffc072a430f74b2557674e220e0d97)</sup>
+
+## QuaX v4.24.3
+
+What's new in QuaX v4.24.3:
+  - Upgraded Flutter to 3.50.1 and refreshed the dependencies <sup>[[view modified code]](https://github.com/teskann/quax/commit/6a67d3a1898ac50104880fb40ddad8ffa3711056)</sup>
+  - Upgraded Flutter to 3.50.2 and refreshed the dependencies <sup>[[view modified code]](https://github.com/teskann/quax/commit/f6bd8d859aa16d355f643a141b7ead15f7f8b4e4)</sup>
+  - Upgraded Flutter to 3.50.3 and refreshed the dependencies <sup>[[view modified code]](https://github.com/teskann/quax/commit/192850f7c179ba5b3397c279151976f2d7efc7e3)</sup>
+  - Fixed logging in with X's new interface (fixed #341) <sup>[[view modified code]](https://github.com/teskann/quax/commit/799abdea168e7714add3ca4d2b68cd85ab4f9dc6)</sup>
+
+## QuaX v4.24.2
+
+What's new in QuaX v4.24.2:
+  - Fixed requests failing because of a change in how X signs them (Fixed #435) (#438) <sup>[[view modified code]](https://github.com/teskann/quax/commit/f20b11d22eae0f18ae0536a0e34b0032a6bc2bf8)</sup>
+
+## QuaX v4.24.1
+
+What's new in QuaX v4.24.1:
+  - Feeds only load part of their subscriptions for now, to lower the risk of X suspending your account <sup>[[view modified code]](https://github.com/teskann/quax/commit/b1f763c9ed790514bf0f8aebe59c9e668191f0c7)</sup>
+
+## QuaX v4.24.0
+
+What's new in QuaX v4.24.0:
+  - Moved the Flutter update routine out of the repository <sup>[[view modified code]](https://github.com/teskann/quax/commit/81bde3684637d36b483c968173bea48bc9abea1c)</sup>
+  - Restoring backups keeps the order saved posts were saved in (fixed #409) <sup>[[view modified code]](https://github.com/teskann/quax/commit/f60d7fdff64e35fdfc8e9bc2209784d4026b2d52)</sup>
+  - Bug reports for errors returned by X now include every detail X gave about them, for better context <sup>[[view modified code]](https://github.com/teskann/quax/commit/6762aac9f7eafa78cb83aa85290b3507c6e09c87)</sup>
+  - Attempted to reduce the risk of your account being suspended for using it with QuaX (#422) <sup>[[view modified code]](https://github.com/teskann/quax/commit/689db2c9c2b8c332e3c533dfa1e5490d91c6ad5b)</sup>
+  - Authentication cookies are now stored encrypted, with a key that never leaves the device <sup>[[view modified code]](https://github.com/teskann/quax/commit/a5f3f5adae4681bb3d67aee226e30669fdc0f973)</sup>
+  - Exported accounts are now encrypted with a password chosen by the user <sup>[[view modified code]](https://github.com/teskann/quax/commit/1015ead14345dc8025623b6a284ad8f5c7b09330)</sup>
+
+## QuaX v4.23.1
+
+What's new in QuaX v4.23.1:
+  - The "Save to folder" list now follows the custom order (fixed #394) <sup>[[view modified code]](https://github.com/teskann/quax/commit/c83687ff111f304b964827b867ce6db30e0c9d7e)</sup>
+  - Upgraded Flutter to 3.50.0 and refreshed the dependencies <sup>[[view modified code]](https://github.com/teskann/quax/commit/d09b3dae835877b24581ca2676675470ca207300)</sup>
+  - Added an action button to download all the media of a post at once (fixed #381). It's disabled by default, you can enable it in Settings > Posts > Customize action bar. <sup>[[view modified code]](https://github.com/teskann/quax/commit/0f80cecace5b3a9b808bd97856183548e67f35e3)</sup>
+
+## QuaX v4.23.0
+
+What's new in QuaX v4.23.0:
+  - Posts show their own time after a feed refresh (fixed #368) <sup>[[view modified code]](https://github.com/teskann/quax/commit/b48d4160a94c364f506e13a042b470c8ef6b42a1)</sup>
+  - Added support for X lists (fixed #360) <sup>[[view modified code]](https://github.com/teskann/quax/commit/2d5030315eb9dc36840155f8d66abef7cd76e2d5)</sup>
+  - Fixed some reposts shown as normal posts <sup>[[view modified code]](https://github.com/teskann/quax/commit/8863c71c82908573be865efebef8cbfbebd8ba64)</sup>
+  - You can now subscribe to a list (fixed #372) <sup>[[view modified code]](https://github.com/teskann/quax/commit/4a8604f75149bdd80fdee0fa580594a1594ae846)</sup>
+  - Long press on a link copies it (fixed #376) <sup>[[view modified code]](https://github.com/teskann/quax/commit/c02b451f96c5a3896533057314b91911763bf649)</sup>
+  - Recorded spaces can now be downloaded <sup>[[view modified code]](https://github.com/teskann/quax/commit/bb5d1f063f0aeedf266ef773a2d3f7d9fb98ede6)</sup>
+
+## QuaX v4.22.0
+
+What's new in QuaX v4.22.0:
+  - Publish the SHA-256 checksum of each APK in releases (fixed #353) <sup>[[view modified code]](https://github.com/teskann/quax/commit/d27c7b0c904a1dab769dae7d827599f2fcb9b1ce)</sup>
+  - Overhauled the subscriptions page and the group editor (fixed #72, fixed #282) <sup>[[view modified code]](https://github.com/teskann/quax/commit/765ebde32e814994abf4e5208059c10b52304deb)</sup>
+  - Improved X requests capture capabilities to fasten the development (by @quax-bot) <sup>[[view modified code]](https://github.com/teskann/quax/commit/a66631ac0b8e996b853423e879997cf62f142a8f)</sup>
+  - Updated API calls to match X website version <sup>[[view modified code]](https://github.com/teskann/quax/commit/2206e863b7bcfebe7648f3d6d64653be68c068b9)</sup>
+  - Communities can be followed and put in groups (fixed #359) <sup>[[view modified code]](https://github.com/teskann/quax/commit/b7504072a9fed8aeed315a1c448a43c9d9ef17bd)</sup>
+
+## QuaX v4.21.1
+
+What's new in QuaX v4.21.1:
+  - Mentions, hashtags and links take the theme color right after a restart or a theme change (fixed #335) <sup>[[view modified code]](https://github.com/teskann/quax/commit/038635b5bd55bcf0e0f33289d73040e126258678)</sup>
+  - Fixed "couldn't find the sign module importer" errors because of changes on X side. Implemented a more robust solution that should avoid recurring failures (Fixed #348) <sup>[[view modified code]](https://github.com/teskann/quax/commit/6bfe9d857f6323ddb075287c36b848247eb19f99)</sup>
+
+## QuaX v4.21.0
+
+What's new in QuaX v4.21.0:
+  - Grok ads are now hidden instead of displaying an error (fixed #312) <sup>[[view modified code]](https://github.com/teskann/quax/commit/7cc3ba01c36b9c44af9bb44915d0f49c5cff5de4)</sup>
+  - Subscriptions profile pics & names are now automatically updated (fixed #283) <sup>[[view modified code]](https://github.com/teskann/quax/commit/239fe2fa8d2cd6c0c85858d4413df191a8942e79)</sup>
+  - The logo of the splash screen is now sharp (fixed #324) <sup>[[view modified code]](https://github.com/teskann/quax/commit/5eb25cba4ccaa61c8ab31c6e87c4c2cf62ae4d33)</sup>
+  - Searches X rejects, like min_faves:10000 alone on the Top tab, now say so instead of failing (fixed #290) <sup>[[view modified code]](https://github.com/teskann/quax/commit/9050d13c5f30f7f2175e0b2b88587850168cbc7f)</sup>
+  - Community notes holding a hashtag no longer break the posts that carry them (fixed #320) <sup>[[view modified code]](https://github.com/teskann/quax/commit/7370b5b6784cf89a81665cbd1be65e1f3fd541b9)</sup>
+  - Upgraded Flutter to 3.47.9 and refreshed the dependencies (by @github-actions[bot]) <sup>[[view modified code]](https://github.com/teskann/quax/commit/c9f8cb41f93f7a5388d6234f02aeaab80748cdf3)</sup>
+  - Added support for spaces (fixed #55) <sup>[[view modified code]](https://github.com/teskann/quax/commit/8520d627942a2fe7b23738929772dd96400cd5d8)</sup>
+  - Explain that X logged an account out, and replace it when logging in again (fixed #322) <sup>[[view modified code]](https://github.com/teskann/quax/commit/f4e30d956fbfc3cfc01e6d4345dd249c2950fef4)</sup>
+  - After an update, the feeds start with the release notes of the versions installed since last time <sup>[[view modified code]](https://github.com/teskann/quax/commit/8d935f7d1f637b13b65557bcf9fb09d79c7fe7ac)</sup>
+  - Added an option to save the feed position across restarts (Settings > Posts > Keep the feed position) (fixed #113) <sup>[[view modified code]](https://github.com/teskann/quax/commit/5e125253f7091f01def1a8bf48a4e4aa548326fb)</sup>
+  - Mentions, hashtags and links follow the theme color, in posts, descriptions and articles (fixed #330) <sup>[[view modified code]](https://github.com/teskann/quax/commit/41adad201f37926ccee13ab1eeac8df7c81d8b41)</sup>
+
+## QuaX v4.20.1
+
+What's new in QuaX v4.20.1:
+  - Opening a community shows a progress indicator instead of an empty page <sup>[[view modified code]](https://github.com/teskann/quax/commit/afa32d3c96fe61dd123d01796d2239a3117de189)</sup>
+  - Search results scroll smoothly again while the filter chips hide (fixed #311) <sup>[[view modified code]](https://github.com/teskann/quax/commit/e981164a29cf4105a2246cb9b1cae20ae942d5af)</sup>
+  - Updated API calls to match X website version (by @quax-bot) <sup>[[view modified code]](https://github.com/teskann/quax/commit/45648849cb85f3a016adf7ab6d6262839440f0c7)</sup>
+  - Tapping the repost button of a post opens its quotes <sup>[[view modified code]](https://github.com/teskann/quax/commit/748be4f4f30d2b6f23e00674661db4a50d7453b9)</sup>
+
+## QuaX v4.20.0
+
+What's new in QuaX v4.20.0:
+  - QuaX has a new icon: a cleaner ℚ that fits every launcher shape <sup>[[view modified code]](https://github.com/teskann/quax/commit/eec42b793aae676af1b8475781f0226d1411a790)</sup>
+  - Accents on bold or italic Unicode letters no longer show as boxes (fixed #305) <sup>[[view modified code]](https://github.com/teskann/quax/commit/c2ced5728539b19f38a5b0c3d24cfbbde991004f)</sup>
+  - Upgraded Flutter to 3.47.8 and refreshed the dependencies (by @github-actions[bot]) <sup>[[view modified code]](https://github.com/teskann/quax/commit/cca8460b124be3d818656f152cb1b9d33b361cb3)</sup>
+  - Added support for communities. You can now search and browse communities <sup>[[view modified code]](https://github.com/teskann/quax/commit/03d01f9c1cd4b0c438c553d6b0baa95932d0cb9b)</sup>
+  - Photos and videos in tweets now have rounded corners, like the cards <sup>[[view modified code]](https://github.com/teskann/quax/commit/3fcdf4d8e611273734adb0559f9fbe907c0ef06e)</sup>
+
+## QuaX v4.19.2
+
+What's new in QuaX v4.19.2:
+  - Groups now show the latest posts of a saved search that uses operators like list: or from: (fixed #136) <sup>[[view modified code]](https://github.com/teskann/quax/commit/9f6540543f1dbf5696e83682891f3497a4b36965)</sup>
+  - Increased the number of subscriptions before reaching rate limitations in the feed by about 35% (by @uptivuptiz) <sup>[[view modified code]](https://github.com/teskann/quax/commit/6da67b7bd7f2206cbc8357311f2f3d64a919ec0e)</sup>
+  - Requests no longer keep failing with an x-client-transaction-id error after x.com was briefly unavailable (Fixed #295) <sup>[[view modified code]](https://github.com/teskann/quax/commit/f4845129024b928d086baee0df6076509b1e4f1a)</sup>
+  - Requests no longer fail with an x-client-transaction-id error after x.com changed how it loads its scripts (Fixed #298) <sup>[[view modified code]](https://github.com/teskann/quax/commit/a7568312a2b5cdc05687c02f182d57db919c3162)</sup>
+
+## QuaX v4.19.1
+
+What's new in QuaX v4.19.1:
+  - Fixed some UX/UI issues from previous version (by @quax-bot) <sup>[[view modified code]](https://github.com/teskann/quax/commit/9f2bb93007f6d9e51b2b547515705649e4c3bf0e)</sup>
+
+## QuaX v4.19.0
+
+What's new in QuaX v4.19.0:
+  - The main feed can filter accounts added to a group (fixed #177) (by @quax-bot) <sup>[[view modified code]](https://github.com/teskann/quax/commit/190e71c9e4d86b123c5393e5f62acab903e184bb)</sup>
+  - Skip the client transaction id fix for reports from outdated versions <sup>[[view modified code]](https://github.com/teskann/quax/commit/beadd146ad2097cc341124adf504721e8f4699ac)</sup>
+  - The feed warns about posts from people you don't follow in a card instead of a popup, without false alarms on keywords or renamed accounts (fixed #214) <sup>[[view modified code]](https://github.com/teskann/quax/commit/3476d67d48639234bbffcaaa0841fa1e8ed102ac)</sup>
+  - TalkBack names every icon button, image, video control and settings switch (fixed #125) <sup>[[view modified code]](https://github.com/teskann/quax/commit/ba0ec7fb9defc445516734a15719f4ed4b947400)</sup>
+  - You can now customize the posts action bar in Settings > Posts > Customize action bar (fixed #138) <sup>[[view modified code]](https://github.com/teskann/quax/commit/64788ecbdc6c032b06ce6dc537e2a2c9d3d21876)</sup>
+  - You can now filter a search by language, words, accounts, replies, links, media, likes and dates with the filters button next to the search bar (fixed #288) <sup>[[view modified code]](https://github.com/teskann/quax/commit/bafaa8b14f2f6df1109c49fc5da3ebf05ffb307f)</sup>
+
+## QuaX v4.18.1
+
+What's new in QuaX v4.18.1:
+  - Long Grok questions can be expanded and no blank is left above a Grok conversation (fixed #210) <sup>[[view modified code]](https://github.com/teskann/quax/commit/1bcfbe6cc94c81ae335e270461e8d62580eed5d7)</sup>
+  - Fixed requests failing because X changed how it loads the transaction id sign module (Fixed #272) <sup>[[view modified code]](https://github.com/teskann/quax/commit/bd867a10ad006716679f0d6d702e4a602e4e12bb)</sup>
+
+## QuaX v4.18.0
+
+What's new in QuaX v4.18.0:
+  - New version workflow now bumps major/minor/patch from the latest tag <sup>[[view modified code]](https://github.com/teskann/quax/commit/d84a103c9444f9bca3e7277bbc6bc4bf1b6dee81)</sup>
+  - Errors about the X client transaction id are now fixed automatically by an AI, within the hour <sup>[[view modified code]](https://github.com/teskann/quax/commit/4b1595f48a259d8ef0b45c654d238a8f758a5850)</sup>
+  - Added a way to use QuaX with a mocked X server that serves what was recorded for test suite. This will allow CI QA testing. <sup>[[view modified code]](https://github.com/teskann/quax/commit/d66297f8c01b26f27a91f37d6f902e967b2ed9b4)</sup>
+  - Added support for polls with images (fixed #216) <sup>[[view modified code]](https://github.com/teskann/quax/commit/b5c1fd7c654294af39b5e4222080b376fbcb0ebc)</sup>
+  - Fixed the poll text display on light themes <sup>[[view modified code]](https://github.com/teskann/quax/commit/530cc5cee2d07869caf80ffe3ba73a1e430f9136)</sup>
+  - Setup QuaX to run Maestro tests including in Github Action runners. Cloud AI agents can now do QA testing easily and record videos of their work as a proof. <sup>[[view modified code]](https://github.com/teskann/quax/commit/dfe22e527cd7cb502dccdef6fe9ae9d46e33f315)</sup>
+  - Protected profiles say their posts are protected instead of showing an error (fixed #253) (by @quax-bot) <sup>[[view modified code]](https://github.com/teskann/quax/commit/57393f0e193b4f36fd990eea7dff38fd71f31a01)</sup>
+  - Enabling the Search tab in the home settings no longer crashes the home screen (fixed #213) <sup>[[view modified code]](https://github.com/teskann/quax/commit/0fbc04e727f6068bc8f210f2275f10c8e7eeaefe)</sup>
+  - Fixed error when dragging a subscription to reorder it (fixed #163) (by @evandrodevbr) <sup>[[view modified code]](https://github.com/teskann/quax/commit/d3997ed84c3c696ce6796fd30349ec75b2f12c10)</sup>
+  - Fixed the crash when the language is Esperanto (fixed #217) <sup>[[view modified code]](https://github.com/teskann/quax/commit/e0b919a084baeb02a231ca8ede36ad2f63d43561)</sup>
+  - The screen no longer turns off while a video plays (fixed #178) <sup>[[view modified code]](https://github.com/teskann/quax/commit/d310651edc72587f305af14d522973c75a5cf71f)</sup>
+  - Importing a backup now restores the home tabs, group tabs included (fixed #209) <sup>[[view modified code]](https://github.com/teskann/quax/commit/657ba269f7a5709e650aa01d42c0295d2fdad713)</sup>
+
+## QuaX v4.17.0
+
+What's new in QuaX v4.17.0:
+  - Fixed #219 "Couldn't find the sign module" issues <sup>[[view modified code]](https://github.com/teskann/quax/commit/a05afe0c4a644b2aca41d3b9a9b8b5841de1d52c)</sup>
+  - Upgraded Flutter to 3.47.7 and refreshed the dependencies (#218) (by @github-actions[bot]) <sup>[[view modified code]](https://github.com/teskann/quax/commit/ced462d92a94dbef1e32959150a79bc58eec8349)</sup>
+  - Fixed broken fullscreen on some videos <sup>[[view modified code]](https://github.com/teskann/quax/commit/f0e035086c1a8988723f0c98f081696f1a860bbe)</sup>
+
+## QuaX v4.16.0
+
+What's new in QuaX v4.16.0:
+  - Fixed "Get it on Obtainium" button link <sup>[[view modified code]](https://github.com/teskann/quax/commit/d267d7fbfaa4e8aeb8db3489ec0e87231888d35d)</sup>
+  - Improved CI automation <sup>[[view modified code]](https://github.com/teskann/quax/commit/5ac39a458a62bec3b1b66298b41bf6ddd9f3fe7e)</sup>
+  - Setup an automated workflow for bug triage and support <sup>[[view modified code]](https://github.com/teskann/quax/commit/4b203dd88e835f2b5592da2812b3919b379bca80)</sup>
+  - Added an onboarding wizard for new users <sup>[[view modified code]](https://github.com/teskann/quax/commit/e3961afefced320f8b24a38798391b17d353acfc)</sup>
+  - Refactored Github Actions <sup>[[view modified code]](https://github.com/teskann/quax/commit/cc213b12cd185fce5a5add3724fa78344d954b26)</sup>
+  - Fixed login with Google and other login issues <sup>[[view modified code]](https://github.com/teskann/quax/commit/ece7270a7170263df8a42fe5ef4ce8a5321825dd)</sup>
+  - Upgraded Flutter to 3.47.6 and refreshed the dependencies (by @github-actions[bot]) <sup>[[view modified code]](https://github.com/teskann/quax/commit/153e90da9442c0e85dd61a14a46973fd67df3c0e)</sup>
+  - Added support for image carousel websites and grok share (#186) (by @AdNenio) <sup>[[view modified code]](https://github.com/teskann/quax/commit/49e9d8fa16cfe420057e7c05543fdad7aa072964)</sup>
+  - Increased the default text size a bit (for fresh installs) <sup>[[view modified code]](https://github.com/teskann/quax/commit/df62b1c1d8ff4b00ede0f8ccaf300d57c4d7b6fa)</sup>
+  - Introduced @quax-bot to manage issues <sup>[[view modified code]](https://github.com/teskann/quax/commit/f0a82b3d64fab690b7cd54ab0fad37a13f56efe4)</sup>
+  - Made QuaX use the latest X APIs (fixed #204). As a consequence, the *Media* tab is now split into videos / photos. <sup>[[view modified code]](https://github.com/teskann/quax/commit/b6248b967fbdb73e3a5045ca9abd4a46854ffc4d)</sup>
+  - QuaX now appears in the Android share menu (fixed #84) <sup>[[view modified code]](https://github.com/teskann/quax/commit/a3d26506621d097b6664cac618e66e3c169cef52)</sup>
+  - Downloading a video now saves the quality you are watching (fixed #135) <sup>[[view modified code]](https://github.com/teskann/quax/commit/0ed96cf419a459b750dd713603cc5e1d3c37a03d)</sup>
+
+## QuaX v4.15.0
+
+What's new in QuaX v4.15.0:
+  - Fixed minor issues in the error reporting widget <sup>[[view modified code]](https://github.com/teskann/quax/commit/19412aaff4fbecf9bc72f7ee9efb1e74a5dd7937)</sup>
+  - Someone deleted their tweet ? You can now open deleted tweets in one click on web.archive.org <sup>[[view modified code]](https://github.com/teskann/quax/commit/119b76f1beffdcdaa6947c777081b21596e1f452)</sup>
+  - Fixed parsing issues when opening tweets reserved for subscribers (fixed #188), improved test coverage <sup>[[view modified code]](https://github.com/teskann/quax/commit/a49059357d734399fac253f1bc1be181a763fac6)</sup>
+  - Bug reports now include links to profiles, not simply the username <sup>[[view modified code]](https://github.com/teskann/quax/commit/ab15bb64e7bf1b3865c772728f0bc2d544630f09)</sup>
+  - Better management of rate limitations <sup>[[view modified code]](https://github.com/teskann/quax/commit/6dca79698b5a9e7d4c779c06920cf2cbf38dd83c)</sup>
+  - Fixed some UI issues (including #183) and redesigned poll results <sup>[[view modified code]](https://github.com/teskann/quax/commit/0cee4489bccfcc781ad2e7c52121331df8a77841)</sup>
+  - Fixed #106, login issues when animations are disabled <sup>[[view modified code]](https://github.com/teskann/quax/commit/a99badcbf582627ec12b9737aa1fe7e6952c32b6)</sup>
+  - GIFs are now downloaded as a MP4 video instead of a JPEG (on X, GIFs are videos) (fixed #182) <sup>[[view modified code]](https://github.com/teskann/quax/commit/3cb280753d294675b239ac359b158f5167b7cbe3)</sup>
+  - Fixed crashes when too many videos are opened with a better memory management system <sup>[[view modified code]](https://github.com/teskann/quax/commit/325eebc6a642958bca8a0fbdf4bc50d2094be031)</sup>
+
+## QuaX v4.14.0
+
+What's new in QuaX v4.14.0:
+  - Upgraded Flutter to 3.47.5 and refreshed the dependencies (by @github-actions[bot]) <sup>[[view modified code]](https://github.com/teskann/quax/commit/8db43304983ae3e59b34c273102dc34691cc20ce)</sup>
+  - Improved errors display in the app. Now you can report bugs in one click <sup>[[view modified code]](https://github.com/teskann/quax/commit/525fb68435b89ea6e8c54c7b06ec2d0243c45e9a)</sup>
+  - **Fixed on demand file index issues, caused by a change in X servers (fixed #155)** <sup>[[view modified code]](https://github.com/teskann/quax/commit/d913af18c03da30bbd5181f3c847c497cc4d3e40)</sup>
+
+## QuaX v4.13.4
+
+What's new in QuaX v4.13.4:
+  - Upgraded Flutter to 3.47.4 and refreshed the dependencies (by @github-actions[bot]) <sup>[[view modified code]](https://github.com/teskann/quax/commit/ff8bb2a0e89bf8e8f956ffd96beff94297a14e9d)</sup>
+
+## QuaX v4.13.3
+
+What's new in QuaX v4.13.3:
+  - Fixed dart issues and some minor bugs <sup>[[view modified code]](https://github.com/teskann/quax/commit/271ffcab4850e67e9964d877e0774279d5428d45)</sup>
+  - Fixed #187 - Adding new account to group will throw error <sup>[[view modified code]](https://github.com/teskann/quax/commit/8294c05d95b02ff321c8daef21ed0ebcdbfec6a5)</sup>
+  - QuaX now opens links in its own task (fixed #184) <sup>[[view modified code]](https://github.com/teskann/quax/commit/353316cf0419b08bdcfce8abf32e89a7f13c4f18)</sup>
+  - Improved CI automation and safety <sup>[[view modified code]](https://github.com/teskann/quax/commit/28f4e04aefc1e198b3eaa25a2b90d1321984a92b)</sup>
+
+## QuaX v4.13.2
+
+What's new in QuaX v4.13.2:
+  - Fixed display of some deleted tweets that lead to errors <sup>[[view modified code]](https://github.com/teskann/quax/commit/486111982963c25b027ed45f8e8da39dc4cf98c9)</sup>
+
+## QuaX v4.13.1
+
+What's new in QuaX v4.13.1:
+  - Migrated to Flutter 3.47.2, migrated dependencies, migrated to Java 25, Gradle 9.3.1 <sup>[[view modified code]](https://github.com/teskann/quax/commit/9dbbc84831820b1b75af4c47cf5d12a0f9d3f898)</sup>
+  - Added automated tests to improve QuaX stability over time. <sup>[[view modified code]](https://github.com/teskann/quax/commit/3b8d37280d79c5a83f6dbbd98d5f7bdb72669a39)</sup>
+  - Added tests for X API response parsing, with data that is automatically extracted from a regular x.com browsing session. This will improve a lot the maintainability and reduce the time needed to release an update in case X breaks their APIs, which happens often. This will also help us a lot to provide a reliable solution for the **feed issues** that have been reported lately. <sup>[[view modified code]](https://github.com/teskann/quax/commit/081106c407dcc689c0eff5b0a4dfb6db9a95f50e)</sup>
+  - Fixed #178 - Keep screen awake while a video is playing <sup>[[view modified code]](https://github.com/teskann/quax/commit/ff0277779d888ae0167e89ba17eeb1277ac966dc)</sup>
+  - Fixed #173 - Hide retweets and replies if asked in the feed/groups <sup>[[view modified code]](https://github.com/teskann/quax/commit/9b54768fa6650f2480be1c2d1906b9cfc081d70f)</sup>
+  - Fixed UI issues that have been introduced by the migration to `material_ui` <sup>[[view modified code]](https://github.com/teskann/quax/commit/6897bf874dcee903d9f14c122203d850f83de9d2)</sup>
+  - Hot fixed a crash at startup on release builds <sup>[[view modified code]](https://github.com/teskann/quax/commit/15b7f32eff920db963dc37e81088934cc4e09c84)</sup>
+
 ## QuaX v4.13.0
 
 What's new in QuaX v4.13.0:

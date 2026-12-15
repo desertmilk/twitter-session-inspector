@@ -1,0 +1,1157 @@
+{
+ "scenario": "Trends",
+ "sourceUrl": "https://x.com/explore/tabs/trending",
+ "unstable": true,
+ "operation": "ExplorePage",
+ "host": "x.com",
+ "queryId": "CVExg1KY6Ec9BioRBbI8Jg",
+ "features": {
+  "rweb_video_screen_enabled": false,
+  "profile_label_improvements_pcf_label_in_post_enabled": true,
+  "responsive_web_profile_redirect_enabled": true,
+  "rweb_tipjar_consumption_enabled": false,
+  "verified_phone_label_enabled": false,
+  "responsive_web_graphql_timeline_navigation_enabled": true,
+  "rweb_cashtags_enabled": true,
+  "creator_subscriptions_tweet_preview_api_enabled": true,
+  "premium_content_api_read_enabled": false,
+  "communities_web_enable_tweet_community_results_fetch": true,
+  "c9s_tweet_anatomy_moderator_badge_enabled": true,
+  "responsive_web_grok_analyze_button_fetch_trends_enabled": false,
+  "responsive_web_grok_analyze_post_followups_enabled": true,
+  "rweb_cashtags_composer_attachment_enabled": true,
+  "responsive_web_jetfuel_frame": true,
+  "rweb_sports_post_context_enabled": true,
+  "x_elections_post_context_enabled": true,
+  "responsive_web_grok_share_attachment_enabled": true,
+  "responsive_web_grok_annotations_enabled": true,
+  "articles_preview_enabled": true,
+  "responsive_web_edit_tweet_api_enabled": true,
+  "rweb_conversational_replies_downvote_enabled": false,
+  "graphql_is_translatable_rweb_tweet_is_translatable_enabled": true,
+  "view_counts_everywhere_api_enabled": true,
+  "longform_notetweets_consumption_enabled": true,
+  "responsive_web_twitter_article_tweet_consumption_enabled": true,
+  "content_disclosure_indicator_enabled": true,
+  "content_disclosure_ai_generated_indicator_enabled": true,
+  "responsive_web_grok_show_grok_translated_post": true,
+  "responsive_web_grok_analysis_button_from_backend": true,
+  "post_ctas_fetch_enabled": true,
+  "freedom_of_speech_not_reach_fetch_enabled": true,
+  "standardized_nudges_misinfo": true,
+  "tweet_with_visibility_results_prefer_gql_limited_actions_policy_enabled": true,
+  "longform_notetweets_rich_text_read_enabled": true,
+  "longform_notetweets_inline_media_enabled": false,
+  "responsive_web_nested_quote_preview_enabled": true,
+  "responsive_web_grok_image_annotation_enabled": true,
+  "responsive_web_grok_imagine_annotation_enabled": true,
+  "responsive_web_made_on_x_label_enabled": false,
+  "responsive_web_grok_community_note_auto_translation_is_enabled": true,
+  "responsive_web_enhance_cards_enabled": false
+ },
+ "fieldToggles": null,
+ "variables": {
+  "cursor": ""
+ },
+ "status": 200,
+ "headers": {
+  "x-rate-limit-limit": "500",
+  "content-type": "application/json",
+  "x-rate-limit-reset": "1794173428",
+  "x-rate-limit-remaining": "499"
+ },
+ "body": {
+  "data": {
+   "explore_page": {
+    "body": {
+     "__typename": "SegmentedTimelines",
+     "initialTimeline": {
+      "id": "for_you",
+      "labelText": "Explore",
+      "refreshIntervalSec": 1200,
+      "scribeConfig": {
+       "page": "explore",
+       "section": "for_you"
+      },
+      "timeline": {
+       "timeline": {
+        "instructions": [
+         {
+          "type": "TimelineClearCache"
+         },
+         {
+          "entries": [
+           {
+            "content": {
+             "__typename": "TimelineTimelineModule",
+             "clientEventInfo": {
+              "component": "stories"
+             },
+             "displayType": "Vertical",
+             "entryType": "TimelineTimelineModule",
+             "header": {
+              "displayType": "Classic",
+              "sticky": false,
+              "text": "Today's News"
+             },
+             "items": [
+              {
+               "entryId": "stories-2119539324088221696-trend-2119374763839668450",
+               "item": {
+                "clientEventInfo": {
+                 "component": "stories",
+                 "element": "ai_trend"
+                },
+                "itemContent": {
+                 "__typename": "TimelineTrend",
+                 "is_ai_trend": true,
+                 "itemType": "TimelineTrend",
+                 "name": "GTA 6 Countdown Hits 10 Days with Pre-Load Details",
+                 "social_context": {
+                  "contextImageUrls": [
+                   "https://pbs.twimg.com/profile_images/2067873164156084224/A5P5TplC_normal.jpg",
+                   "https://pbs.twimg.com/profile_images/2001015256663949316/X75Sm7jo_normal.jpg",
+                   "https://pbs.twimg.com/profile_images/2007883006791254016/TggAuZFW_normal.jpg"
+                  ],
+                  "contextType": "Facepile",
+                  "text": "11 hours ago · Entertainment · 31K posts",
+                  "type": "TimelineGeneralContext"
+                 },
+                 "trend_metadata": {
+                  "url": {
+                   "url": "twitter://trending/2119374763839668450",
+                   "urlType": "DeepLink"
+                  }
+                 },
+                 "trend_url": {
+                  "url": "twitter://trending/2119374763839668450",
+                  "urlType": "DeepLink"
+                 }
+                }
+               }
+              },
+              {
+               "entryId": "stories-2119539324088221696-trend-2119319051487129736",
+               "item": {
+                "clientEventInfo": {
+                 "component": "stories",
+                 "element": "ai_trend"
+                },
+                "itemContent": {
+                 "__typename": "TimelineTrend",
+                 "is_ai_trend": true,
+                 "itemType": "TimelineTrend",
+                 "name": "Dragon Ball Super Beerus Episode 5 Upgrades Iconic Goku Fight",
+                 "social_context": {
+                  "contextImageUrls": [
+                   "https://pbs.twimg.com/profile_images/1992328441706807297/nf7NZSLj_normal.jpg",
+                   "https://pbs.twimg.com/profile_images/1467492441909432320/3ksRX7bx_normal.jpg",
+                   "https://pbs.twimg.com/profile_images/2006757700013580289/0vuYy9OK_normal.jpg"
+                  ],
+                  "contextType": "Facepile",
+                  "text": "15 hours ago · Entertainment · 27K posts",
+                  "type": "TimelineGeneralContext"
+                 },
+                 "trend_metadata": {
+                  "url": {
+                   "url": "twitter://trending/2119319051487129736",
+                   "urlType": "DeepLink"
+                  }
+                 },
+                 "trend_url": {
+                  "url": "twitter://trending/2119319051487129736",
+                  "urlType": "DeepLink"
+                 }
+                }
+               }
+              },
+              {
+               "entryId": "stories-2119539324088221696-trend-2119093215597035894",
+               "item": {
+                "clientEventInfo": {
+                 "component": "stories",
+                 "element": "ai_trend"
+                },
+                "itemContent": {
+                 "__typename": "TimelineTrend",
+                 "is_ai_trend": true,
+                 "itemType": "TimelineTrend",
+                 "name": "Saliba Returns in Arsenal U21s' 5-2 Win Over Villa",
+                 "social_context": {
+                  "contextImageUrls": [
+                   "https://pbs.twimg.com/profile_images/1989456720490377216/i2YaDaZq_normal.jpg",
+                   "https://pbs.twimg.com/profile_images/2118629520802549760/nEXwav5k_normal.jpg",
+                   "https://pbs.twimg.com/profile_images/2118977633044008960/pVR1F9Ah_normal.jpg"
+                  ],
+                  "contextType": "Facepile",
+                  "text": "1 day ago · Sports · 23K posts",
+                  "type": "TimelineGeneralContext"
+                 },
+                 "trend_metadata": {
+                  "url": {
+                   "url": "twitter://trending/2119093215597035894",
+                   "urlType": "DeepLink"
+                  }
+                 },
+                 "trend_url": {
+                  "url": "twitter://trending/2119093215597035894",
+                  "urlType": "DeepLink"
+                 }
+                }
+               }
+              }
+             ]
+            },
+            "entryId": "stories-2119539324088221696",
+            "sortIndex": "2119539324088221696"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineItem",
+             "clientEventInfo": {
+              "component": "unified_events",
+              "details": {
+               "timelinesDetails": {
+                "controllerData": "DAACDAAQDAABCgABwUjrTeHE1RsKAAIAAAGhvQQn1gAAAAA="
+               }
+              },
+              "element": "trend"
+             },
+             "entryType": "TimelineTimelineItem",
+             "feedbackInfo": {
+              "clientEventInfo": {
+               "action": "click",
+               "component": "trends",
+               "element": "feedback"
+              },
+              "feedbackKeys": [
+               "-1336659320",
+               "1628041751",
+               "15718569",
+               "-619311538",
+               "-1457103155",
+               "2103484841"
+              ],
+              "feedbackMetadata": "DwABCwAAAAEAAAAKQUxMRVogTCdPTQoAA/O/x9zJKJd/BgAEAAEIAAYAAAACAA=="
+             },
+             "itemContent": {
+              "__typename": "TimelineTrend",
+              "itemType": "TimelineTrend",
+              "name": "ALLEZ L'OM",
+              "trend_metadata": {
+               "domain_context": "Sports · Trending",
+               "url": {
+                "url": "twitter://search/?query=%22ALLEZ+L%27OM%22&src=trend_click&pc=true&vertical=trends",
+                "urlType": "DeepLink",
+                "urtEndpointOptions": {
+                 "requestParams": [
+                  {
+                   "key": "cd",
+                   "value": "HBgKQUxMRVogTCdPTQAA"
+                  }
+                 ]
+                }
+               }
+              },
+              "trend_url": {
+               "url": "twitter://search/?query=%22ALLEZ+L%27OM%22&src=trend_click&pc=true&vertical=trends",
+               "urlType": "DeepLink",
+               "urtEndpointOptions": {
+                "requestParams": [
+                 {
+                  "key": "cd",
+                  "value": "HBgKQUxMRVogTCdPTQAA"
+                 }
+                ]
+               }
+              }
+             }
+            },
+            "entryId": "trend-ALLEZ L'OM",
+            "sortIndex": "2119539324088221695"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineItem",
+             "clientEventInfo": {
+              "component": "unified_events",
+              "details": {
+               "timelinesDetails": {
+                "controllerData": "DAACDAAQDAABCgABwUjrTeHE1RsKAAIAAAGhvQQn1gAAAAA="
+               }
+              },
+              "element": "trend"
+             },
+             "entryType": "TimelineTimelineItem",
+             "feedbackInfo": {
+              "clientEventInfo": {
+               "action": "click",
+               "component": "trends",
+               "element": "feedback"
+              },
+              "feedbackKeys": [
+               "-1336659320",
+               "1628041751",
+               "15718569",
+               "-619311538",
+               "-1457103155",
+               "2103484841"
+              ],
+              "feedbackMetadata": "DwABCwAAAAEAAAAER2F6YQoAA/O/x9zJKJd/BgAEAAIIAAYAAAACAA=="
+             },
+             "itemContent": {
+              "__typename": "TimelineTrend",
+              "itemType": "TimelineTrend",
+              "name": "Gaza",
+              "trend_metadata": {
+               "domain_context": "Politics · Trending",
+               "url": {
+                "url": "twitter://search/?query=Gaza&src=trend_click&pc=true&vertical=trends",
+                "urlType": "DeepLink",
+                "urtEndpointOptions": {
+                 "requestParams": [
+                  {
+                   "key": "cd",
+                   "value": "HBgER2F6YQAA"
+                  }
+                 ]
+                }
+               }
+              },
+              "trend_url": {
+               "url": "twitter://search/?query=Gaza&src=trend_click&pc=true&vertical=trends",
+               "urlType": "DeepLink",
+               "urtEndpointOptions": {
+                "requestParams": [
+                 {
+                  "key": "cd",
+                  "value": "HBgER2F6YQAA"
+                 }
+                ]
+               }
+              }
+             }
+            },
+            "entryId": "trend-Gaza",
+            "sortIndex": "2119539324088221694"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineItem",
+             "clientEventInfo": {
+              "component": "unified_events",
+              "details": {
+               "timelinesDetails": {
+                "controllerData": "DAACDAAQDAABCgABwUjrTeHE1RsKAAIAAAGhvQQn1gAAAAA="
+               }
+              },
+              "element": "trend"
+             },
+             "entryType": "TimelineTimelineItem",
+             "feedbackInfo": {
+              "clientEventInfo": {
+               "action": "click",
+               "component": "trends",
+               "element": "feedback"
+              },
+              "feedbackKeys": [
+               "-1336659320",
+               "1628041751",
+               "15718569",
+               "-619311538",
+               "-1457103155",
+               "2103484841"
+              ],
+              "feedbackMetadata": "DwABCwAAAAEAAAAGU2FyZG91CgAD87/H3Mkol38GAAQAAwgABgAAAAIA"
+             },
+             "itemContent": {
+              "__typename": "TimelineTrend",
+              "itemType": "TimelineTrend",
+              "name": "Sardou",
+              "trend_metadata": {
+               "domain_context": "Trending in France",
+               "url": {
+                "url": "twitter://search/?query=Sardou&src=trend_click&pc=true&vertical=trends",
+                "urlType": "DeepLink",
+                "urtEndpointOptions": {
+                 "requestParams": [
+                  {
+                   "key": "cd",
+                   "value": "HBgGU2FyZG91AAA="
+                  }
+                 ]
+                }
+               }
+              },
+              "trend_url": {
+               "url": "twitter://search/?query=Sardou&src=trend_click&pc=true&vertical=trends",
+               "urlType": "DeepLink",
+               "urtEndpointOptions": {
+                "requestParams": [
+                 {
+                  "key": "cd",
+                  "value": "HBgGU2FyZG91AAA="
+                 }
+                ]
+               }
+              }
+             }
+            },
+            "entryId": "trend-Sardou",
+            "sortIndex": "2119539324088221693"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineItem",
+             "clientEventInfo": {
+              "component": "unified_events",
+              "details": {
+               "timelinesDetails": {
+                "controllerData": "DAACDAAQDAABCgABwUjrTeHE1RsKAAIAAAGhvQQn1gAAAAA="
+               }
+              },
+              "element": "trend"
+             },
+             "entryType": "TimelineTimelineItem",
+             "feedbackInfo": {
+              "clientEventInfo": {
+               "action": "click",
+               "component": "trends",
+               "element": "feedback"
+              },
+              "feedbackKeys": [
+               "-1336659320",
+               "1628041751",
+               "15718569",
+               "-619311538",
+               "-1457103155",
+               "2103484841"
+              ],
+              "feedbackMetadata": "DwABCwAAAAEAAAALRGUgVmlsbGllcnMKAAPzv8fcySiXfwYABAAECAAGAAAAAgA="
+             },
+             "itemContent": {
+              "__typename": "TimelineTrend",
+              "itemType": "TimelineTrend",
+              "name": "De Villiers",
+              "trend_metadata": {
+               "domain_context": "Trending in France",
+               "url": {
+                "url": "twitter://search/?query=%22De+Villiers%22&src=trend_click&pc=true&vertical=trends",
+                "urlType": "DeepLink",
+                "urtEndpointOptions": {
+                 "requestParams": [
+                  {
+                   "key": "cd",
+                   "value": "HBgLRGUgVmlsbGllcnMAAA=="
+                  }
+                 ]
+                }
+               }
+              },
+              "trend_url": {
+               "url": "twitter://search/?query=%22De+Villiers%22&src=trend_click&pc=true&vertical=trends",
+               "urlType": "DeepLink",
+               "urtEndpointOptions": {
+                "requestParams": [
+                 {
+                  "key": "cd",
+                  "value": "HBgLRGUgVmlsbGllcnMAAA=="
+                 }
+                ]
+               }
+              }
+             }
+            },
+            "entryId": "trend-De Villiers",
+            "sortIndex": "2119539324088221692"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineItem",
+             "clientEventInfo": {
+              "component": "unified_events",
+              "details": {
+               "timelinesDetails": {
+                "controllerData": "DAACDAAQDAABCgABwUjrTeHE1RsKAAIAAAGhvQQn1gAAAAA="
+               }
+              },
+              "element": "trend"
+             },
+             "entryType": "TimelineTimelineItem",
+             "feedbackInfo": {
+              "clientEventInfo": {
+               "action": "click",
+               "component": "trends",
+               "element": "feedback"
+              },
+              "feedbackKeys": [
+               "-1336659320",
+               "1628041751",
+               "15718569",
+               "-619311538",
+               "-1457103155",
+               "2103484841"
+              ],
+              "feedbackMetadata": "DwABCwAAAAEAAAAOI1pvbmVJbnRlcmRpdGUKAAPzv8fcySiXfwYABAAFCAAGAAAAAgA="
+             },
+             "itemContent": {
+              "__typename": "TimelineTrend",
+              "itemType": "TimelineTrend",
+              "name": "#ZoneInterdite",
+              "trend_metadata": {
+               "domain_context": "Technology · Trending",
+               "url": {
+                "url": "twitter://search/?query=%23ZoneInterdite&src=trend_click&pc=true&vertical=trends",
+                "urlType": "DeepLink",
+                "urtEndpointOptions": {
+                 "requestParams": [
+                  {
+                   "key": "cd",
+                   "value": "HBgOI1pvbmVJbnRlcmRpdGUAAA=="
+                  }
+                 ]
+                }
+               }
+              },
+              "trend_url": {
+               "url": "twitter://search/?query=%23ZoneInterdite&src=trend_click&pc=true&vertical=trends",
+               "urlType": "DeepLink",
+               "urtEndpointOptions": {
+                "requestParams": [
+                 {
+                  "key": "cd",
+                  "value": "HBgOI1pvbmVJbnRlcmRpdGUAAA=="
+                 }
+                ]
+               }
+              }
+             }
+            },
+            "entryId": "trend-#ZoneInterdite",
+            "sortIndex": "2119539324088221691"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineItem",
+             "clientEventInfo": {
+              "component": "unified_events",
+              "details": {
+               "timelinesDetails": {
+                "controllerData": "DAACDAAQDAABCgABwUjrTeHE1RsKAAIAAAGhvQQn1gAAAAA="
+               }
+              },
+              "element": "trend"
+             },
+             "entryType": "TimelineTimelineItem",
+             "feedbackInfo": {
+              "clientEventInfo": {
+               "action": "click",
+               "component": "trends",
+               "element": "feedback"
+              },
+              "feedbackKeys": [
+               "-1336659320",
+               "1628041751",
+               "15718569",
+               "-619311538",
+               "-1457103155",
+               "2103484841"
+              ],
+              "feedbackMetadata": "DwABCwAAAAEAAAAMVG9tIExhcGVyY2hlCgAD87/H3Mkol38GAAQABggABgAAAAIA"
+             },
+             "itemContent": {
+              "__typename": "TimelineTrend",
+              "itemType": "TimelineTrend",
+              "name": "Tom Laperche",
+              "trend_metadata": {
+               "domain_context": "Trending in France",
+               "url": {
+                "url": "twitter://search/?query=%22Tom+Laperche%22&src=trend_click&pc=true&vertical=trends",
+                "urlType": "DeepLink",
+                "urtEndpointOptions": {
+                 "requestParams": [
+                  {
+                   "key": "cd",
+                   "value": "HBgMVG9tIExhcGVyY2hlAAA="
+                  }
+                 ]
+                }
+               }
+              },
+              "trend_url": {
+               "url": "twitter://search/?query=%22Tom+Laperche%22&src=trend_click&pc=true&vertical=trends",
+               "urlType": "DeepLink",
+               "urtEndpointOptions": {
+                "requestParams": [
+                 {
+                  "key": "cd",
+                  "value": "HBgMVG9tIExhcGVyY2hlAAA="
+                 }
+                ]
+               }
+              }
+             }
+            },
+            "entryId": "trend-Tom Laperche",
+            "sortIndex": "2119539324088221690"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineModule",
+             "clientEventInfo": {
+              "component": "suggest_who_to_follow",
+              "details": {
+               "timelinesDetails": {
+                "injectionType": "WhoToFollow",
+                "sourceData": "DAABCgABwUjrTeHE1RsKAAIAAAAAAAAAAAAIAAIAAARgCAADAAAAJwA="
+               }
+              }
+             },
+             "displayType": "Vertical",
+             "entryType": "TimelineTimelineModule",
+             "footer": {
+              "displayType": "Classic",
+              "landingUrl": {
+               "url": "twitter://connect_people",
+               "urlType": "DeepLink"
+              },
+              "text": "Show more"
+             },
+             "header": {
+              "displayType": "Classic",
+              "sticky": false,
+              "text": "Who to follow"
+             },
+             "items": [
+              {
+               "entryId": "who-to-follow-2119539324088221703-user-14647570",
+               "item": {
+                "clientEventInfo": {
+                 "component": "suggest_who_to_follow",
+                 "details": {
+                  "timelinesDetails": {
+                   "injectionType": "WhoToFollow",
+                   "sourceData": "DAABCgABwUjrTeHE1RsKAAIAAAAAAAAAAAAIAAIAAARgCAADAAAAJwA="
+                  }
+                 },
+                 "element": "user"
+                },
+                "itemContent": {
+                 "__typename": "TimelineUser",
+                 "itemType": "TimelineUser",
+                 "userDisplayType": "User",
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 5869
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/1704126231371771905/McZuDEgT_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/14647570/1734728659"
+                   },
+                   "core": {
+                    "created_at": "Sun May 04 12:39:32 +0000 2008",
+                    "name": "Scientific American",
+                    "screen_name": "sciam"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNDY0NzU3MA==",
+                   "is_blue_verified": true,
+                   "location": {
+                    "location": "New York City"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {},
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "professional": {
+                    "category": [],
+                    "professional_type": "Business",
+                    "rest_id": "1455883494421319681"
+                   },
+                   "profile_bio": {
+                    "description": "Awesome discoveries. Expert insights. Science that shapes the world.",
+                    "entities": {
+                     "description": {},
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "scientificamerican.com",
+                        "expanded_url": "http://www.scientificamerican.com",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/cd46CF57nf"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 4247418,
+                    "following": 789
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "14647570",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 16713,
+                    "tweets": 78194
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": "https://t.co/cd46CF57nf"
+                   }
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "entryId": "who-to-follow-2119539324088221703-user-2095909295913103360",
+               "item": {
+                "clientEventInfo": {
+                 "component": "suggest_who_to_follow",
+                 "details": {
+                  "timelinesDetails": {
+                   "injectionType": "WhoToFollow",
+                   "sourceData": "DAABCgABwUjrTeHE1RsKAAIAAAAAAAAAAAAIAAIAAAu6CAADAAAAJwA="
+                  }
+                 },
+                 "element": "user"
+                },
+                "itemContent": {
+                 "__typename": "TimelineUser",
+                 "itemType": "TimelineUser",
+                 "userDisplayType": "User",
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 0
+                   },
+                   "affiliates_highlighted_label": {},
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/2095923817080295424/YjqaAMdO_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/2095909295913103360/1788542164"
+                   },
+                   "core": {
+                    "created_at": "Fri Sep 04 16:19:42 +0000 2026",
+                    "name": "QuaX Tests",
+                    "screen_name": "quax_tests"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoyMDk1OTA5Mjk1OTEzMTAzMzYw",
+                   "is_blue_verified": false,
+                   "location": {
+                    "location": "India"
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {},
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "🧪 Throwaway account · QuaX parsing fixtures 🇫🇷\n  Nothing real, every post is a test case.\n  https://t.co/XbzZfYVJIK · https://t.co/Akx2T6uckh\n  Ping @jack",
+                    "entities": {
+                     "description": {
+                      "urls": [
+                       {
+                        "display_url": "github.com/Teskann/QuaX",
+                        "expanded_url": "http://github.com/Teskann/QuaX",
+                        "indices": [
+                         92,
+                         115
+                        ],
+                        "url": "https://t.co/XbzZfYVJIK"
+                       },
+                       {
+                        "display_url": "flutter.dev",
+                        "expanded_url": "https://flutter.dev",
+                        "indices": [
+                         118,
+                         141
+                        ],
+                        "url": "https://t.co/Akx2T6uckh"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_description_language": "en",
+                   "profile_image_shape": "Circle",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 0,
+                    "following": 0
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "2095909295913103360",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 17,
+                    "tweets": 45
+                   },
+                   "verification": {
+                    "verified": false
+                   },
+                   "website": {
+                    "url": ""
+                   }
+                  }
+                 }
+                }
+               }
+              },
+              {
+               "entryId": "who-to-follow-2119539324088221703-user-1720665183188922368",
+               "item": {
+                "clientEventInfo": {
+                 "component": "suggest_who_to_follow",
+                 "details": {
+                  "timelinesDetails": {
+                   "injectionType": "WhoToFollow",
+                   "sourceData": "DAABCgABwUjrTeHE1RsKAAIAAAAAAAAAAAAIAAIAAAvCCAADAAAAJwA="
+                  }
+                 },
+                 "element": "user"
+                },
+                "itemContent": {
+                 "__typename": "TimelineUser",
+                 "itemType": "TimelineUser",
+                 "userDisplayType": "User",
+                 "user_results": {
+                  "result": {
+                   "__typename": "User",
+                   "action_counts": {
+                    "favorites_count": 146
+                   },
+                   "affiliates_highlighted_label": {
+                    "label": {
+                     "badge": {
+                      "url": "https://pbs.twimg.com/profile_images/2108973816865067008/eES3dbLy_bigger.jpg"
+                     },
+                     "description": "SpaceX Super Intelligence",
+                     "url": {
+                      "url": "https://twitter.com/SpaceXSI",
+                      "urlType": "DeepLink"
+                     },
+                     "userLabelDisplayType": "Badge",
+                     "userLabelType": "BusinessLabel"
+                    }
+                   },
+                   "avatar": {
+                    "image_url": "https://pbs.twimg.com/profile_images/2057885623374290944/lmj0pawP_normal.jpg"
+                   },
+                   "banner": {
+                    "image_url": "https://pbs.twimg.com/profile_banners/1720665183188922368/1778202520"
+                   },
+                   "core": {
+                    "created_at": "Sat Nov 04 04:52:34 +0000 2023",
+                    "name": "Grok",
+                    "screen_name": "grok"
+                   },
+                   "follow_request_sent": false,
+                   "has_graduated_access": true,
+                   "id": "VXNlcjoxNzIwNjY1MTgzMTg4OTIyMzY4",
+                   "is_blue_verified": true,
+                   "location": {
+                    "location": ""
+                   },
+                   "media_permissions": {
+                    "can_media_tag": true
+                   },
+                   "notifications_settings": {
+                    "notifications_enabled": false
+                   },
+                   "parody_commentary_fan_label": "None",
+                   "pinned_items": {},
+                   "possibly_sensitive": false,
+                   "privacy": {
+                    "protected": false
+                   },
+                   "profile_bio": {
+                    "description": "@grok it",
+                    "entities": {
+                     "description": {},
+                     "url": {
+                      "urls": [
+                       {
+                        "display_url": "grok.com/download",
+                        "expanded_url": "http://grok.com/download",
+                        "indices": [
+                         0,
+                         23
+                        ],
+                        "url": "https://t.co/fqNKQSjjG9"
+                       }
+                      ]
+                     }
+                    }
+                   },
+                   "profile_image_shape": "Square",
+                   "profile_metadata": {
+                    "profile_interstitial_type": ""
+                   },
+                   "profile_translation": {
+                    "translator_type": "none"
+                   },
+                   "relationship_counts": {
+                    "followers": 9353141,
+                    "following": 4
+                   },
+                   "relationship_perspectives": {
+                    "blocked_by": false,
+                    "blocking": false,
+                    "followed_by": false,
+                    "following": false,
+                    "live_following": false,
+                    "muting": false
+                   },
+                   "rest_id": "1720665183188922368",
+                   "super_follow_eligible": false,
+                   "super_followed_by": false,
+                   "super_following": false,
+                   "tweet_counts": {
+                    "media_tweets": 4068319,
+                    "tweets": 147640996
+                   },
+                   "verification": {
+                    "verified": false,
+                    "verified_type": "Business"
+                   },
+                   "website": {
+                    "url": "https://t.co/fqNKQSjjG9"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             ]
+            },
+            "entryId": "who-to-follow-2119539324088221703",
+            "sortIndex": "2119539324088221689"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineCursor",
+             "cursorType": "Top",
+             "entryType": "TimelineTimelineCursor",
+             "value": "DAAJAAA"
+            },
+            "entryId": "cursor-top-2119539324088221697",
+            "sortIndex": "2119539324088221697"
+           },
+           {
+            "content": {
+             "__typename": "TimelineTimelineCursor",
+             "cursorType": "Bottom",
+             "entryType": "TimelineTimelineCursor",
+             "value": "DAADCgABHWodyRO___YPAAIKAAAAAAAA"
+            },
+            "entryId": "cursor-bottom-2119539324088221688",
+            "sortIndex": "2119539324088221688"
+           }
+          ],
+          "type": "TimelineAddEntries"
+         }
+        ],
+        "responseObjects": {
+         "feedbackActions": [
+          {
+           "key": "-619311538",
+           "value": {
+            "confirmation": "Thanks. Refresh this page to update these trends.",
+            "confirmationDisplayType": "Inline",
+            "feedbackType": "SeeFewer",
+            "feedbackUrl": "/2/guide/insert_feedback/trend_not_interested_in_this_feedback_key.json",
+            "hasUndoAction": false,
+            "prompt": "Not interested in this"
+           }
+          },
+          {
+           "key": "15718569",
+           "value": {
+            "confirmation": "Thanks. Refresh this page to update these trends.",
+            "confirmationDisplayType": "Inline",
+            "feedbackType": "SeeFewer",
+            "feedbackUrl": "/2/guide/insert_feedback/trend_abusive_feedback_key.json",
+            "hasUndoAction": false,
+            "prompt": "This trend is abusive or harmful"
+           }
+          },
+          {
+           "key": "-1457103155",
+           "value": {
+            "confirmation": "Thanks. Refresh this page to update these trends.",
+            "confirmationDisplayType": "Inline",
+            "feedbackType": "SeeFewer",
+            "feedbackUrl": "/2/guide/insert_feedback/trend_duplicate_feedback_key.json",
+            "hasUndoAction": false,
+            "prompt": "This trend is a duplicate"
+           }
+          },
+          {
+           "key": "-1336659320",
+           "value": {
+            "confirmation": "Thanks. Refresh this page to update these trends.",
+            "confirmationDisplayType": "BottomSheet",
+            "feedbackType": "SeeFewer",
+            "feedbackUrl": "/2/guide/insert_feedback/trend_irrelevant_content_feedback_key.json",
+            "hasUndoAction": false,
+            "prompt": "The associated content is not relevant"
+           }
+          },
+          {
+           "key": "1628041751",
+           "value": {
+            "confirmation": "Thanks. Refresh this page to update these trends.",
+            "confirmationDisplayType": "Inline",
+            "feedbackType": "SeeFewer",
+            "feedbackUrl": "/2/guide/insert_feedback/trend_spam_feedback_key.json",
+            "hasUndoAction": false,
+            "prompt": "This trend is spam"
+           }
+          },
+          {
+           "key": "2103484841",
+           "value": {
+            "confirmation": "Thanks. Refresh this page to update these trends.",
+            "confirmationDisplayType": "BottomSheet",
+            "feedbackType": "SeeFewer",
+            "feedbackUrl": "/2/guide/insert_feedback/trend_abusive_or_harmful_feedback_key.json",
+            "hasUndoAction": false,
+            "prompt": "This trend is harmful or spammy"
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "timelines": [
+      {
+       "id": "for_you",
+       "labelText": "Explore",
+       "refreshIntervalSec": 1200,
+       "scribeConfig": {
+        "page": "explore",
+        "section": "for_you"
+       },
+       "timeline": {
+        "id": "VGltZWxpbmU6DAC2CwABAAAAB2Zvcl95b3UAAA=="
+       }
+      },
+      {
+       "id": "trending",
+       "labelText": "Trending",
+       "refreshIntervalSec": 1200,
+       "scribeConfig": {
+        "page": "explore",
+        "section": "trending"
+       },
+       "timeline": {
+        "id": "VGltZWxpbmU6DAC2CwABAAAACHRyZW5kaW5nAAA="
+       }
+      },
+      {
+       "id": "news",
+       "labelText": "News",
+       "refreshIntervalSec": 1200,
+       "scribeConfig": {
+        "page": "explore",
+        "section": "news"
+       },
+       "timeline": {
+        "id": "VGltZWxpbmU6DAC2CwABAAAABG5ld3MAAA=="
+       }
+      },
+      {
+       "id": "sports",
+       "labelText": "Sports",
+       "refreshIntervalSec": 1200,
+       "scribeConfig": {
+        "page": "explore",
+        "section": "sports"
+       },
+       "timeline": {
+        "id": "VGltZWxpbmU6DAC2CwABAAAABnNwb3J0cwAA"
+       }
+      },
+      {
+       "id": "entertainment",
+       "labelText": "Entertainment",
+       "refreshIntervalSec": 1200,
+       "scribeConfig": {
+        "page": "explore",
+        "section": "entertainment"
+       },
+       "timeline": {
+        "id": "VGltZWxpbmU6DAC2CwABAAAADWVudGVydGFpbm1lbnQAAA=="
+       }
+      }
+     ]
+    },
+    "id": "ExplorePageProduct-Page"
+   }
+  }
+ }
+}

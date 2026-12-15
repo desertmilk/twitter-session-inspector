@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
@@ -69,13 +69,9 @@ class HomeModel extends Store<List<HomePage>> {
   }
 
   Future<void> movePage(int oldIndex, int newIndex) async {
-    if (newIndex > oldIndex) {
-      newIndex = newIndex - 1;
-    }
-
     final page = state.removeAt(oldIndex);
     state.insert(newIndex, page);
-    update(state);
+    update(state, force: true);
   }
 
   Future<void> save() async {

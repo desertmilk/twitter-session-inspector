@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:better_player_plus/better_player_plus.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
 import 'package:pref/pref.dart';
 import 'package:quax/generated/l10n.dart';
@@ -283,6 +283,12 @@ class _BottomBar extends StatelessWidget {
   }
 }
 
+String _playbackLabel(BuildContext context, {required bool playing, required bool finished}) {
+  final l10n = L10n.of(context);
+  if (finished) return l10n.replay;
+  return playing ? l10n.pause : l10n.play;
+}
+
 class _PlayPauseButton extends StatefulWidget {
   final BetterPlayerController controller;
 
@@ -361,16 +367,20 @@ class _PlayPauseButtonState extends State<_PlayPauseButton> {
   Widget build(BuildContext context) {
     // While buffering, yield the center to the spinner instead of overlapping it.
     if (_buffering) return const SizedBox(width: 64, height: 64);
-    return GestureDetector(
-      onTap: _onTap,
-      child: Container(
-        width: 64,
-        height: 64,
-        decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
-        child: Center(
-          child: _completed
-              ? const Icon(Icons.replay, color: Colors.white, size: 32)
-              : AnimatedPlayPause(playing: _playing, color: Colors.white, size: 32),
+    return Semantics(
+      button: true,
+      label: _playbackLabel(context, playing: _playing, finished: _completed),
+      child: GestureDetector(
+        onTap: _onTap,
+        child: Container(
+          width: 64,
+          height: 64,
+          decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+          child: Center(
+            child: _completed
+                ? const Icon(Icons.replay, color: Colors.white, size: 32)
+                : AnimatedPlayPause(playing: _playing, color: Colors.white, size: 32),
+          ),
         ),
       ),
     );
@@ -636,7 +646,8 @@ class _MuteButton extends StatelessWidget {
         return IconButton(
           iconSize: 24.0,
           color: Colors.white,
-          icon: Icon(muted ? Icons.volume_off : Icons.volume_up),
+          icon: Icon(muted ? Icons.volume_off : Icons.volume_up,
+              semanticLabel: muted ? L10n.of(context).unmute : L10n.of(context).mute),
           onPressed: () => controller.setVolume(muted ? 1.0 : 0.0),
         );
       },
@@ -656,7 +667,8 @@ class _FullscreenButton extends StatelessWidget {
       builder: (context, _) => IconButton(
         iconSize: 24.0,
         color: Colors.white,
-        icon: Icon(controller.isFullScreen ? Icons.fullscreen_exit : Icons.fullscreen),
+        icon: Icon(controller.isFullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
+            semanticLabel: controller.isFullScreen ? L10n.of(context).exit_full_screen : L10n.of(context).full_screen),
         onPressed: controller.toggleFullScreen,
       ),
     );
@@ -705,16 +717,16 @@ class _MoreButtonState extends State<_MoreButton> {
     return IconButton(
       iconSize: 24.0,
       color: Colors.white,
-      icon: const Icon(Icons.more_vert),
+      icon: Icon(Icons.more_vert, semanticLabel: L10n.of(context).more_options),
       onPressed: () => _openMenu(context),
     );
   }
 
   Future<void> _openMenu(BuildContext context) async {
-    await showModalBottomSheet<void>(
-      context: context,
-      useRootNavigator: true,
-      builder: (sheetContext) => SafeArea(
+    await showPlayerSheet<void>(
+      context,
+      widget.controller,
+      (sheetContext) => SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -750,7 +762,12 @@ class _MoreButtonState extends State<_MoreButton> {
               title: Text(L10n.of(sheetContext).download),
               onTap: () {
                 Navigator.of(sheetContext).pop();
-                downloadTweetVideo(context, widget.username, widget.downloadUrl);
+                downloadTweetVideo(
+                  context,
+                  widget.username,
+                  downloadUrlFor(
+                      widget.controller.betterPlayerDataSource?.url, widget.qualities, widget.downloadUrl),
+                );
               },
             ),
           ],
@@ -760,15 +777,68 @@ class _MoreButtonState extends State<_MoreButton> {
   }
 }
 
+bool isLandscapeVideo(BetterPlayerController controller) =>
+    (controller.videoPlayerController?.value.aspectRatio ?? 1.0) >= 1.0;
+
+Future<T?> showPlayerSheet<T>(
+  BuildContext context,
+  BetterPlayerController controller,
+  WidgetBuilder builder, {
+  bool isScrollControlled = false,
+}) {
+  // Fullscreen turns a landscape video inside a portrait screen, so sheets must turn with it.
+  if (!(controller.isFullScreen && isLandscapeVideo(controller))) {
+    return showModalBottomSheet<T>(
+      context: context,
+      isScrollControlled: isScrollControlled,
+      useRootNavigator: true,
+      builder: builder,
+    );
+  }
+  return showGeneralDialog<T>(
+    context: context,
+    useRootNavigator: true,
+    barrierDismissible: true,
+    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+    barrierColor: Theme.of(context).colorScheme.scrim.withValues(alpha: 0.32),
+    transitionDuration: const Duration(milliseconds: 200),
+    pageBuilder: (sheetContext, _, _) => RotatedBox(
+      quarterTurns: 1,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: LayoutBuilder(
+          builder: (_, constraints) => ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 640, maxHeight: constraints.maxHeight * 0.9),
+            child: Material(
+              color: Theme.of(sheetContext).colorScheme.surfaceContainerLow,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+              clipBehavior: Clip.antiAlias,
+              child: ScrollConfiguration(
+                behavior: ScrollConfiguration.of(sheetContext).copyWith(overscroll: false),
+                child: MediaQuery.removePadding(
+                  context: sheetContext,
+                  removeTop: true,
+                  removeBottom: true,
+                  child: builder(sheetContext),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 const _kSpeeds = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
 
 Future<void> _openSpeedSheet(BuildContext context, BetterPlayerController controller) async {
   final current = _valueOf(controller).speed;
-  final chosen = await showModalBottomSheet<double>(
-    context: context,
+  final chosen = await showPlayerSheet<double>(
+    context,
+    controller,
+    (_) => _SpeedSheet(speeds: _kSpeeds, selected: current),
     isScrollControlled: true,
-    useRootNavigator: true,
-    builder: (_) => _SpeedSheet(speeds: _kSpeeds, selected: current),
   );
   if (chosen != null) {
     await controller.setSpeed(chosen);
@@ -777,14 +847,14 @@ Future<void> _openSpeedSheet(BuildContext context, BetterPlayerController contro
 
 Future<void> _openQualitySheet(
     BuildContext context, BetterPlayerController controller, List<TweetVideoQuality> qualities) async {
-  final chosen = await showModalBottomSheet<TweetVideoQuality>(
-    context: context,
-    isScrollControlled: true,
-    useRootNavigator: true,
-    builder: (_) => _QualitySheet(
+  final chosen = await showPlayerSheet<TweetVideoQuality>(
+    context,
+    controller,
+    (_) => _QualitySheet(
       qualities: qualities,
       selectedUrl: controller.betterPlayerDataSource?.url,
     ),
+    isScrollControlled: true,
   );
   if (chosen == null || chosen.url == controller.betterPlayerDataSource?.url) {
     return;
@@ -796,6 +866,8 @@ Future<void> _openQualitySheet(
   await controller.setVolume(volume);
 }
 
+String videoFileName(String username, Uri videoUri) => '$username-${path.basename(videoUri.path)}';
+
 Future<void> downloadTweetVideo(BuildContext context, String username, String? downloadUrl) async {
   if (downloadUrl == null) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -805,7 +877,7 @@ Future<void> downloadTweetVideo(BuildContext context, String username, String? d
   }
 
   final videoUri = Uri.parse(downloadUrl);
-  final fileName = '$username-${path.basename(videoUri.path)}';
+  final fileName = videoFileName(username, videoUri);
 
   await downloadUriToPickedFile(
     context,
@@ -925,6 +997,7 @@ class FritterCenterPlayButton extends StatelessWidget {
           duration: const Duration(milliseconds: 300),
           child: GestureDetector(
             onTap: onPressed,
+            excludeFromSemantics: true,
             child: Container(
               width: size,
               height: size,
@@ -934,9 +1007,13 @@ class FritterCenterPlayButton extends StatelessWidget {
               ),
               child: IconButton(
                 iconSize: size / 2,
-                icon: isFinished
-                    ? Icon(Icons.replay, color: iconColor)
-                    : AnimatedPlayPause(playing: isPlaying, color: iconColor, size: size / 2),
+                icon: Semantics(
+                  // A disabled button, as in the media grid, opens the post instead and has nothing to say
+                  label: onPressed == null ? null : _playbackLabel(context, playing: isPlaying, finished: isFinished),
+                  child: isFinished
+                      ? Icon(Icons.replay, color: iconColor)
+                      : AnimatedPlayPause(playing: isPlaying, color: iconColor, size: size / 2),
+                ),
                 onPressed: onPressed,
               ),
             ),

@@ -3,16 +3,24 @@
   "@accessibility": {},
   "account": "Accounts",
   "@account": {},
+  "account_settings": "Account settings",
+  "@account_settings": {},
   "account_suspended": "Account suspended",
   "@account_suspended": {},
+  "action_bar_preview_text": "This is how the buttons under each post will look.",
+  "@action_bar_preview_text": {},
   "activate_non_confirmation_bias_mode_description": "Hide post authors. Avoid confirmation bias based on authoritative arguments.",
   "@activate_non_confirmation_bias_mode_description": {},
   "activate_non_confirmation_bias_mode_label": "Activate non-confirmation bias mode",
   "@activate_non_confirmation_bias_mode_label": {},
   "add_account": "Add account",
   "@add_account": {},
-  "add_to_group": "Add to group",
-  "@add_to_group": {},
+  "add_location": "Add location",
+  "@add_location": {
+    "description": "Accessibility label of the button that adds a location to the trends tabs"
+  },
+  "add_to_groups": "Add to groups",
+  "@add_to_groups": {},
   "all": "All",
   "@all": {},
   "all_the_great_software_used_by_fritter": "All the great software used by QuaX",
@@ -43,6 +51,34 @@
   "@autoplay_videos_description": {},
   "back": "Back",
   "@back": {},
+  "backup_accounts_unreadable": "The accounts of this backup cannot be read",
+  "@backup_accounts_unreadable": {},
+  "backup_password": "Password",
+  "@backup_password": {},
+  "backup_password_confirmation": "Confirm password",
+  "@backup_password_confirmation": {},
+  "backup_password_export_details": "The authentication cookies of your accounts will be encrypted with this password. You will need it to import this backup.",
+  "@backup_password_export_details": {},
+  "backup_password_export_title": "Protect your accounts",
+  "@backup_password_export_title": {},
+  "backup_password_import_details": "The authentication cookies of the accounts in this backup are encrypted. Enter the password chosen when exporting it.",
+  "@backup_password_import_details": {},
+  "backup_password_import_title": "Encrypted accounts",
+  "@backup_password_import_title": {},
+  "backup_password_mismatch": "The passwords do not match",
+  "@backup_password_mismatch": {},
+  "backup_password_skip_accounts": "Skip accounts",
+  "@backup_password_skip_accounts": {},
+  "backup_password_too_short": "Use at least {length} characters",
+  "@backup_password_too_short": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "backup_password_wrong": "Wrong password",
+  "@backup_password_wrong": {},
   "bad_guest_token": "X has invalidated our access token. Please try re-opening QuaX!",
   "@bad_guest_token": {},
   "cancel": "Cancel",
@@ -55,18 +91,46 @@
   "@choose": {},
   "choose_pages": "Choose pages",
   "@choose_pages": {},
+  "clear": "Clear",
+  "@clear": {
+    "description": "Accessibility label of the button that empties the search field (verb)"
+  },
   "clickToShowMore": "Show more",
   "@clickToShowMore": {},
   "close": "Close",
   "@close": {},
+  "color": "Color",
+  "@color": {},
+  "color_and_icon": "Color and icon",
+  "@color_and_icon": {
+    "description": "Tooltip of the button that opens the choice of a group's color and icon"
+  },
+  "color_number": "Color {index}",
+  "@color_number": {
+    "description": "Screen reader label of a color swatch in the group editor"
+  },
+  "community": "Community",
+  "@community": {},
+  "community_about": "About",
+  "@community_about": {},
+  "community_created": "Created {date}",
+  "@community_created": {},
+  "community_members_of": "Members of {name}",
+  "@community_members_of": {},
   "community_notes_header": "Users added context",
   "@community_notes_header": {},
+  "community_rules": "Rules",
+  "@community_rules": {},
   "confirm_close_fritter": "Are you sure you want to close QuaX?",
   "@confirm_close_fritter": {},
   "contribute": "Contribute",
   "@contribute": {},
   "copied_version_to_clipboard": "Copied version to clipboard",
   "@copied_version_to_clipboard": {},
+  "copy_post_link": "Copy post link",
+  "@copy_post_link": {},
+  "copy_post_text": "Copy post text",
+  "@copy_post_text": {},
   "could_not_contact_twitter": "Could not contact X",
   "@could_not_contact_twitter": {},
   "could_not_find_any_tweets_by_this_user": "Couldn't find any posts by this user!",
@@ -79,6 +143,12 @@
   "@create": {},
   "create_new_folder": "Create new folder",
   "@create_new_folder": {},
+  "custom_order": "Custom",
+  "@custom_order": {
+    "description": "Sort option: the order the user chose by dragging the subscriptions"
+  },
+  "customize_action_bar": "Customize action bar",
+  "@customize_action_bar": {},
   "dark": "Dark",
   "@dark": {},
   "data": "Data",
@@ -87,10 +157,10 @@
   "@data_exported_to_fileName": {},
   "data_imported_successfully": "Data imported successfully",
   "@data_imported_successfully": {},
-  "date_created": "Date Created",
-  "@date_created": {},
   "date_subscribed": "Date Subscribed",
   "@date_subscribed": {},
+  "default_color": "Default color",
+  "@default_color": {},
   "default_feed_tab": "Default feed tab",
   "@default_feed_tab": {},
   "default_feed_tab_description": "Which tab is shown in the main feed",
@@ -117,10 +187,18 @@
   "@disable_screenshots_hint": {},
   "disable_warnings_for_unrelated_posts_in_feed": "Disable warnings for unrelated posts in feed",
   "@disable_warnings_for_unrelated_posts_in_feed": {},
-  "disable_warnings_for_unrelated_posts_in_feed_description": "X is known to sometimes show posts in feed from people you do not follow. This option disables the QuaX warning popup when this issue occurs.",
+  "disable_warnings_for_unrelated_posts_in_feed_description": "𝕏 is known to sometimes show posts in feed from people you do not follow. This option hides the QuaX warning shown above the feed when this issue occurs.",
   "@disable_warnings_for_unrelated_posts_in_feed_description": {},
   "disabled": "Disabled",
   "@disabled": {},
+  "discard": "Discard",
+  "@discard": {
+    "description": "Button of the dialog asking to discard the changes of a group: close without saving"
+  },
+  "discard_changes": "Discard changes?",
+  "@discard_changes": {},
+  "discard_changes_description": "The group will stay as it was.",
+  "@discard_changes_description": {},
   "discord_popup_dont_show_again": "Don't show this again",
   "@discord_popup_dont_show_again": {},
   "discord_popup_join": "Join",
@@ -129,10 +207,20 @@
   "@discord_popup_message": {},
   "discord_popup_title": "Join the QuaX Discord",
   "@discord_popup_title": {},
+  "discuss_on_discord": "Discuss on Discord",
+  "@discuss_on_discord": {},
   "dismiss": "Dismiss",
   "@dismiss": {},
+  "done": "Done",
+  "@done": {
+    "description": "Button closing the sheet of groups"
+  },
   "download": "Download",
   "@download": {},
+  "download_all": "Download all",
+  "@download_all": {
+    "description": "Verb: downloads every photo, video and GIF of a post at once. Button and menu label"
+  },
   "download_handling": "Download handling",
   "@download_handling": {},
   "download_handling_description": "How downloading should work",
@@ -145,21 +233,25 @@
   "@download_media_no_url": {},
   "download_path": "Download path",
   "@download_path": {},
+  "downloading_all_media": "Downloading all media...",
+  "@downloading_all_media": {},
   "downloading_media": "Downloading media...",
   "@downloading_media": {},
   "edit_folder": "Edit folder",
   "@edit_folder": {},
+  "edit_group": "Edit group",
+  "@edit_group": {},
   "ended_timeago_format_endsAt_allowFromNow_true": "Ended {timeagoFormat}",
   "@ended_timeago_format_endsAt_allowFromNow_true": {},
   "ends_timeago_format_endsAt_allowFromNow_true": "Ends {timeagoFormat}",
   "@ends_timeago_format_endsAt_allowFromNow_true": {},
-  "enter_your_twitter_username": "Enter your X username",
-  "@enter_your_twitter_username": {},
+  "exit_full_screen": "Exit full screen",
+  "@exit_full_screen": {},
   "export": "Export",
   "@export": {},
   "export_accounts": "Export accounts?",
   "@export_accounts": {},
-  "export_accounts_details": "⚠️ This exports connection cookies of your x.com accounts. Do not share this backup with anyone.",
+  "export_accounts_details": "Exports the authentication cookies of your x.com accounts, encrypted with a password you choose. Keep this backup to yourself.",
   "@export_accounts_details": {},
   "export_liked_posts": "Export liked posts?",
   "@export_liked_posts": {},
@@ -183,24 +275,70 @@
   "@favorites": {},
   "feed": "Feed",
   "@feed": {},
-  "feed_contains_unrelated_tweets": "Your feed seems to contain posts from people you do not follow.\n\nThis is a know bug on X side.\n\nTo fix it, try to log out from your current account and log in with another account.",
+  "feed_contains_unrelated_tweets": "Your feed seems to contain posts from people you do not follow. This is a known bug on 𝕏's side. To fix it, try to log out from your current account and log in with another account.",
   "@feed_contains_unrelated_tweets": {},
   "feed_issue_detected": "Feed issue detected",
   "@feed_issue_detected": {},
+  "feed_limited_message": "X is cracking down on open source clients and suspends the accounts of users whose activity looks suspicious. To limit the risk, QuaX only loads part of this feed. We're working on a solution so that feeds load in full again. Subscriptions loaded: {loaded}/{total}",
+  "@feed_limited_message": {},
+  "feed_limited_title": "Feed limited to protect your account",
+  "@feed_limited_title": {},
+  "feed_rate_limited_message": "You probably have too many subscriptions. Try again later or add an account to increase your quota. Subscriptions loaded: {loaded}/{total}",
+  "@feed_rate_limited_message": {
+    "description": "Details of the rate-limit error shown above a feed or group that could only partly load. {loaded} is the number of subscriptions whose posts could be loaded, {total} the number of subscriptions in the feed",
+    "placeholders": {
+      "loaded": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feed_rate_limited_title": "The whole feed could not be loaded",
+  "@feed_rate_limited_title": {
+    "description": "Title of the error shown above a feed or group that could only partly load because of X rate limits"
+  },
+  "feed_rate_limited_until_message": "You probably have too many subscriptions. Try again at {time} or add an account to increase your quota. Subscriptions loaded: {loaded}/{total}",
+  "@feed_rate_limited_until_message": {
+    "description": "Same as feed_rate_limited_message, when X told when the quota comes back. {time} is a time of day",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "loaded": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "filters": "Filters",
   "@filters": {},
   "finish": "Finish",
   "@finish": {},
-  "finished_with_snapshotData_users": "Finished with {snapshotData} users",
-  "@finished_with_snapshotData_users": {},
   "folder_is_empty": "This folder is empty",
   "@folder_is_empty": {},
   "folder_name": "Folder name",
   "@folder_name": {},
   "folder_post_count": "{count, plural, one{1 post} other{{count} posts}}",
   "@folder_post_count": {},
+  "followed": "Followed",
+  "@followed": {
+    "description": "Title of the list of everything the user follows (accounts, saved searches), on the subscriptions page"
+  },
   "followers": "Followers",
   "@followers": {},
+  "followers_after_count": "{count, plural, one{Follower} other{Followers}}",
+  "@followers_after_count": {
+    "description": "The word after the number of followers of a list, as in \"4.9K Followers\". The number is shown apart, in bold",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "following": "Following",
   "@following": {},
   "forbidden": "X says access to this is forbidden",
@@ -209,6 +347,8 @@
   "@foryou": {},
   "fritter": "QuaX",
   "@fritter": {},
+  "full_screen": "Full screen",
+  "@full_screen": {},
   "general": "General",
   "@general": {},
   "group_name": "{name}",
@@ -217,28 +357,81 @@
   "@groups": {},
   "help_make_fritter_even_better": "Help make QuaX even better",
   "@help_make_fritter_even_better": {},
+  "hidden_from_main_feed": "Hidden from the main feed",
+  "@hidden_from_main_feed": {
+    "description": "Shown under a followed account whose posts are hidden from the main feed"
+  },
   "hide": "Hide",
   "@hide": {},
   "hide_from_main_feed": "Hide from main feed",
   "@hide_from_main_feed": {},
+  "hide_groups": "Hide groups",
+  "@hide_groups": {},
+  "hide_release_notes": "Hide the release notes",
+  "@hide_release_notes": {
+    "description": "Accessibility label of the button that hides the release notes post"
+  },
   "hide_sensitive_tweets": "Hide sensitive posts",
   "@hide_sensitive_tweets": {},
   "home": "Home",
   "@home": {},
+  "i_accept_the_risk": "I accept the risk",
+  "@i_accept_the_risk": {},
+  "icon": "Icon",
+  "@icon": {},
+  "icon_number": "Icon {index}",
+  "@icon_number": {
+    "description": "Screen reader label of an icon choice in the group editor"
+  },
+  "image": "Image",
+  "@image": {
+    "description": "Accessibility label of an image that opens in full screen when tapped"
+  },
   "image_quality": "Image quality",
   "@image_quality": {},
   "import": "Import",
   "@import": {},
   "import_backup": "Import backup",
   "@import_backup": {},
+  "import_count_subscriptions": "{count, plural, one{Import {count} subscription} other{Import {count} subscriptions}}",
+  "@import_count_subscriptions": {
+    "description": "Button of that dialog importing {count} subscriptions",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "import_data_from_another_device": "Import data from another device",
   "@import_data_from_another_device": {},
   "import_subscriptions": "Import subscriptions",
   "@import_subscriptions": {},
+  "import_subscriptions_intro": "Enter the username of a public 𝕏 account to import its subscriptions.",
+  "@import_subscriptions_intro": {
+    "description": "Intro of the page importing the subscriptions (followed accounts) of any X account, the user's own or someone else's"
+  },
   "import_subscriptions_text": "Subscriptions are local to QuaX. They are independent from subscriptions on your real X account. Logging-in does not affect QuaX subscriptions.\n\nDo you want to import subscriptions from @{screenName} in QuaX ?",
   "@import_subscriptions_text": {},
+  "import_too_many_subscriptions_warning": "You are about to import {count} subscriptions. Following more than {limit} subscriptions exposes you to rate limits from 𝕏.",
+  "@import_too_many_subscriptions_warning": {
+    "description": "Body of the dialog shown before importing more subscriptions than the feeds can load without hitting X rate limits. {count} is the number of subscriptions to import, {limit} the recommended maximum, both always above 255",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "imported_snapshot_data_users_so_far": "{snapshotData} users imported so far",
   "@imported_snapshot_data_users_so_far": {},
+  "in_the_group": "In the group",
+  "@in_the_group": {
+    "description": "Section title in the group editor: subscriptions already in the group when it was opened"
+  },
+  "include_accounts_in_groups": "Include accounts in groups",
+  "@include_accounts_in_groups": {},
   "include_replies": "Include replies",
   "@include_replies": {},
   "include_retweets": "Include reposts",
@@ -247,6 +440,34 @@
   "@join_our_discord": {},
   "joined": "Joined {date}",
   "@joined": {},
+  "keep_editing": "Keep editing",
+  "@keep_editing": {
+    "description": "Button of the dialog asking to discard the changes of a group: go back to the editor"
+  },
+  "keep_feed_position": "Keep the feed position",
+  "@keep_feed_position": {},
+  "keep_feed_position_description": "Feeds reopen where you left them, without loading new posts. Pull down to load them.",
+  "@keep_feed_position_description": {},
+  "kind_accounts": "Accounts",
+  "@kind_accounts": {
+    "description": "Filter chip: show only the followed accounts"
+  },
+  "kind_communities": "Communities",
+  "@kind_communities": {
+    "description": "Filter chip: show only the followed communities"
+  },
+  "kind_lists": "Lists",
+  "@kind_lists": {
+    "description": "Filter chip: show only the followed lists"
+  },
+  "kind_searches": "Searches",
+  "@kind_searches": {
+    "description": "Filter chip: show only the saved searches"
+  },
+  "label_with_count": "{label} {count}",
+  "@label_with_count": {
+    "description": "Filter chip: a kind of subscription and how many there are, e.g. Accounts 8"
+  },
   "language": "Language",
   "@language": {},
   "language_subtitle": "Requires a restart",
@@ -259,17 +480,53 @@
   "@licenses": {},
   "light": "Light",
   "@light": {},
+  "like": "Like",
+  "@like": {
+    "description": "Accessibility label of the button that likes a post (verb)"
+  },
   "likes_stay_on_device_notice": "Likes stay on this device. X can't see them.",
   "@likes_stay_on_device_notice": {},
+  "link_copied": "Link copied",
+  "@link_copied": {},
+  "list_followers_of": "Followers of {name}",
+  "@list_followers_of": {
+    "description": "Title of the page listing the accounts that follow an X list",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "list_members_of": "Members of {name}",
+  "@list_members_of": {
+    "description": "Title of the page listing the accounts of an X list",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "load_media_manually": "Load media manually",
   "@load_media_manually": {},
   "load_media_manually_description": "Photos and videos won't load until you tap them, to save mobile data.",
   "@load_media_manually_description": {},
+  "load_the_whole_feed": "Load the whole feed",
+  "@load_the_whole_feed": {},
+  "load_the_whole_feed_title": "Load the whole feed?",
+  "@load_the_whole_feed_title": {},
+  "load_the_whole_feed_warning": "Loading every subscription sends many more requests to X, which may suspend your account. This applies to all your feeds.",
+  "@load_the_whole_feed_warning": {},
+  "log_in_again": "Log in again",
+  "@log_in_again": {},
+  "log_out": "Log out",
+  "@log_out": {
+    "description": "Button removing the X account the user just logged in with from QuaX"
+  },
   "logging": "Logging",
   "@logging": {},
   "logging_in_quax": "Logging in QuaX",
   "@logging_in_quax": {},
-  "logging_in_quax_information": "The account you're logged in doesn't change your experience. Subscriptions, groups and saved posts are local to the app and don't affect your real account. The authentication is needed to actually fetch data from X, and doesn't enable support for interacting with posts (like, repost, ...). You can login with several accounts: in this case, QuaX will chose one of them randomly for each request it makes to x.com (search, show a profile, display feed, ...). This might help reducing \"Too many requests\" errors.",
+  "logging_in_quax_information": "The account you're logged in doesn't change your experience. Subscriptions, groups and saved posts are local to the app and don't affect your real account. The authentication is needed to actually fetch data from 𝕏, and doesn't enable support for interacting with posts (like, repost, ...). You can login with several accounts: in this case, QuaX will chose one of them randomly for each request it makes to x.com (search, show a profile, display feed, ...). This might help reducing \"Too many requests\" errors.",
   "@logging_in_quax_information": {},
   "login": "Login",
   "@login": {},
@@ -287,18 +544,73 @@
   "@media_grid_columns": {},
   "media_grid_columns_description": "Number of columns in the media grid",
   "@media_grid_columns_description": {},
+  "members_after_count": "{count, plural, one{Member} other{Members}}",
+  "@members_after_count": {
+    "description": "The word after the number of members of a community or of a list, as in \"42 Members\". The number is shown apart, in bold",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "missing_page": "Missing page",
   "@missing_page": {},
+  "more": "More",
+  "@more": {},
+  "more_colors": "More colors",
+  "@more_colors": {
+    "description": "Tooltip of the button that shows every color a group can take"
+  },
   "more_info": "More info",
   "@more_info": {},
+  "more_options": "More options",
+  "@more_options": {},
+  "move_down": "Move down",
+  "@move_down": {
+    "description": "Screen reader action on a subscription in the custom order: move it one row down"
+  },
+  "move_up": "Move up",
+  "@move_up": {
+    "description": "Screen reader action on a subscription in the custom order: move it one row up"
+  },
+  "mute": "Mute",
+  "@mute": {},
   "mute_video_description": "Whether videos should be muted by default",
   "@mute_video_description": {},
   "mute_videos": "Mute videos",
   "@mute_videos": {},
+  "n_accounts": "{count, plural, one{1 account} other{{count} accounts}}",
+  "@n_accounts": {},
+  "n_communities": "{count, plural, one{{count} community} other{{count} communities}}",
+  "@n_communities": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "n_lists": "{count, plural, one{{count} list} other{{count} lists}}",
+  "@n_lists": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "n_searches": "{count, plural, one{1 search} other{{count} searches}}",
+  "@n_searches": {},
+  "n_selected": "{count, plural, one{1 selected} other{{count} selected}}",
+  "@n_selected": {
+    "description": "Title of the top bar while subscriptions are selected"
+  },
+  "n_subscriptions_removed": "{count, plural, one{1 subscription removed} other{{count} subscriptions removed}}",
+  "@n_subscriptions_removed": {},
   "name": "Name",
   "@name": {},
-  "never_show_again": "Never show again",
-  "@never_show_again": {},
+  "new_badge": "New",
+  "@new_badge": {},
+  "new_group": "New group",
+  "@new_group": {},
   "next": "Next",
   "@next": {},
   "no": "No",
@@ -307,20 +619,34 @@
   "@no_account_available_message": {},
   "no_account_available_title": "No account available right now",
   "@no_account_available_title": {},
+  "no_followed_communities": "You follow no communities.",
+  "@no_followed_communities": {},
+  "no_followed_lists": "You follow no lists.",
+  "@no_followed_lists": {
+    "description": "Subscriptions page, when the Lists filter has nothing to show"
+  },
   "no_liked_posts_yet": "You haven't liked any posts yet!",
   "@no_liked_posts_yet": {},
+  "no_members_yet": "No members yet",
+  "@no_members_yet": {},
   "no_results": "No results",
   "@no_results": {},
   "no_results_for": "No results for:",
   "@no_results_for": {},
+  "no_saved_searches": "You have no saved searches.",
+  "@no_saved_searches": {},
+  "no_subscription_matches": "None of your subscriptions match “{query}”.",
+  "@no_subscription_matches": {},
   "no_subscriptions_try_searching_or_importing_some": "No subscriptions. Try searching or importing some!",
   "@no_subscriptions_try_searching_or_importing_some": {},
-  "no_working_account_message": "It looks like none of your accounts are working right now. Sign in with another account or try again later.",
-  "@no_working_account_message": {},
-  "no_working_account_title": "Your accounts aren't working",
-  "@no_working_account_title": {},
-  "not_logged_in": "You are not logged in",
-  "@not_logged_in": {},
+  "not_found_message": "𝕏 sometimes answers this way even in normal use. Try again in a moment.",
+  "@not_found_message": {
+    "description": "Details of that error, above a single Retry button"
+  },
+  "not_found_title": "Error 404",
+  "@not_found_title": {
+    "description": "Title of the error shown when X answers 404, which happens now and then in normal use. The code 404 is widely known, keep it"
+  },
   "not_set": "Not set",
   "@not_set": {},
   "note_due_to_a_twitter_limitation_not_all_tweets_may_be_included": "Note: Due to a X limitation, not all posts may be included",
@@ -329,6 +655,64 @@
   "@numberFormat_format_total_votes": {},
   "ok": "OK",
   "@ok": {},
+  "onboarding_all_set_title": "You're all set!",
+  "@onboarding_all_set_title": {},
+  "onboarding_backup_description": "Pick up QuaX right where you left off",
+  "@onboarding_backup_description": {
+    "description": "Under \"Import backup\" in the welcome wizard: restoring a backup brings QuaX back as it was"
+  },
+  "onboarding_continue_without_account": "Continue without an account",
+  "@onboarding_continue_without_account": {},
+  "onboarding_import_from": "Import from @{screenName}",
+  "@onboarding_import_from": {
+    "description": "Button importing the subscriptions of the X account the user just logged in with",
+    "placeholders": {
+      "screenName": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding_import_from_another_account": "Import from another account",
+  "@onboarding_import_from_another_account": {},
+  "onboarding_import_text": "Bring the accounts you follow on 𝕏 into QuaX. Your 𝕏 account stays untouched.",
+  "@onboarding_import_text": {},
+  "onboarding_logged_in_text": "QuaX uses @{screenName} to load posts and profiles.",
+  "@onboarding_logged_in_text": {
+    "description": "Shown when the user comes back to the login step of the welcome wizard after logging in",
+    "placeholders": {
+      "screenName": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding_logged_in_title": "You're logged in",
+  "@onboarding_logged_in_title": {},
+  "onboarding_login_details": "Which account should I use?",
+  "@onboarding_login_details": {
+    "description": "Title of an expandable section explaining that any X account can be used to log in, and that several can be added"
+  },
+  "onboarding_login_text": "𝕏 only shows its content to logged-in users. QuaX never posts, likes or follows for you.",
+  "@onboarding_login_text": {},
+  "onboarding_login_title": "Log in to 𝕏",
+  "@onboarding_login_title": {},
+  "onboarding_no_account_text": "Without an account, QuaX can only open 𝕏 links. Feeds, search and subscriptions won't work.",
+  "@onboarding_no_account_text": {},
+  "onboarding_no_account_title": "Continue without an account?",
+  "@onboarding_no_account_title": {},
+  "onboarding_not_now": "Not now",
+  "@onboarding_not_now": {},
+  "onboarding_start_fresh": "Get started",
+  "@onboarding_start_fresh": {},
+  "onboarding_start_fresh_description": "Set QuaX up step by step",
+  "@onboarding_start_fresh_description": {},
+  "onboarding_theme_text": "You can change it anytime in the settings.",
+  "@onboarding_theme_text": {},
+  "onboarding_theme_title": "Choose your theme",
+  "@onboarding_theme_title": {},
+  "onboarding_welcome_text": "Browse 𝕏 with no ads or trackers. Your interactions stay on your device.",
+  "@onboarding_welcome_text": {},
+  "onboarding_welcome_title": "Welcome to QuaX",
+  "@onboarding_welcome_title": {},
   "oops_something_went_wrong": "Oops! Something went wrong 🥲",
   "@oops_something_went_wrong": {},
   "open_in_browser": "Open in browser",
@@ -341,22 +725,36 @@
   "@option_open_links_in_embedded_browser_description": {},
   "option_open_links_in_embedded_browser_label": "Open links in the app",
   "@option_open_links_in_embedded_browser_label": {},
+  "other_subscriptions": "Other subscriptions",
+  "@other_subscriptions": {
+    "description": "Section title in the group editor: subscriptions that were not in the group"
+  },
   "page_not_found": "X says the page does not exist, but that may not be true",
   "@page_not_found": {},
-  "pick_a_color": "Pick a color!",
-  "@pick_a_color": {},
+  "part_of_selection_in_group": "{count} of {total} already in it",
+  "@part_of_selection_in_group": {
+    "description": "Under a group in the sheet: how many selected subscriptions are already members"
+  },
+  "pause": "Pause",
+  "@pause": {
+    "description": "Accessibility label of the button that pauses a video (verb)"
+  },
+  "photos": "Photos",
+  "@photos": {},
   "pick_an_icon": "Pick an icon!",
   "@pick_an_icon": {},
   "pinned_tweet": "Pinned post",
   "@pinned_tweet": {},
+  "play": "Play",
+  "@play": {
+    "description": "Accessibility label of the button that plays a video (verb)"
+  },
   "playback_speed": "Playback speed",
   "@playback_speed": {},
   "please_check_your_internet_connection_error_message": "Please check your Internet connection.\n\n{errorMessage}",
   "@please_check_your_internet_connection_error_message": {},
   "please_enter_a_name": "Please enter a name",
   "@please_enter_a_name": {},
-  "please_note_that_the_method_fritter_uses_to_import_subscriptions_is_heavily_rate_limited_by_twitter_so_this_may_fail_if_you_have_a_lot_of_followed_accounts": "Please note that the method QuaX uses to import subscriptions is heavily rate-limited by X, so this may fail if you have a lot of followed accounts.",
-  "@please_note_that_the_method_fritter_uses_to_import_subscriptions_is_heavily_rate_limited_by_twitter_so_this_may_fail_if_you_have_a_lot_of_followed_accounts": {},
   "possibly_sensitive": "Potentially sensitive",
   "@possibly_sensitive": {},
   "possibly_sensitive_profile": "This profile may include potentially sensitive images, language, or other content. Do you still want to view it?",
@@ -367,6 +765,16 @@
   "@prefix": {},
   "private_profile": "Private profile",
   "@private_profile": {},
+  "profile_banner": "Banner",
+  "@profile_banner": {
+    "description": "Accessibility label of the banner image at the top of a profile"
+  },
+  "profile_picture": "Profile picture",
+  "@profile_picture": {},
+  "protected_posts_message": "Only approved followers can see @{screenName}’s posts.",
+  "@protected_posts_message": {},
+  "protected_posts_title": "These posts are protected",
+  "@protected_posts_title": {},
   "quality": "Quality",
   "@quality": {},
   "quality_high": "High",
@@ -377,28 +785,63 @@
   "@quality_maximum": {},
   "quality_medium": "Medium",
   "@quality_medium": {},
-  "quax_doesnt_work_without_account_please_login": "QuaX doesn't work without an X account, please login to continue using the app.\n\nX doesn't allow accessing their APIs without an account.",
-  "@quax_doesnt_work_without_account_please_login": {},
-  "rate_limited_message": "You've made too many requests in too short a time. Try again later or add another account to keep using QuaX.",
+  "rate_limited_message": "You've made too many requests in too short a time. Try again later or add an account to increase your quota.",
   "@rate_limited_message": {},
   "rate_limited_title": "Rate limited by 𝕏",
   "@rate_limited_title": {},
+  "rate_limited_until_title": "Rate limited by 𝕏 until {time}",
+  "@rate_limited_until_title": {
+    "description": "Title of the rate-limit error. {time} is the time of day when the quota comes back",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "Refresh",
+  "@refresh": {},
+  "release_notes_version": "Version {version}",
+  "@release_notes_version": {
+    "description": "Heading of the changes of one version in the release notes"
+  },
   "released_under_the_mit_license": "Released under the MIT License",
   "@released_under_the_mit_license": {},
+  "remove_from_saved": "Remove from saved",
+  "@remove_from_saved": {
+    "description": "Accessibility label of the button that removes a post from the saved posts"
+  },
   "rename": "Rename",
   "@rename": {},
+  "replay": "Replay",
+  "@replay": {
+    "description": "Accessibility label of the button that plays a finished video again (verb)"
+  },
+  "replies": "Replies",
+  "@replies": {
+    "description": "Accessibility label of the reply count of a post"
+  },
   "replying_to": "Replying to",
   "@replying_to": {},
   "report": "Report",
   "@report": {},
   "report_a_bug": "Report a bug",
   "@report_a_bug": {},
+  "reposts": "Reposts",
+  "@reposts": {
+    "description": "Accessibility label of the repost count of a post"
+  },
   "reset_home_pages": "Reset pages to default",
   "@reset_home_pages": {},
+  "reset_to_default": "Reset to default",
+  "@reset_to_default": {},
   "restart_video_player": "Restart video player",
   "@restart_video_player": {},
   "retry": "Retry",
   "@retry": {},
+  "reverse_order": "Reverse order",
+  "@reverse_order": {
+    "description": "Accessibility label of the button switching a list between ascending and descending order"
+  },
   "save": "Save",
   "@save": {},
   "save_bandwidth_using_smaller_images": "Save bandwidth with smaller images",
@@ -407,20 +850,181 @@
   "@save_to_folder": {},
   "saved": "Saved",
   "@saved": {},
+  "saved_media_count": "Saved {saved} of {total} media",
+  "@saved_media_count": {
+    "description": "Shown once a bulk download of the media of a post ends",
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "saved_to_folder": "Saved to {name}",
   "@saved_to_folder": {},
   "saved_tweet_too_large": "This saved post could not be displayed, as it's too big to load. Please report it to the developers.",
   "@saved_tweet_too_large": {},
+  "scroll_to_top": "Scroll to top",
+  "@scroll_to_top": {},
   "search": "Search",
   "@search": {},
+  "search_filters_accounts": "Accounts",
+  "@search_filters_accounts": {},
+  "search_filters_add_account": "Add an account",
+  "@search_filters_add_account": {},
+  "search_filters_all_languages": "All languages",
+  "@search_filters_all_languages": {},
+  "search_filters_any_words": "Any of these words",
+  "@search_filters_any_words": {},
+  "search_filters_button": "{count, plural, =0{Filters} one{Filters, 1 active} other{Filters, {count} active}}",
+  "@search_filters_button": {},
+  "search_filters_chip_any_words": "Any of: {words}",
+  "@search_filters_chip_any_words": {},
+  "search_filters_chip_from": "From @{account}",
+  "@search_filters_chip_from": {},
+  "search_filters_chip_links_only": "Links only",
+  "@search_filters_chip_links_only": {},
+  "search_filters_chip_mention": "Mentioning @{account}",
+  "@search_filters_chip_mention": {},
+  "search_filters_chip_min_likes": "{count, plural, one{At least 1 like} other{At least {count} likes}}",
+  "@search_filters_chip_min_likes": {},
+  "search_filters_chip_min_replies": "{count, plural, one{At least 1 reply} other{At least {count} replies}}",
+  "@search_filters_chip_min_replies": {},
+  "search_filters_chip_min_reposts": "{count, plural, one{At least 1 repost} other{At least {count} reposts}}",
+  "@search_filters_chip_min_reposts": {},
+  "search_filters_chip_no_links": "Without links",
+  "@search_filters_chip_no_links": {},
+  "search_filters_chip_no_replies": "Without replies",
+  "@search_filters_chip_no_replies": {},
+  "search_filters_chip_none_word": "Without “{word}”",
+  "@search_filters_chip_none_word": {},
+  "search_filters_chip_quotes": "Quotes of a post",
+  "@search_filters_chip_quotes": {
+    "description": "Chip of a search showing the posts that quote one post, opened from the repost button of that post"
+  },
+  "search_filters_chip_replies_only": "Replies only",
+  "@search_filters_chip_replies_only": {},
+  "search_filters_chip_reposts": "With reposts",
+  "@search_filters_chip_reposts": {},
+  "search_filters_chip_since": "Since {date}",
+  "@search_filters_chip_since": {},
+  "search_filters_chip_to": "Replying to @{account}",
+  "@search_filters_chip_to": {},
+  "search_filters_chip_until": "Until {date}",
+  "@search_filters_chip_until": {},
+  "search_filters_clear_all": "Clear all",
+  "@search_filters_clear_all": {},
+  "search_filters_content": "Content",
+  "@search_filters_content": {},
+  "search_filters_engagement": "Minimum engagement",
+  "@search_filters_engagement": {},
+  "search_filters_exclude": "Exclude",
+  "@search_filters_exclude": {},
+  "search_filters_from_accounts": "From these accounts",
+  "@search_filters_from_accounts": {},
+  "search_filters_hashtags": "Hashtags",
+  "@search_filters_hashtags": {},
+  "search_filters_images": "Images",
+  "@search_filters_images": {},
+  "search_filters_in_my_language": "In my language ({language})",
+  "@search_filters_in_my_language": {},
+  "search_filters_include": "Include",
+  "@search_filters_include": {},
+  "search_filters_likes": "Likes",
+  "@search_filters_likes": {},
+  "search_filters_links": "Links",
+  "@search_filters_links": {},
+  "search_filters_mentions": "Mentioning",
+  "@search_filters_mentions": {},
+  "search_filters_my_language": "My language",
+  "@search_filters_my_language": {},
+  "search_filters_my_language_hint": "Follows the app language, currently {language}",
+  "@search_filters_my_language_hint": {},
+  "search_filters_no_filter": "No filter",
+  "@search_filters_no_filter": {},
+  "search_filters_none_words": "None of these words",
+  "@search_filters_none_words": {},
+  "search_filters_only": "Only",
+  "@search_filters_only": {},
+  "search_filters_other_language": "Other",
+  "@search_filters_other_language": {},
+  "search_filters_period": "Date range",
+  "@search_filters_period": {},
+  "search_filters_show_results": "Show results",
+  "@search_filters_show_results": {},
+  "search_filters_since": "Since",
+  "@search_filters_since": {},
+  "search_filters_to_accounts": "In reply to",
+  "@search_filters_to_accounts": {},
+  "search_filters_until": "Until",
+  "@search_filters_until": {},
+  "search_filters_words": "Words",
+  "@search_filters_words": {},
+  "search_on_x": "Search “{query}” on X",
+  "@search_on_x": {},
+  "search_rejected_message": "𝕏 doesn't accept some combinations of words and filters. Try again with another search.",
+  "@search_rejected_message": {
+    "description": "Body of the card titled search_rejected_title: the search itself is at fault, not QuaX"
+  },
+  "search_rejected_title": "𝕏 rejected this search",
+  "@search_rejected_title": {
+    "description": "Title of the card shown in place of search results when 𝕏 refused to run the search the user typed, e.g. some filters alone on the Top tab"
+  },
+  "search_tab_communities": "Communities",
+  "@search_tab_communities": {},
+  "search_tab_latest": "Latest",
+  "@search_tab_latest": {},
+  "search_tab_lists": "Lists",
+  "@search_tab_lists": {
+    "description": "Tab of the search results that lists the X lists found"
+  },
+  "search_tab_people": "People",
+  "@search_tab_people": {},
+  "search_tab_top": "Top",
+  "@search_tab_top": {},
   "search_term": "Search term",
   "@search_term": {},
+  "search_web_archive": "Search Web Archive",
+  "@search_web_archive": {},
+  "search_your_subscriptions": "Search your subscriptions",
+  "@search_your_subscriptions": {},
+  "section_with_count": "{label} · {count}",
+  "@section_with_count": {
+    "description": "Title of a section of a list followed by how many items it holds",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "select": "Select",
   "@select": {},
+  "select_subscription": "Select {name}",
+  "@select_subscription": {
+    "description": "Screen reader label of the avatar of a subscription, which selects it"
+  },
   "send": "Send",
   "@send": {},
+  "session_rejected_message": "Check that the account still works on x.com, then log in again.",
+  "@session_rejected_message": {},
+  "session_rejected_title": "𝕏 logged out {account}",
+  "@session_rejected_title": {
+    "description": "Title of the error shown when 𝕏 answered 401: the session of the account is no longer valid. {account} is its screen name, e.g. \"@alice\"",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
   "settings": "Settings",
   "@settings": {},
+  "share": "Share",
+  "@share": {},
   "share_article_as_image": "Share article as image",
   "@share_article_as_image": {},
   "share_article_link": "Share article link",
@@ -443,18 +1047,77 @@
   "@should_check_for_updates_label": {},
   "show": "Show",
   "@show": {},
+  "show_groups": "Show groups",
+  "@show_groups": {},
   "show_in_main_feed": "Show in main feed",
   "@show_in_main_feed": {},
   "show_navigation_labels": "Show navigation labels?",
   "@show_navigation_labels": {},
+  "show_original": "Show original",
+  "@show_original": {},
+  "skip": "Skip",
+  "@skip": {
+    "description": "Button skipping an optional step of the welcome wizard"
+  },
   "something_broke_in_fritter": "Something broke in QuaX.",
   "@something_broke_in_fritter": {},
   "sorry_the_replied_tweet_could_not_be_found": "Sorry, the replied post could not be found!",
   "@sorry_the_replied_tweet_could_not_be_found": {},
+  "sort_by": "Sort by",
+  "@sort_by": {
+    "description": "Accessibility label of the menu choosing how a list is sorted"
+  },
+  "sort_by_value": "Sort by: {value}",
+  "@sort_by_value": {
+    "description": "Screen reader label of the sort button, e.g. Sort by: Name"
+  },
+  "space_back_10_seconds": "Back 10 seconds",
+  "@space_back_10_seconds": {},
+  "space_ended": "Ended",
+  "@space_ended": {},
+  "space_forward_10_seconds": "Forward 10 seconds",
+  "@space_forward_10_seconds": {},
+  "space_host": "Host",
+  "@space_host": {},
+  "space_hosts": "Hosts",
+  "@space_hosts": {},
+  "space_listen_live": "Listen live",
+  "@space_listen_live": {},
+  "space_listening": "{count, plural, one{1 listening} other{{count} listening}}",
+  "@space_listening": {},
+  "space_live": "Live",
+  "@space_live": {},
+  "space_no_recording": "No recording",
+  "@space_no_recording": {},
+  "space_not_started": "Not started yet",
+  "@space_not_started": {},
+  "space_play_recording": "Play recording",
+  "@space_play_recording": {},
+  "space_speakers": "Speakers",
+  "@space_speakers": {},
+  "space_tuned_in": "{count, plural, one{1 tuned in} other{{count} tuned in}}",
+  "@space_tuned_in": {},
   "subscribe": "Subscribe",
   "@subscribe": {},
+  "subscribers_only_post": "Post reserved for subscribers of @{screenName}",
+  "@subscribers_only_post": {
+    "description": "Under the preview of a post reserved to the subscribers of its author, whose handle is screenName"
+  },
+  "subscribers_only_post_of_author": "Post reserved for the author's subscribers",
+  "@subscribers_only_post_of_author": {
+    "description": "On a post X hides entirely as reserved to subscribers, without telling who wrote it"
+  },
   "subscriptions": "Subscriptions",
   "@subscriptions": {},
+  "subscriptions_imported": "{count, plural, one{1 subscription imported} other{{count} subscriptions imported}}",
+  "@subscriptions_imported": {
+    "description": "Shown once an import of subscriptions (followed accounts) is over",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "subtitles": "Subtitles",
   "@subtitles": {},
   "successfully_saved_the_media": "Saved the media!",
@@ -463,6 +1126,8 @@
   "@system": {},
   "tap_to_show_getMediaType_item_type": "Tap to show {getMediaType}",
   "@tap_to_show_getMediaType_item_type": {},
+  "text_copied": "Text copied",
+  "@text_copied": {},
   "text_scale_factor": "Text size",
   "@text_scale_factor": {},
   "text_scale_factor_description": "Set the text size for the entire app",
@@ -479,8 +1144,6 @@
   "@this_group_contains_no_subscriptions": {},
   "this_took_too_long_to_load_please_check_your_network_connection": "This took too long to load. Please check your network connection!",
   "@this_took_too_long_to_load_please_check_your_network_connection": {},
-  "this_tweet_is_unavailable": "This post is unavailable. It was probably deleted.",
-  "@this_tweet_is_unavailable": {},
   "this_tweet_user_name_retweeted": "{thisTweetUserName} reposted {timeAgo}",
   "@this_tweet_user_name_retweeted": {},
   "this_user_does_not_follow_anyone": "This user does not follow anyone!",
@@ -493,10 +1156,8 @@
   "@thumbnail": {},
   "timed_out": "Timed out",
   "@timed_out": {},
-  "to_import_subscriptions_from_an_existing_twitter_account_enter_your_username_below": "To import subscriptions from an existing X account, enter your username below.",
-  "@to_import_subscriptions_from_an_existing_twitter_account_enter_your_username_below": {},
-  "toggle_all": "Toggle All",
-  "@toggle_all": {},
+  "translate": "Translate",
+  "@translate": {},
   "trending": "Trending",
   "@trending": {},
   "trends": "Trends",
@@ -505,6 +1166,10 @@
   "@true_black": {},
   "true_black_tweet_cards": "True black tweet cards?",
   "@true_black_tweet_cards": {},
+  "tweet_unavailable": "Post unavailable",
+  "@tweet_unavailable": {},
+  "tweet_unavailable_no_reason": "It was probably deleted, or comes from a private or suspended account.",
+  "@tweet_unavailable_no_reason": {},
   "tweets": "Posts",
   "@tweets": {},
   "tweets_and_replies": "Posts & Replies",
@@ -519,10 +1184,22 @@
   "@unable_to_import": {},
   "unable_to_load_home_pages": "Unable to load your home pages",
   "@unable_to_load_home_pages": {},
+  "unable_to_load_the_community": "Unable to load the community",
+  "@unable_to_load_the_community": {},
+  "unable_to_load_the_followers": "Unable to load the followers",
+  "@unable_to_load_the_followers": {
+    "description": "Error shown when the followers of an X list cannot be loaded"
+  },
   "unable_to_load_the_group": "Unable to load the group",
   "@unable_to_load_the_group": {},
+  "unable_to_load_the_list": "Unable to load the list",
+  "@unable_to_load_the_list": {
+    "description": "Error shown when an X list cannot be loaded"
+  },
   "unable_to_load_the_list_of_follows": "Unable to load the list of follows",
   "@unable_to_load_the_list_of_follows": {},
+  "unable_to_load_the_members": "Unable to load the members",
+  "@unable_to_load_the_members": {},
   "unable_to_load_the_next_page_of_follows": "Unable to load the next page of follows",
   "@unable_to_load_the_next_page_of_follows": {},
   "unable_to_load_the_next_page_of_replies": "Unable to load the next page of replies",
@@ -533,6 +1210,8 @@
   "@unable_to_load_the_profile": {},
   "unable_to_load_the_search_results": "Unable to load the search results.",
   "@unable_to_load_the_search_results": {},
+  "unable_to_load_the_space": "Unable to load the Space",
+  "@unable_to_load_the_space": {},
   "unable_to_load_the_trends_for_widget_place_name": "Unable to load the trends for {widgetPlaceName}",
   "@unable_to_load_the_trends_for_widget_place_name": {},
   "unable_to_load_the_tweet": "Unable to load the post",
@@ -545,20 +1224,34 @@
   "@unable_to_open_link": {},
   "unable_to_open_link_details": "The link you clicked could not be opened in QuaX. Either the link is actually invalid or this is an error that should be reported.",
   "@unable_to_open_link_details": {},
+  "unable_to_play_the_space": "Unable to play the Space",
+  "@unable_to_play_the_space": {},
   "unable_to_refresh_the_subscriptions": "Unable to refresh the subscriptions",
   "@unable_to_refresh_the_subscriptions": {},
   "unable_to_run_the_database_migrations": "Unable to run the database migrations",
   "@unable_to_run_the_database_migrations": {},
   "unable_to_save_the_media_twitter_returned_a_status_of_response_statusCode": "Unable to save the media. X returned a status of {responseStatusCode}",
   "@unable_to_save_the_media_twitter_returned_a_status_of_response_statusCode": {},
+  "undo": "Undo",
+  "@undo": {},
   "unfiled": "Unfiled",
   "@unfiled": {},
   "unknown": "Unknown",
   "@unknown": {},
   "unknown_username": "Unknown username",
   "@unknown_username": {},
+  "unlike": "Unlike",
+  "@unlike": {
+    "description": "Accessibility label of the button that removes the like of a post (verb)"
+  },
+  "unmute": "Unmute",
+  "@unmute": {},
   "unsubscribe": "Unsubscribe",
   "@unsubscribe": {},
+  "unsupported_card": "This card isn't supported yet. You can open the post in your browser, or report it so support can be added.",
+  "@unsupported_card": {},
+  "unsupported_card_title": "Unsupported card",
+  "@unsupported_card_title": {},
   "unsupported_url": "Unsupported URL",
   "@unsupported_url": {},
   "use_absolute_timestamp": "Use absolute timestamp",
@@ -575,6 +1268,10 @@
   "@username": {},
   "version": "Version",
   "@version": {},
+  "video": "Video",
+  "@video": {
+    "description": "Accessibility label of a video in the media grid of a profile"
+  },
   "video_prefetch": "Video prefetch duration",
   "@video_prefetch": {},
   "video_prefetch_description": "How much of a video is loaded ahead of playback. A shorter duration saves data and memory but may cause more pauses to load on unstable connections.",
@@ -587,14 +1284,32 @@
   "@video_quality": {},
   "video_quality_description": "Lower quality streams use less mobile data.",
   "@video_quality_description": {},
+  "videos": "Videos",
+  "@videos": {},
   "view_on_github": "View on GitHub",
   "@view_on_github": {},
   "view_version_on_github": "View version {version} on GitHub",
   "@view_version_on_github": {},
+  "views": "Views",
+  "@views": {
+    "description": "Accessibility label of the view count of a post"
+  },
   "whether_to_hide_tweets_marked_as_sensitive": "Whether to hide posts marked as sensitive",
   "@whether_to_hide_tweets_marked_as_sensitive": {},
   "which_tab_is_shown_when_the_app_opens": "Which tab is shown when the app opens",
   "@which_tab_is_shown_when_the_app_opens": {},
+  "whole_selection_in_group": "The whole selection is in it",
+  "@whole_selection_in_group": {
+    "description": "Under a group in the sheet: every selected subscription is already a member"
+  },
+  "x_list": "List",
+  "@x_list": {
+    "description": "Noun. Under the name of a followed list in the subscriptions, where an account shows its @name"
+  },
+  "x_returned_an_error": "𝕏 returned an error",
+  "@x_returned_an_error": {
+    "description": "Title of the error card shown when 𝕏 answered an error instead of what QuaX asked for. The technical message of 𝕏 is shown below it, with a button to report the bug"
+  },
   "yes": "Yes",
   "@yes": {},
   "yes_please": "Yes, please",
@@ -602,7 +1317,5 @@
   "you_have_not_saved_any_tweets_yet": "You haven't saved any posts yet!",
   "@you_have_not_saved_any_tweets_yet": {},
   "you_must_have_at_least_2_home_screen_pages": "You must have at least 2 home screen pages",
-  "@you_must_have_at_least_2_home_screen_pages": {},
-  "your_profile_must_be_public_otherwise_the_import_will_not_work": "Your profile must be public, otherwise the import will not work",
-  "@your_profile_must_be_public_otherwise_the_import_will_not_work": {}
+  "@you_must_have_at_least_2_home_screen_pages": {}
 }

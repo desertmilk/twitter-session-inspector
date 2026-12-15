@@ -1,5 +1,5 @@
 import 'package:dart_twitter_api/twitter_api.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/generated/l10n.dart';
@@ -7,6 +7,7 @@ import 'package:quax/search/search.dart';
 import 'package:quax/trends/trends_model.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:intl/intl.dart';
+import 'package:quax/ui/locale_fallback.dart';
 import 'package:provider/provider.dart';
 
 class TrendsList extends StatefulWidget {
@@ -31,7 +32,7 @@ class _TrendsListState extends State<TrendsList> {
           return FullPageErrorWidget(
             error: e,
             stackTrace: null,
-            prefix: L10n.of(context).unable_to_load_the_trends_for_widget_place_name(""),
+            prefix: (l10n) => l10n.unable_to_load_the_trends_for_widget_place_name(""),
             // triple.state.name!,
             onRetry: () => model.loadTrends(),
           );
@@ -51,7 +52,7 @@ class _TrendsListState extends State<TrendsList> {
           );
         }
 
-        var numberFormat = NumberFormat.compact();
+        var numberFormat = NumberFormat.compact(locale: formattingLocale());
 
         return RefreshIndicator(
             onRefresh: () async {
@@ -76,7 +77,7 @@ class _TrendsListState extends State<TrendsList> {
                             ),
                           ),
                     onTap: () => Navigator.pushNamed(context, routeSearch,
-                        arguments: SearchArguments(0,
+                        arguments: SearchArguments(SearchTab.top,
                             focusInputOnOpen: false, query: Uri.decodeQueryComponent(trend.query!))));
               },
             ));

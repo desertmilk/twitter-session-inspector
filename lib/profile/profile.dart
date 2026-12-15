@@ -1,6 +1,6 @@
 import 'package:extended_image/extended_image.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:quax/constants.dart';
 import 'package:quax/database/entities.dart';
@@ -9,17 +9,22 @@ import 'package:quax/profile/_follows.dart';
 import 'package:quax/profile/_media_grid.dart';
 import 'package:quax/profile/_saved.dart';
 import 'package:quax/profile/_tweets.dart';
+import 'package:quax/profile/media_kind.dart';
+import 'package:quax/ui/reselectable_tab_bar.dart';
 import 'package:quax/profile/profile_model.dart';
 import 'package:quax/search/search.dart';
 import 'package:quax/tweet/_media.dart';
 import 'package:quax/ui/errors.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/urls.dart';
+import 'package:quax/ui/link_style.dart';
 import 'package:quax/utils/rich_text.dart';
 import 'package:intl/intl.dart';
+import 'package:quax/ui/locale_fallback.dart';
 import 'package:measure_size/measure_size.dart';
 import 'package:pref/pref.dart';
 import 'package:provider/provider.dart';
+import 'package:quax/subscriptions/users_model.dart';
 import 'package:share_plus/share_plus.dart';
 
 typedef TabTitleBuilder = String Function(BuildContext context);
@@ -63,7 +68,10 @@ class ProfileScreen extends StatelessWidget {
 
     return Provider(
         create: (context) {
-          return ProfileModel()..loadProfileByScreenName(args.screenName!);
+          final subscriptions = context.read<SubscriptionsModel>();
+          return ProfileModel()
+            ..observer(onState: (profile) => subscriptions.refreshSubscriptions([profile.user]))
+            ..loadProfileByScreenName(args.screenName!);
         },
         child: _ProfileScreen(id: args.id, screenName: args.screenName, tabIndex: args.tabIndex));
   }
@@ -84,7 +92,8 @@ class _ProfileScreen extends StatelessWidget {
         onError: (_, error) => FullPageErrorWidget(
           error: error,
           stackTrace: null,
-          prefix: L10n.of(context).unable_to_load_the_profile,
+          prefix: (l10n) => l10n.unable_to_load_the_profile,
+          screenName: screenName,
           onRetry: () {
             if (id != null) {
               return context.read<ProfileModel>().loadProfileById(id!);
@@ -117,15 +126,15 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
 
   late TabController _tabController;
 
+  final _mediaKind = MediaKindModel();
+  final GlobalKey _mediaTabKey = GlobalKey();
+
   bool _showBackToTopButton = false;
 
-  double descriptionHeight = defaultHeight;
-  double metadataHeight = defaultHeight;
+  double headerHeight = defaultHeight;
+  bool headerResized = false;
 
-  bool descriptionResized = false;
-  bool metadataResized = false;
-
-  NumberFormat numberFormat = NumberFormat.compact();
+  NumberFormat numberFormat = NumberFormat.compact(locale: formattingLocale());
 
   @override
   void initState() {
@@ -140,29 +149,50 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
       nestedScrollViewState.innerController.addListener(_listen);
     });
 
-
-    var description = widget.profile.user.description;
-    if (description == null || description.isEmpty) {
-      descriptionHeight = 0;
-      descriptionResized = true;
-    }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-
-    ProfileTabs defaultProfileTab = ProfileTabs.values.byName(PrefService.of(context).get(optionDefaultProfileTab));
+    final prefs = PrefService.of(context, listen: false);
+    final defaultProfileTab = ProfileTabs.values.byName(prefs.get(optionDefaultProfileTab));
     final int initialTabIdx = widget.defaultTabIndex ?? profileTabs.indexWhere((e) => e.id == defaultProfileTab);
-
     _tabController = TabController(length: 4, vsync: this, initialIndex: initialTabIdx);
   }
 
   @override
   void dispose() {
     nestedScrollViewKey.currentState?.innerController.removeListener(_listen);
+    _tabController.dispose();
+    _mediaKind.destroy();
 
     super.dispose();
+  }
+
+  Widget _tab(NavigationTab tab) {
+    final title = Text(tab.titleBuilder(context), textAlign: TextAlign.center);
+    if (tab.id != ProfileTabs.media) return Tab(child: title);
+
+    return Tab(key: _mediaTabKey, child: Row(mainAxisSize: MainAxisSize.min, children: [title, const Icon(Icons.keyboard_arrow_down, size: 18)]));
+  }
+
+  void _onTabReselect(int index) {
+    if (profileTabs[index].id == ProfileTabs.media) _pickMediaKind();
+  }
+
+  Future<void> _pickMediaKind() async {
+    final box = _mediaTabKey.currentContext?.findRenderObject() as RenderBox?;
+    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox?;
+    if (box == null || overlay == null) return;
+
+    final tab = box.localToGlobal(Offset.zero) & box.size;
+    final kind = await showMenu<MediaKind>(
+      context: context,
+      position: RelativeRect.fromRect(tab, Offset.zero & overlay.size),
+      items: [
+        for (final (kind, label) in [
+          (MediaKind.videos, L10n.of(context).videos),
+          (MediaKind.photos, L10n.of(context).photos),
+        ])
+          CheckedPopupMenuItem(value: kind, checked: kind == _mediaKind.state, child: Text(label)),
+      ],
+    );
+    if (kind != null) _mediaKind.select(kind);
   }
 
   void _listen() {
@@ -191,11 +221,29 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
     }
   }
 
+  void _onHeaderResized(Size size) {
+    setState(() {
+      headerHeight = size.height;
+      headerResized = true;
+    });
+  }
+
   void _scrollToTop() {
     // We scroll the outer controller (the whole nested scroll view and children) to the top
     // TODO: No animation due to Flutter crashing on huge lists (https://github.com/flutter/flutter/issues/52207) (#607)
     nestedScrollViewKey.currentState?.outerController.jumpTo(0);
   }
+
+  /// X sends no post of a protected account to someone who does not follow it.
+  Widget _postsOrProtected(Widget posts) => widget.profile.postsHidden
+      ? SingleChildScrollView(
+          child: StatusCard(
+              icon: Icons.lock_outline,
+              title: L10n.current.protected_posts_title,
+              details: L10n.current.protected_posts_message(widget.profile.user.screenName ?? ''),
+              actions: const [],
+              level: StatusLevel.info))
+      : posts;
 
   @override
   Widget build(BuildContext context) {
@@ -209,42 +257,45 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
     var mediaQuery = MediaQuery.of(context);
     var deviceSize = mediaQuery.size;
     var bannerHeight = deviceSize.width * (500 / 1500);
-    var avatarHeight = 80;
 
-    var profileImageTop = bannerHeight + 16 - 36 - mediaQuery.padding.top;
-    var profileStuffTop = bannerHeight + 36;
+    // The flexible space starts behind the status bar, so these offsets must not depend on its height
+    var profileImageTop = bannerHeight - 44;
+    var profileActionsTop = bannerHeight + 8;
+    var profileStuffTop = bannerHeight + 48;
 
     var theme = Theme.of(context);
 
     var banner = user.profileBannerUrl;
     var bannerImage = banner == null
         ? Container(height: bannerHeight, color: Colors.white)
-        : GestureDetector(
-      child: ExtendedImage.network(banner, fit: BoxFit.fitWidth, height: bannerHeight),
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) =>
-                TweetMediaView(
-                    initialIndex: 0,
-                    media: [createMediaFromUrl(user.profileBannerUrl, bannerHeight)],
-                    username: user.screenName ?? "Unknown",
-                    tweetMedia: false),
-          ),
-        );
-      },
-    );
+        : Semantics(
+            button: true,
+            label: L10n.of(context).profile_banner,
+            child: GestureDetector(
+              child: ExtendedImage.network(banner, fit: BoxFit.cover, width: deviceSize.width, height: bannerHeight),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        TweetMediaView(
+                            initialIndex: 0,
+                            media: [createMediaFromUrl(user.profileBannerUrl, bannerHeight)],
+                            username: user.screenName ?? "Unknown",
+                            tweetMedia: false),
+                  ),
+                );
+              },
+            ),
+          );
 
-    // The height of the app bar should be all the inner components, plus any margins
-    var appBarHeight = profileStuffTop + avatarHeight + metadataHeight + 8 + descriptionHeight;
+    // The expanded app bar must hold the header and the tab bar; SliverAppBar adds the status bar height itself
+    var appBarHeight = profileStuffTop + 16 + headerHeight + kToolbarHeight - mediaQuery.padding.top;
 
     var metadataTextStyle = const TextStyle(fontSize: 12.5);
     var prefs = PrefService.of(context, listen: false);
 
-    var shareBaseUrlOption = prefs.get(optionShareBaseUrl);
-    var shareBaseUrl =
-        shareBaseUrlOption != null && shareBaseUrlOption.isNotEmpty ? shareBaseUrlOption : 'https://x.com';
+    var shareBaseUrl = shareBaseUrlOf(prefs);
 
     List<RichTextPart> descParts = [];
     if (user.description != null && user.description!.isNotEmpty) {
@@ -268,13 +319,10 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                   bottom: AppBar(
                       automaticallyImplyLeading: false,
                       backgroundColor: theme.colorScheme.surface,
-                      flexibleSpace: TabBar(
+                      flexibleSpace: ReselectableTabBar(
                         controller: _tabController,
-                        tabs: profileTabs.map((t) =>
-                            Tab(
-                                child: Text(t.titleBuilder(context),
-                                  textAlign: TextAlign.center,
-                                ))).toList(),
+                        onReselect: _onTabReselect,
+                        tabs: profileTabs.map(_tab).toList(),
                         dividerColor: Theme
                             .of(context)
                             .colorScheme
@@ -311,7 +359,8 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                               Flexible(
                                 child: Container(
                                   margin: EdgeInsets.fromLTRB(16, profileStuffTop, 16, 0),
-                                  child: Column(
+                                  child: MeasureSize(onChange: _onHeaderResized, child: Column(
+                                    mainAxisSize: MainAxisSize.min,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Row(
@@ -340,14 +389,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                     : Colors.black54)),
                                       ),
                                       if (user.description != null && user.description!.isNotEmpty)
-                                        MeasureSize(
-                                          onChange: (size) {
-                                            setState(() {
-                                              descriptionHeight = size.height;
-                                              descriptionResized = true;
-                                            });
-                                          },
-                                          child: Container(
+                                        Container(
                                               margin: const EdgeInsets.only(bottom: 8),
                                               child: SelectableText.rich(
                                                   minLines: 1,
@@ -358,17 +400,9 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                           color: theme.brightness == Brightness.dark
                                                               ? Colors.white
                                                               : Colors.black),
-                                                      children: displayRichText(descParts)
+                                                      children: displayRichText(descParts, linkStyle(context))
                                                   ))),
-                                        ),
-                                      MeasureSize(
-                                          onChange: (size) {
-                                            setState(() {
-                                              metadataHeight = size.height;
-                                              metadataResized = true;
-                                            });
-                                          },
-                                          child: Padding(
+                                      Padding(
                                             padding: const EdgeInsets.only(bottom: 8.0),
                                             child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -457,7 +491,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                                             : Colors.black),
                                                                     const SizedBox(width: 4),
                                                                     Text(
-                                                                        L10n.of(context).joined(DateFormat('MMMM yyyy')
+                                                                        L10n.of(context).joined(DateFormat('MMMM yyyy', formattingLocale())
                                                                             .format(user.createdAt!)),
                                                                         style: metadataTextStyle),
                                                                   ],
@@ -539,9 +573,9 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                                                             ],
                                                           )))
                                                 ]),
-                                          )),
+                                          ),
                                     ],
-                                  ),
+                                  )),
                                 ),
                               ),
                             ],
@@ -549,25 +583,27 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                         ),
                         Container(
                           alignment: Alignment.topRight,
-                          margin: EdgeInsets.fromLTRB(128, profileImageTop + 64, 16, 16),
+                          margin: EdgeInsets.fromLTRB(128, profileActionsTop, 16, 16),
                           child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                             FollowButton(
-                              user: UserSubscription.fromUser(user),
+                              subscription: UserSubscription.fromUser(user),
                               color: theme.colorScheme.primary,
                             ),
                             IconButton(
-                              icon: const Icon(Icons.search),
+                              icon: Icon(Icons.search, semanticLabel: L10n.of(context).search),
                               color: theme.colorScheme.primary,
                               onPressed: () => Navigator.pushNamed(context, routeSearch,
-                                  arguments: SearchArguments(1,
+                                  arguments: SearchArguments(SearchTab.latest,
                                       focusInputOnOpen: true, query: 'from:@${(user.screenName!)} ')),
                             ),
                             IconButton(
                               icon: Icon(
                                 Icons.share,
                                 color: theme.colorScheme.primary,
+                                semanticLabel: L10n.of(context).share,
                               ),
-                              onPressed: () => Share.share("$shareBaseUrl/${user.screenName}"),
+                              onPressed: () =>
+                                  SharePlus.instance.share(ShareParams(text: "$shareBaseUrl/${user.screenName}")),
                             ),
                           ]),
                         ),
@@ -577,21 +613,25 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
                           child: CircleAvatar(
                             radius: 50,
                             backgroundColor: Colors.white,
-                            child: GestureDetector(
-                              child: UserAvatar(uri: user.profileImageUrlHttps, size: 96),
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        TweetMediaView(
-                                            initialIndex: 0,
-                                            media: [createMediaFromUrl(user.profileImageUrlHttps?.replaceAll("_normal", "_400x400"), null)],
-                                            username: user.screenName ?? "Unknown",
-                                            tweetMedia: false),
-                                  ),
-                                );
-                              },
+                            child: Semantics(
+                              button: true,
+                              label: L10n.of(context).profile_picture,
+                              child: GestureDetector(
+                                child: UserAvatar(uri: user.profileImageUrlHttps, size: 96),
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          TweetMediaView(
+                                              initialIndex: 0,
+                                              media: [createMediaFromUrl(user.profileImageUrlHttps?.replaceAll("_normal", "_400x400"), null)],
+                                              username: user.screenName ?? "Unknown",
+                                              tweetMedia: false),
+                                    ),
+                                  );
+                                },
+                              ),
                             ),
                           ),
                         )
@@ -608,19 +648,19 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
             child: TabBarView(
               controller: _tabController,
               children: [
-                ProfileTweets(
+                _postsOrProtected(ProfileTweets(
                     user: user,
                     type: 'profile',
                     includeReplies: false,
                     pinnedTweets: widget.profile.pinnedTweets,
-                    pref: prefs),
-                ProfileTweets(
+                    pref: prefs)),
+                _postsOrProtected(ProfileTweets(
                     user: user,
                     type: 'profile',
                     includeReplies: true,
                     pinnedTweets: widget.profile.pinnedTweets,
-                    pref: prefs),
-                ProfileMediaGrid(user: user, pref: prefs),
+                    pref: prefs)),
+                _postsOrProtected(ProfileMediaGrid(user: user, pref: prefs, kind: _mediaKind)),
                 ProfileSaved(user: user),
               ],
             ),
@@ -631,7 +671,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
         // TODO: This flickers
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 150),
-          child: descriptionResized == true && metadataResized == true
+          child: headerResized
               ? Container(key: const Key('loaded'))
               : Container(
                   key: const Key('waiting'),
@@ -644,7 +684,7 @@ class _ProfileScreenBodyState extends State<ProfileScreenBody> with TickerProvid
           ? null
           : FloatingActionButton(
               onPressed: _scrollToTop,
-              child: const Icon(Icons.arrow_upward),
+              child: Icon(Icons.arrow_upward, semanticLabel: L10n.of(context).scroll_to_top),
             ),
     );
   }

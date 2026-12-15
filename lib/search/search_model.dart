@@ -1,8 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_triple/flutter_triple.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:quax/catcher/exceptions.dart';
 import 'package:quax/client/client.dart';
+import 'package:quax/community/community.dart';
+import 'package:quax/lists/x_list.dart';
 import 'package:quax/profile/media_grid/media_grid_items/media_grid_item.dart';
+import 'package:quax/search/search_filters.dart';
 import 'package:quax/tweet/paginated_tweet_list.dart';
 import 'package:quax/user.dart';
 import 'package:quax/utils/paging.dart';
@@ -21,7 +25,13 @@ class SearchTweetsPagination {
     if (_query.isEmpty) {
       return (chains: <TweetChain>[], nextCursor: null);
     }
-    final result = await Twitter.searchTweets(_query, true, product: product, cursor: cursor);
+    final result = await _searchTyped(_query, product: product, cursor: cursor);
+    final error = result.error;
+    if (error != null) {
+      feed.partialError.value = PagingError(_typedSearchError(error), StackTrace.current);
+    } else if (cursor == null) {
+      feed.partialError.value = null;
+    }
     return (chains: result.chains, nextCursor: result.cursorBottom);
   }
 
@@ -36,20 +46,23 @@ class SearchTweetsPagination {
   }
 }
 
-class SearchMediaPagination {
-  late final CursorPagingController<String, MediaGridItem> _paging = CursorPagingController(_loadPage);
+typedef SearchPageFetcher<T> = Future<CursorPage<String, T>> Function(String query, String? cursor);
+
+/// A paged list of search results whose query can change, like the Media tab.
+class SearchPagination<T> {
+  late final CursorPagingController<String, T> _paging = CursorPagingController(_loadPage);
+  final SearchPageFetcher<T> _fetch;
   String _query;
 
-  SearchMediaPagination({String initialQuery = ''}) : _query = initialQuery;
+  SearchPagination(this._fetch, {String initialQuery = ''}) : _query = initialQuery;
 
-  PagingController<int, MediaGridItem> get pagingController => _paging.pagingController;
+  PagingController<int, T> get pagingController => _paging.pagingController;
 
-  Future<CursorPage<String, MediaGridItem>> _loadPage(String? cursor) async {
+  Future<CursorPage<String, T>> _loadPage(String? cursor) async {
     if (_query.isEmpty) {
-      return (items: const <MediaGridItem>[], nextCursor: null);
+      return (items: <T>[], nextCursor: null);
     }
-    final result = await Twitter.searchTweets(_query, true, product: 'Media', cursor: cursor);
-    return mediaPageFromStatus(result, cursor);
+    return _fetch(_query, cursor);
   }
 
   void updateQuery(String newQuery) {
@@ -61,6 +74,35 @@ class SearchMediaPagination {
   void dispose() {
     _paging.dispose();
   }
+}
+
+class SearchMediaPagination extends SearchPagination<MediaGridItem> {
+  SearchMediaPagination({super.initialQuery}) : super(_loadMedia);
+
+  static Future<CursorPage<String, MediaGridItem>> _loadMedia(String query, String? cursor) async {
+    final result = await _searchTyped(query, product: 'Media', cursor: cursor);
+    return mediaPageFromStatus(result, cursor);
+  }
+}
+
+/// Searches [query] as the user typed it: when X refuses to run it, the query is at fault, not QuaX.
+Future<TweetStatus> _searchTyped(String query, {required String product, String? cursor}) async {
+  try {
+    return await Twitter.searchTweets(query, product: product, cursor: cursor);
+  } on XApiError catch (error, stackTrace) {
+    Error.throwWithStackTrace(_typedSearchError(error), stackTrace);
+  }
+}
+
+Object _typedSearchError(XApiError error) => error.isRejectedSearch ? RejectedSearchException(error) : error;
+
+class SearchCommunitiesPagination extends SearchPagination<Community> {
+  SearchCommunitiesPagination({super.initialQuery})
+      : super((query, cursor) => Twitter.searchCommunities(query, cursor: cursor));
+}
+
+class SearchListsPagination extends SearchPagination<XList> {
+  SearchListsPagination({super.initialQuery}) : super((query, cursor) => Twitter.searchLists(query, cursor: cursor));
 }
 
 class SearchUsersModel extends Store<List<UserWithExtra>> {
@@ -75,4 +117,12 @@ class SearchUsersModel extends Store<List<UserWithExtra>> {
       }
     });
   }
+}
+
+class SearchFiltersModel extends Store<SearchFilters> {
+  SearchFiltersModel([super.initialState = SearchFilters.none]);
+
+  void set(SearchFilters filters) => update(filters);
+
+  void remove(ActiveFilter filter) => update(state.without(filter));
 }

@@ -1,5 +1,7 @@
+import 'package:quax/client/chrome.dart';
 import 'package:quax/client/x_client_transaction_id/client_transaction.dart';
 import 'package:quax/constants.dart';
+import 'package:quax/utils/success_cache.dart';
 
 class TwitterHeaders {
   static final Map<String, String> _baseHeaders = {
@@ -11,29 +13,32 @@ class TwitterHeaders {
     'pragma': 'no-cache',
     'priority': 'u=1, i',
     'referer': 'https://x.com/',
-    'user-agent': userAgentHeader['user-agent']!,
+    ...chromeHeaders,
     'x-twitter-active-user': 'yes',
     'x-twitter-client-language': 'en',
   };
 
-  static Future<ClientTransaction>? _initFuture;
+  static final _clientTransaction = SuccessCache(ClientTransaction.initialize);
 
   static Future<Map<String, String>?> getXClientTransactionIdHeader(Uri? uri) async {
     if (uri == null) {
       return null;
     }
 
-    _initFuture ??= ClientTransaction.initialize();
-    final ct = await _initFuture!;
+    final ct = await _clientTransaction();
     return {'x-client-transaction-id': ct.generateTransactionId('GET', uri.path)};
   }
+
+  // Chrome sends header names in lowercase, but http 1.7 keeps their case, and older accounts saved a "Cookie" header.
+  static Map<String, String> _withLowercaseNames(Map<dynamic, dynamic> headers) =>
+      headers.map((name, value) => MapEntry('$name'.toLowerCase(), '$value'));
 
   static Future<Map<String, String>> getHeaders(Uri? uri, Map<dynamic, dynamic>? authHeader) async {
     final xClientTransactionIdHeader = await getXClientTransactionIdHeader(uri);
     return {
       ..._baseHeaders,
-      if (authHeader != null) ...Map<String, String>.from(authHeader),
-      ...?xClientTransactionIdHeader
+      if (authHeader != null) ..._withLowercaseNames(authHeader),
+      ...?xClientTransactionIdHeader,
     };
   }
 }

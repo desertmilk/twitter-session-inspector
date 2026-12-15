@@ -1,11 +1,13 @@
 import 'package:dart_twitter_api/twitter_api.dart';
 import 'package:html_unescape/html_unescape.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:quax/constants.dart';
+import 'package:quax/generated/l10n.dart';
 import 'package:quax/profile/profile.dart';
 import 'package:quax/search/search.dart';
+import 'package:quax/utils/clipboard.dart';
 import 'package:quax/utils/urls.dart';
 import 'package:quax/utils/iterables.dart';
 import 'package:quax/utils/_entities.dart';
@@ -26,24 +28,27 @@ class RichTextPart {
   }
 }
 
-List<InlineSpan> displayRichText(List<RichTextPart> richText) {
+// The spans to draw, with the links in the color of the theme in use when drawn
+List<InlineSpan> displayRichText(List<RichTextPart> richText, TextStyle linkStyle) {
   return richText.map((e) {
     if (e.plainText != null) {
       return TextSpan(text: e.plainText);
     } else {
-      return e.entity!;
+      return TextSpan(style: linkStyle, children: [e.entity!]);
     }
   }).toList();
 }
 
 // Generate all the tweet entities (mentions, hashtags, etc.) from the tweet text
-List<RichTextPart> buildRichText(BuildContext context, String rawText, Object? rawEntities) {
+// [cardUrl], the link a card was made from, is dropped when the card shows what it leads to, such as a Grok
+// conversation or a space
+List<RichTextPart> buildRichText(BuildContext context, String rawText, Object? rawEntities, {String? cardUrl}) {
   Runes runes = Runes(rawText);
   Iterable<int> runesAsIterable = runes.getRange(0, runes.length);
 
   List<Entity> entities = [];
   if (rawEntities != null) {
-    entities = _parseEntities(context, rawEntities);
+    entities = _parseEntities(context, rawEntities, cardUrl: cardUrl);
   }
   List<RichTextPart> richTextParts = [];
 
@@ -53,8 +58,7 @@ List<RichTextPart> buildRichText(BuildContext context, String rawText, Object? r
     int end = part.getEntityEnd();
 
     // Add any text between the last entity's end and the start of this one
-    var textPart = _convertRunesToText(runesAsIterable, index, start);
-    _handleTextParts(context, textPart, richTextParts);
+    _handleTextParts(context, _convertRunesToText(runesAsIterable, index, start), richTextParts);
 
     // Then add the actual entity
     richTextParts.add(RichTextPart(part.getContent(), null));
@@ -66,7 +70,41 @@ List<RichTextPart> buildRichText(BuildContext context, String rawText, Object? r
   var textPart = _convertRunesToText(runesAsIterable, index);
   _handleTextParts(context, textPart, richTextParts);
 
-  return richTextParts;
+  return _trimEnd(_trimStart(_closeGaps(richTextParts)));
+}
+
+bool _isDropped(RichTextPart part) => part.plainText == null && (part.entity?.toPlainText() ?? '').isEmpty;
+
+// Once a link is dropped, the texts around it meet: they keep the wider of their two gaps, not both
+List<RichTextPart> _closeGaps(List<RichTextPart> parts) =>
+    parts.where((part) => !_isDropped(part)).fold(<RichTextPart>[], (kept, part) {
+      final before = kept.lastOrNull?.plainText;
+      final after = part.plainText;
+      if (before == null || after == null) return [...kept, part];
+      return [...kept.take(kept.length - 1), RichTextPart(null, _joinOverGap(before, after))];
+    });
+
+String _joinOverGap(String before, String after) {
+  final gapBefore = before.substring(before.trimRight().length);
+  final gapAfter = after.substring(0, after.length - after.trimLeft().length);
+  return before.trimRight() + (gapBefore.length >= gapAfter.length ? gapBefore : gapAfter) + after.trimLeft();
+}
+
+bool _isBlank(RichTextPart part) => (part.plainText ?? part.entity?.toPlainText() ?? '').trim().isEmpty;
+
+// The text shown starts and ends with what is visible, whatever was dropped around it
+List<RichTextPart> _trimStart(List<RichTextPart> parts) {
+  final first = parts.indexWhere((part) => !_isBlank(part));
+  if (first == -1) return [];
+  final text = parts[first].plainText;
+  return [text == null ? parts[first] : RichTextPart(null, text.trimLeft()), ...parts.skip(first + 1)];
+}
+
+List<RichTextPart> _trimEnd(List<RichTextPart> parts) {
+  final last = parts.lastIndexWhere((part) => !_isBlank(part));
+  if (last == -1) return [];
+  final text = parts[last].plainText;
+  return [...parts.take(last), text == null ? parts[last] : RichTextPart(null, text.trimRight())];
 }
 
 // In descriptions, the hashtags and mentions are not seen as entities, so we parse them manually
@@ -99,7 +137,7 @@ List _parseMentionsAndHashtags(BuildContext context, String content) {
       onTap = () async {
         Navigator.pushNamed(context, routeSearch,
             arguments:
-                SearchArguments(1, focusInputOnOpen: false, query: full));
+                SearchArguments(SearchTab.latest, focusInputOnOpen: false, query: full));
       };
     }
     if (type == '@') {
@@ -111,7 +149,6 @@ List _parseMentionsAndHashtags(BuildContext context, String content) {
     }
     contentWidgets.add(TextSpan(
         text: full,
-        style: TextStyle(color: Theme.of(context).colorScheme.secondary),
         recognizer: TapGestureRecognizer()..onTap = onTap));
     return type;
   }, onNonMatch: (text) {
@@ -131,7 +168,9 @@ String? _convertRunesToText(Iterable<int> runes, int start, [int? end]) {
   return HtmlUnescape().convert(string);
 }
 
-List<Entity> _parseEntities(BuildContext context, dynamic newEntities) {
+final _shownByItsCard = RegExp(r'^https?://(x|twitter)\.com/i/(grok/share|spaces)/');
+
+List<Entity> _parseEntities(BuildContext context, dynamic newEntities, {String? cardUrl}) {
   List<Entity> entities = [];
   if (newEntities == null) return entities;
 
@@ -155,7 +194,7 @@ List<Entity> _parseEntities(BuildContext context, dynamic newEntities) {
       entities.add(HashtagEntity(
           hashtag,
           () => Navigator.pushNamed(context, routeSearch,
-              arguments: SearchArguments(1,
+              arguments: SearchArguments(SearchTab.latest,
                   focusInputOnOpen: false, query: '#${hashtag.text}'))));
     }
 
@@ -169,6 +208,10 @@ List<Entity> _parseEntities(BuildContext context, dynamic newEntities) {
   }
 
   for (Url url in newEntities.urls ?? []) {
+    if (url.url == cardUrl && _shownByItsCard.hasMatch(url.expandedUrl ?? '')) {
+      entities.add(HiddenUrlEntity(url));
+      continue;
+    }
     entities.add(UrlEntity(url, () async {
       String? uri = url.expandedUrl;
       if (uri == null ||
@@ -179,10 +222,18 @@ List<Entity> _parseEntities(BuildContext context, dynamic newEntities) {
         return;
       }
       await openUri(context, uri);
-    }));
+    }, _copyLink(context, url.expandedUrl ?? url.url)));
   }
 
   entities.sort((a, b) => a.getEntityStart().compareTo(b.getEntityStart()));
 
   return entities;
 }
+
+/// Copies [link], with the feedback of a long press. Null when there is no link to copy.
+VoidCallback? _copyLink(BuildContext context, String? link) => link == null
+    ? null
+    : () {
+        Feedback.forLongPress(context);
+        copyToClipboard(context, link, L10n.of(context).link_copied);
+      };
